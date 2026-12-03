@@ -247,3 +247,271 @@ Data, navigation and screen logic are unchanged.
 ### Not checked yet
 - TalkBack walked through by ear on a device (semantics were reviewed in code only).
 - A real low-end phone; every timing above is the emulator.
+
+## Phase 2 — the children's interactive parts: objects, journal, labs, Explore, pictures (2026-12-03)
+
+The owner asked to put the children's interactive features first. At the start of this phase,
+Explore, the six labs, Journal, Search, Object details and Passes were placeholder screens, and
+the 19 lesson pictures were one shared stand-in. Work was split: the object and journal screens
+and all wiring in the main tree; labs, pictures and Explore by three background agents in
+separate Git worktrees (no commits anywhere), merged here by copying their files.
+
+### Object details, passes, search (`app/.../feature/objects/`)
+- **Search**: by name or catalogue number, with "Everything / Satellites / Rocket parts / Debris"
+  choices, quick picks (only those in the downloaded catalogue), favourites first. No match says
+  "Nothing found … Public catalogues do not list everything".
+- **Object details** ("About it"): name and number; type and status as two separate tags, plus
+  a data tag (Demo data / Replay / Downloaded data) and a favourite tag. "What it is" comes only
+  from the catalogue's provider group and object type, never the name; anything else reads "We
+  do not have that detail." Height and speed refresh every second while the screen is open.
+  Actions: Read it to me, See it around Earth (Explore), Show in the sky, the matching lesson,
+  Save to my journal, and favourite. A preview of the next passes, or "Choose a city". "More
+  detail" lists catalogue facts, orbit facts and the predicted values, labelled "Predicted,
+  changes all the time". The footer says a prediction is not a sighting and gives the data
+  attribution.
+- **Passes**: look ahead 24/48/72 hours (remembered), all passes or "Might be seen" only. Each
+  card gives rise, highest point and set with directions ("almost straight up" at 80° or more),
+  sunlight in words, and UTC detail behind the switch. "Save this pass to my journal" stores a
+  *predicted pass*, never a sighting. Passes cut by the window, objects always or never above
+  the horizon, and the assumptions are each stated.
+- The Sky screen's selected-object card gained "All about it" and "See it around Earth" (opens
+  Explore with it chosen).
+
+### Journal (`app/.../feature/journal/JournalScreen.kt`)
+- A summary from Pip that never shames an empty journal; badges shown with "✓ Earned" or "Not
+  yet" in words, not colour; favourites with Open and Remove; entries filtered All / Space /
+  Learning, 40 at a time.
+- Each entry says what it was based on: city (approximate), demo data or not, and, for a saved
+  pass, the predicted time *with its zone* and "(this phone's clock)". The family picks the
+  status ("I think I saw it", "We saw it together", …); an entry can only be a "predicted pass"
+  if it was saved as one. Notes up to 280 characters. Delete asks first ("Delete this entry?" /
+  "Keep it").
+- Home's journal tile shows the earned badge count.
+
+### Found and fixed on the emulator (London, demo data)
+- "Data: Orbital data: …" doubled prefix; the object name repeated in the top bar.
+- An 88° pass was given a compass direction; now "almost straight up".
+- A saved London pass showed in the journal as 4:46 PM with no zone (the phone's India time for
+  an 11:16 London pass); now carries the zone abbreviation and says which clock.
+- Iridium 33 itself was called "a piece of debris" because it is in the debris group; the
+  satellite now has its own sentence, pinned by a test.
+- Search's four-way choice split "Everything" across two lines; now wrapping buttons.
+
+### Start-up robustness
+- `SnapshotSync.applyPolicyAsync` now catches and logs (`ArkSync`) any failure to schedule
+  background refresh. Found by the Robolectric tests, where WorkManager is not started; on a
+  phone the same failure would have crashed the app at start-up for a feature it does not need.
+
+### Labs (`app/.../feature/lab/`, built by a background agent, merged here)
+- `LabScreen(labId, preset, settings, onBack, onLesson)` opens orbit, power, signal, navigation,
+  distance and clean-space; an unknown id gets a friendly card and a way back.
+- Every lab: a drawn model that changes with each action; a labelled button for every action
+  (sliders also have Less/More); ready-made starting points; the result in a callout that screen
+  readers announce politely; key numbers with units; Simple explanation / More detail; "Read it
+  to me"; the tags "Simplified model, not a real satellite" and a scale note; "What this model
+  leaves out"; "Open the lesson". No timers, scores or streaks.
+- One "Lab scientist" journal entry on the first action of a visit (not on opening).
+- Orbit: launch animation along the computed path (reduced motion shows the result at once).
+  Power: Sun, hatched Earth shadow, battery. Signal: heights squeezed so the drawn line of sight
+  equals the model. Finding the way: 0–4 circles, wrong-clock button. Distance: heights stretched
+  about ×3 (an affine stretch, so horizon and blocking stay true). Clean space: 3 orbits × 4 plans,
+  source titles and publishers without links.
+- The agent's emulator fixes: Power's invisible shadow and overlapping labels; Signal's cramped
+  picture; overlapping marks in Finding the way and Distance (and a blocked-line cross drawn on
+  the observer); Clean space's geostationary rings running off the picture.
+- Added at merge: `LabScreenTest` (Robolectric, real Room): all six labs show the model tag and
+  "What this model leaves out" and open their own lesson; opening writes no journal entry, the
+  first action writes exactly one, later actions none; an unknown id offers "Go back".
+
+### Lesson pictures (`app/.../ui/illustrations/`, built by a background agent, merged here)
+- The one shared stand-in is replaced by original drawings in code: 19 picture ids, 81 states
+  (79 from the agent, 2 added at merge). Labels are live text that grows with the font size (to
+  1.3×), colours follow the theme, nothing moves, and the lesson's description is the spoken text.
+  "Not to scale", "Drawing, not a real image" and "real radio waves are invisible" where needed.
+- Science choices: Newton's cannon paths are true conics (escape is a hyperbola), orbits run
+  anticlockwise seen from above the North Pole, a spent stage arcs forward, the distance
+  diagram uses the Distance lab's numbers, wheel and body turn opposite ways.
+- `IllustrationCoverageTest` reads `content/lessons/*.json`: every id and state a lesson names
+  is drawn, nothing drawn is unused, all 19 ids are used.
+- The agent looked at all 79 states plus the fallback on the emulator and fixed 8 (labels over
+  the Moon and over each other, a falling stage drawn straight down, unreadable caption, "it
+  cannot shine" → "no sunlight to reflect", tiny debris that read as stars, a wrapped row).
+- **Pictures that contradicted their spoken description, fixed at merge** (a screen-reader user
+  would otherwise hear about a different picture):
+  - "The spin-the-wheel trick" showed the two-step picture (speeds up / slows down) but described
+    one arrow pair: the description now describes the two steps, as the lesson text does.
+  - "A real example: Hubble" described a telescope but showed the box satellite: new
+    `telescope` state (a generic tube with wings, labelled "Cartoon telescope").
+  - "The space station" example described a steady dot labelled "the space station" but showed
+    the flaring "Satellite or meteor?" picture: new `station` state.
+  - "Sort the clues" described empty clue boxes that are not drawn: the words now match.
+  - The new states are in `learning/Curriculum.kt` too, so `ContentValidator` accepts them. Both
+    new pictures were rendered with Robolectric's native graphics and looked at.
+
+### Test fix
+- `JournalScreenTest` failed once after the merge with "connection pool has been closed": its
+  `@After` closed the database before the Compose rule disposed the screen, while a journal
+  query was still collecting. The database is now closed by an outer rule
+  (`testing/JournalTestRules.kt`), after disposal; the app suite then passed 3 runs in a row.
+
+### Explore around Earth, 3D (built by a background agent on Fable, merged here)
+- **Model routing (brief):** orbit, frame and projection work went to an agent started with
+  `model: "fable"`; its report opens `Model: claude-fable-5-2`. The labs and pictures agents ran
+  on Opus 5.5 (`claude-opus-5-5`, the session model), as did the work in the main tree.
+- `:sky` gained a `scene` package (pure JVM): `OrbitScene` (positions of every usable object at an
+  instant, one exact position, ground track split at the date line, one-revolution orbit path,
+  Sun direction and subsolar point, the supported time window, a Sun-synchronous test from the
+  elements), `SceneView.kt` (true-scale and overview scaling, Hermite interpolation between
+  batches, camera geometry, exact Earth occlusion on the WGS-84 ellipsoid, projection, tap
+  picking) and `SceneCamera`. `SkyEngine` gained `propagator(id)` so the scene shares its
+  propagators. Objects whose orbit data do not reach the time shown are not drawn, listed or
+  counted, and the screen says how many were left out.
+- `feature/explore/`: `ExploreScreen` replaces the placeholder. GLSurfaceView + OpenGL ES 3.0, no
+  new dependency: a day/night globe, the chosen object's orbit path and ground track, every marker
+  in one instanced draw with a shape per type. Buttons for every gesture (Left, Right, Up, Down,
+  In, Out, Reset view, Back to Earth, Follow); filters by type and orbit region with a legend in
+  shapes and words; Overview and True scale, each labelled on the scene; "Object markers are
+  enlarged" always shown; a labelled see-through mode; time control (Now, pause, 1×, 60×, 600×,
+  a slider from one day back to two ahead within the data) with a full-width "Simulated time"
+  banner whenever the scene is not on the real clock; "Demo data" tag and the Now/Replay rule.
+- Five tours from catalogue groups and orbit families (stations, GPS, weather in geostationary
+  orbit, Sun-synchronous, Iridium 33 debris); a stop with no example is skipped and named. The
+  object card shows type and status separately, height, speed, and buttons to details, sky and
+  lesson. "What's around Earth" lists everything in words; reduced motion cuts instead of
+  gliding; wide screens put the scene beside the controls. Design and maths: `docs/explore.md`.
+- Science checks reported by the agent (from its tests, not re-derived here): positions equal
+  `StateCalculator` (5112 states, 0 km); subsolar latitude ±23.4358° at the solstices; ISS track
+  reaches 51.78°; Hermite error 0.0177 km at the app's widest batch spacing (150 s); occlusion
+  equal to a brute-force march on 4000 sight lines. JVM: all positions for 5000 objects 1.10 ms.
+- Emulator frame rate as the agent measured it: 60 frames a second in its last three runs, but
+  13–27 in earlier runs the same afternoon with the same code; the cause was not found (another
+  build and three apps were sharing the emulator then).
+
+### Found and fixed on the merged build (emulator)
+- The object screen said "below the horizon" twice; the second sentence now appears only when it
+  adds something.
+- The same ISS showed 7.66 km/s and "about 27,600 km/h" in Explore but "7.7 km per second (about
+  27,574 km per hour)" on its details screen; both now use two decimals and the nearest 100 km/h
+  (test added).
+- "Follow in space" opened Explore with the object chosen but not followed; the button now says
+  "See it around Earth".
+- Home's "Try this" card said "watch the demo replay" while the sky showed Now; it now follows the
+  same Now/Replay rule as the data tag.
+- `feature/Pending.kt` is deleted: no screen is a placeholder any more (it was listed under "Still
+  temporary" in the design pass, with the stand-in pictures).
+
+### Checks run (2026-12-03, main tree, after the last change)
+- `./gradlew -q :orbit-core:test :catalog:test :pose:test :sky:test :learning:test
+  :app:testDebugUnitTest :app:lintDebug :app:assembleDebug --rerun-tasks` → exit 0; lint "No
+  issues found" (warnings are errors); orbit-core 87, catalog 20, pose 132, sky 102, learning 98,
+  app 83 tests (522 in all), 0 failures, errors, skipped (counted from the XML reports).
+- The app suite also passed three runs in a row after the test fix (57 tests at that point).
+- Emulator `Medium_Phone_API_36.1`, debug build, London, demo data, walked through with
+  screenshots: Home (tags, journal tile "· 3 badges", the Try this card) → Explore (globe, ISS
+  chosen by `explore?object=25544`, card) → "Open details" → the ISS details screen; Sky card →
+  "All about it" / "See it around Earth" → Explore → Back to the Sky card; Power lab (picture,
+  "Move into shadow") → Journal shows "Lab scientist" earned and "tried 1 lab"; a lesson picture
+  ("Two jobs for a rocket") and the debug picture gallery. Earlier in the phase: Search, ISS
+  details and More detail, the city picker, Passes (13 passes in 48 h), Journal after saving a
+  pass (Explorer and Sky planner earned).
+- No commits by the agent; `git grep` finds no child's name in the tree.
+
+### Not checked yet
+- A real phone: Explore's frame rate, heat and battery on a low-end GPU; Explore with more than
+  the demo's 429 objects; the no-OpenGL-ES-3.0 fallback text.
+- TalkBack by ear on any of the new screens; "Read it to me" listened to; pinch in Explore (adb has
+  no two-finger input).
+- Font scale 1.5, night colours and landscape on the new screens on the device (the agents checked
+  Explore in landscape and night colours, and the labs not at all).
+- Lesson recap pictures: Pip is drawn with general props (Moon and satellite when cheering, a "?"
+  when thinking), while most recap descriptions name props from their own lesson (a phone with
+  four signals, a lamp and a ball, a magnifying glass); lessons 1 and 17 match. Drawing those
+  props, or rewording the descriptions, is a choice for the owner.
+- Explore in portrait with a card open: its buttons cover the lower part of the globe, and the
+  chosen object's label can sit behind them.
+
+## Phase 3 — full view, real pictures of Earth, a painted sky, the owner's artwork (2026-12-03)
+
+The owner asked for a much larger view when looking through the sky or at the satellites, a more
+realistic map with weather and the right terrain, more realistic satellite pictures, and icons and
+images made from the new `logos/` folder.
+
+### Full view
+- **Sky** and **Explore around Earth** hide the system bars while open (`ui/FullScreen.kt`; a
+  swipe from the edge brings them back for a moment). The picture has the whole screen; the card
+  is folded into one strip that names what is chosen ("▲ More" opens it, "▼ Show more of the
+  sky / of Earth" folds it); the six move buttons are behind "Move buttons", out from the start
+  when a screen reader's explore-by-touch is on.
+- The globe starts closer (3.8 Earth radii from the centre, was 6): about three quarters of the
+  screen's width.
+- The Sky strip keeps "Never look at the Sun" in daytime, so the warning cannot be folded away.
+
+### Real pictures of Earth (`data/EarthPictures.kt`, `ExploreRenderer.kt`, `docs/explore.md` §2a)
+- The flat two-colour globe picture is gone. The globe now wears NASA pictures: a real picture
+  of the whole Earth on one day with that day's clouds (bundled: 2 December 2026), or the
+  cloud-free Blue Marble map of the season (four of them, chosen by month), with the Black Marble
+  city lights on the night side, a glow of air round the day side and a glint of the Sun on the
+  sea. "Real picture / Map" is a choice in the Show sheet.
+- The real picture always carries its date, and the Show sheet says its clouds are not today's
+  weather. The brief's rule "no weather certainty without a real data source" is kept: this is a
+  real, dated source, and nothing is called a forecast or "now".
+- **Newer pictures are off by default.** A grown-up can switch on "Fetch newer pictures from
+  NASA" in the grown-ups' area: at most one request a day, only on an unmetered network, naming
+  a date and a picture size and nothing about the user. The grown-ups' privacy text now names
+  this second use of the network.
+
+### A painted sky (`feature/sky/SkyColours.kt`, `SkyChartCanvas.kt`, `docs/sky.md` §8)
+- Sky colours follow the Sun's real height for the city and each part's height above the
+  horizon (deep blue by day, a warm band at dusk and dawn, near black at night); the ground is
+  shaded; stars fade in daylight and the brightest glow; the Moon shows the day's real phase;
+  sunlit objects under a dark sky glow.
+- Kept honest: the Sun's direction is still never used, the sky is always clear (no weather is
+  drawn), and the ground is flat and empty (no hills or buildings are suggested). "About this
+  sky" says each of these, and that the Moon's tilt is not worked out.
+
+### Pictures of the objects (`ui/pictures/ObjectPictures.kt`)
+- The space station and Hubble show a real NASA photograph ("Photo: NASA."). Everything else
+  shows a general drawing of its kind (three satellites by job, a rocket stage, four kinds of
+  debris), each captioned as a general picture and not this object. An object of unknown type has
+  no picture. Shown on the Sky card and strip, the Explore card and strip, and the details screen.
+
+### The owner's artwork (`tools/assets/make_brand_assets.py`, from `logos/`)
+- Launcher icon (adaptive foreground, five densities) with the crew; the crew and the name badge
+  on the Welcome screen; the small satellite and debris drawings; and for the store listing
+  `store/play-icon-512.png` and `store/feature-graphic-1024x500.png`.
+- Sources, credits and checksums of the NASA files: `docs/licences/NASA-imagery.md`. The
+  grown-ups' area lists them and says "NASA does not endorse this app."
+
+### Checks run (2026-12-03, main tree, after the last code change)
+- `./gradlew -q :orbit-core:test :catalog:test :pose:test :sky:test :learning:test
+  :app:testDebugUnitTest :app:lintDebug :app:assembleDebug --rerun-tasks` → exit 0; lint "No
+  issues found" (warnings are errors); orbit-core 87, catalog 20, pose 132, sky 102, learning 98,
+  app 107 tests (546 in all), 0 failures, errors, skipped (counted from the XML reports). New
+  tests: `EarthPicturesTest`, `ObjectPicturesTest`, `SkyColoursTest`, `SkyStripTest`. The debug
+  APK is 24.2 MB.
+- Emulator `Medium_Phone_API_36.1` (1080 x 2400), debug build, London, demo data, looked at in
+  screenshots: Explore full screen with the real picture (day side with clouds, night side with
+  city lights, the glow of air), the Show sheet's Earth choice, the Map style; Sky full screen in
+  daytime, at dusk (Prediction, 4:12 PM) and at night (8:08 PM), panned all the way round, and at
+  5:59 AM with the crescent Moon; the Sky card open with the station's photo; the station's
+  details screen; the Welcome screen; the launcher icon. Logcat: "GL ready … OpenGL ES 3.0", no
+  shader error and no crash.
+- `AndroidManifest.xml` now states `ACCESS_NETWORK_STATE` (used to tell Wi-Fi from a metered
+  network). It was already in the merged manifest through WorkManager, so the installed app's
+  permissions are unchanged; tests, lint and the build were run again after this edit (exit 0,
+  "No issues found").
+- No commits by the agent and nothing staged.
+
+### Not checked yet
+- The download of a newer Earth picture inside the app (the switch was left off; the same request
+  was made once from the build machine to make the bundled picture, and the URL builder and the
+  date rule are unit-tested). The grown-ups' "Pictures of Earth" switch was not tapped on the
+  device: the grown-ups' area asked to create a PIN first, and the agent did not set one on the
+  owner's emulator.
+- A real phone: frame rate, memory and heat with three 2048 x 1024 textures; Sky with the camera
+  on in full screen; the first-time system hint "Viewing full screen" on other Android versions.
+- TalkBack by ear on the folded strips; font scale 1.5, landscape and the night-vision colours on
+  the new layouts (the brand pictures are dimmed in night-vision colours, by code, unseen).
+- The Moon's phase picture was seen for one date (a waning crescent); the tilt is not modelled.
+- The season maps other than January (the month decides; only December was run).
+- The store graphics are made but not checked against the Play Console's upload rules.

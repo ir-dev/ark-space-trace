@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -42,13 +41,13 @@ import androidx.compose.ui.unit.dp
 import ark.spacetrace.app.ui.components.ArkIcons
 import ark.spacetrace.app.ui.components.ArkScreen
 import ark.spacetrace.app.ui.components.ArkWordmark
-import ark.spacetrace.app.ui.components.EarthScene
-import ark.spacetrace.app.ui.components.Pip
 import ark.spacetrace.app.ui.components.PillButton
 import ark.spacetrace.app.ui.components.PrimaryButton
 import ark.spacetrace.app.ui.components.SecondaryButton
 import ark.spacetrace.app.ui.components.SpaceBackdrop
 import ark.spacetrace.app.ui.components.StepDots
+import ark.spacetrace.app.ui.pictures.BrandHero
+import ark.spacetrace.app.ui.pictures.BrandLockup
 import ark.spacetrace.app.ui.theme.LocalSpace
 
 /** First launch: a working scene at once, "Explore now", and an optional short tour. No permissions. */
@@ -66,11 +65,10 @@ fun WelcomeScreen(onExploreNow: () -> Unit, onTour: () -> Unit) {
                     // keeping the picture and words centred above the buttons.
                     Spacer(Modifier.weight(0.5f))
                     Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                        // The owner's artwork: the name badge and the crew. The name is also live text below.
+                        BrandLockup(Modifier.align(Alignment.CenterHorizontally).widthIn(max = 300.dp).fillMaxWidth(0.78f))
+                        BrandHero(Modifier.fillMaxWidth())
                         ArkWordmark(Modifier.align(Alignment.CenterHorizontally))
-                        Box(Modifier.fillMaxWidth().aspectRatio(1.3f)) {
-                            EarthScene(Modifier.fillMaxSize())
-                            Pip(Modifier.size(118.dp).align(Alignment.BottomStart), "wave")
-                        }
                         Text(
                             "Hello, explorer!",
                             style = MaterialTheme.typography.displaySmall,

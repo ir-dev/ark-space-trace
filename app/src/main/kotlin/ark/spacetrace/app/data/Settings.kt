@@ -33,6 +33,11 @@ data class Settings(
     val elevationOffsetDeg: Double = 0.0,
     val passWindowHours: Int = 48,
     val updatePolicy: UpdatePolicy = UpdatePolicy.UNMETERED_ONLY,
+    /**
+     * A grown-up allowed the app to fetch one new real picture of the Earth a day from NASA
+     * (parent area). Off by default: it is a request to a server that is not the app's own.
+     */
+    val realEarthPictures: Boolean = false,
     val parentPinHash: String? = null,
     val parentPinSalt: String? = null,
 )
@@ -52,6 +57,7 @@ class SettingsRepository(private val context: Context) {
         val elevation = doublePreferencesKey("elevation_offset_deg")
         val passWindow = intPreferencesKey("pass_window_hours")
         val update = stringPreferencesKey("update_policy")
+        val realEarth = booleanPreferencesKey("real_earth_pictures")
         val pinHash = stringPreferencesKey("parent_pin_hash")
         val pinSalt = stringPreferencesKey("parent_pin_salt")
     }
@@ -72,6 +78,7 @@ class SettingsRepository(private val context: Context) {
         elevationOffsetDeg = this[K.elevation] ?: 0.0,
         passWindowHours = (this[K.passWindow] ?: 48).coerceIn(24, 72),
         updatePolicy = this[K.update]?.let { runCatching { UpdatePolicy.valueOf(it) }.getOrNull() } ?: UpdatePolicy.UNMETERED_ONLY,
+        realEarthPictures = this[K.realEarth] ?: false,
         parentPinHash = this[K.pinHash],
         parentPinSalt = this[K.pinSalt],
     )
@@ -92,6 +99,7 @@ class SettingsRepository(private val context: Context) {
             p[K.elevation] = s.elevationOffsetDeg
             p[K.passWindow] = s.passWindowHours.coerceIn(24, 72)
             p[K.update] = s.updatePolicy.name
+            p[K.realEarth] = s.realEarthPictures
             if (s.parentPinHash != null) p[K.pinHash] = s.parentPinHash else p.remove(K.pinHash)
             if (s.parentPinSalt != null) p[K.pinSalt] = s.parentPinSalt else p.remove(K.pinSalt)
         }

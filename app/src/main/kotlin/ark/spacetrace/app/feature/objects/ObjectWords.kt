@@ -139,7 +139,8 @@ object ObjectWords {
 
     fun km(v: Double): String = if (v >= 100) "${grouped(v.roundToInt())} km" else "${fmt(v, 1)} km"
 
-    fun speed(kmS: Double): String = "${fmt(kmS, 1)} km per second (about ${grouped((kmS * 3600).roundToInt())} km per hour)"
+    /** Same precision as the Explore card (ExploreWords.speed), so one object never shows two speeds. */
+    fun speed(kmS: Double): String = "${fmt(kmS, 2)} km per second (about ${grouped((kmS * 36).roundToInt() * 100)} km per hour)"
 
     fun minutes(m: Double): String = when {
         m < 120 -> "${m.roundToInt()} minutes"

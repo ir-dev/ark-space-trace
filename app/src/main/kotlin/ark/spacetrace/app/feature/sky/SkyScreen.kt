@@ -65,6 +65,11 @@ import ark.spacetrace.app.data.City
 import ark.spacetrace.app.data.CityRepository
 import ark.spacetrace.app.data.DataMode
 import ark.spacetrace.app.data.Settings
+import ark.spacetrace.app.feature.explore.FoldButton
+import ark.spacetrace.app.feature.explore.PanelStrip
+import ark.spacetrace.app.feature.explore.SceneButton
+import ark.spacetrace.app.feature.explore.touchExploration
+import ark.spacetrace.app.ui.FullScreenView
 import ark.spacetrace.app.ui.components.BackButton
 import ark.spacetrace.app.ui.components.ChildTarget
 import ark.spacetrace.app.ui.components.ChoiceButton
@@ -72,6 +77,7 @@ import ark.spacetrace.app.ui.components.PrimaryButton
 import ark.spacetrace.app.ui.components.SecondaryButton
 import ark.spacetrace.app.ui.components.SectionTitle
 import ark.spacetrace.app.ui.components.Tag
+import ark.spacetrace.app.ui.pictures.ObjectPictures
 import ark.spacetrace.app.ui.theme.LocalSpace
 import ark.spacetrace.catalog.CatalogObject
 import ark.spacetrace.pose.Alignment as PoseAlignment
@@ -179,6 +185,11 @@ private fun SkyMain(
     var cameraFov by remember { mutableStateOf<CameraFovResult?>(null) }
     var cameraNote by rememberSaveable { mutableStateOf<String?>(null) }
     var lineUpTarget by rememberSaveable { mutableStateOf<String?>(null) }
+    // The sky has the whole screen: the card is folded into a short strip until it is asked for,
+    // and the move buttons are tucked away for fingers that can drag and pinch.
+    var panelOpen by rememberSaveable { mutableStateOf(false) }
+    var padOpen by rememberSaveable { mutableStateOf(touchExploration(context)) }
+    FullScreenView()
 
     val phoneMode = followPhone && support != SensorSupport.NONE
     val pose = rememberSkyPose(active = phoneMode)
@@ -287,6 +298,7 @@ private fun SkyMain(
                     highlightStar = lineUpTarget?.takeIf { it != MOON_TARGET },
                     labelKeepOutTopPx = topBarPx,
                     labelKeepOutBottomPx = bottomPanelPx,
+                    southern = city.lat < 0,
                 ),
                 palette = p,
                 probe = probe,
@@ -317,7 +329,7 @@ private fun SkyMain(
                 BackButton(onBack)
                 Column(Modifier.weight(1f).padding(horizontal = 8.dp)) {
                     Text(
-                        "Sky for ${city.name}", style = MaterialTheme.typography.titleLarge, color = p.text,
+                        "Sky for ${city.name}", style = MaterialTheme.typography.titleMedium, color = p.text,
                         maxLines = 1, overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.background(Color(0xE60B1630), RoundedCornerShape(8.dp)).padding(horizontal = 6.dp),
                     )
@@ -366,30 +378,58 @@ private fun SkyMain(
                     .windowInsetsPadding(WindowInsets.safeDrawing).padding(horizontal = 8.dp, vertical = 6.dp),
                 verticalArrangement = Arrangement.spacedBy(6.dp),
             ) {
-                if (!phoneMode && sheet == Sheet.NONE) TouchPad(
-                    onLook = { dAz, dEl -> touchAz = ((touchAz + dAz) % 360 + 360) % 360; touchEl = (touchEl + dEl).coerceIn(-10.0, 90.0) },
-                    onZoom = { f -> touchFov = (touchFov / f).coerceIn(MIN_FOV, MAX_FOV) },
-                    modifier = Modifier.align(Alignment.End),
-                )
-                val panelMax = (maxCard * 0.42f).coerceAtLeast(160.dp)
-                Surface(
+                if (!phoneMode && sheet == Sheet.NONE) {
+                    Column(Modifier.align(Alignment.End), horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        if (padOpen) TouchPad(
+                            onLook = { dAz, dEl -> touchAz = ((touchAz + dAz) % 360 + 360) % 360; touchEl = (touchEl + dEl).coerceIn(-10.0, 90.0) },
+                            onZoom = { f -> touchFov = (touchFov / f).coerceIn(MIN_FOV, MAX_FOV) },
+                        )
+                        SceneButton(if (padOpen) "Hide buttons" else "Move buttons", selected = padOpen) { padOpen = !padOpen }
+                    }
+                }
+                val aboveCount = remember(frame, objects, settings.skyTypes) {
+                    frame?.above?.count { objects[it.id]?.let { o -> SkyWords.filterKey(o.type) in settings.skyTypes } == true } ?: 0
+                }
+                val selectedFailure = when {
+                    selectedObj == null -> null
+                    engine?.has(selectedObj.id) == false -> "We cannot work out where it is: there are no usable orbit data for it."
+                    frame?.selectedFailure != null -> SkyWords.span(ark.spacetrace.orbit.EpochSpan.UNSUPPORTED)
+                    else -> null
+                }
+                if (!panelOpen) {
+                    // Folded: what was just saved, and why the camera is off, still get said.
+                    toast?.let { msg ->
+                        Banner(msg, p.good, dark = true)
+                        LaunchedEffect(msg) { delay(3000); vm.clearToast() }
+                    }
+                    cameraNote?.let { Banner(it, p.caution, dark = true) }
+                    val (title, line) = skyStrip(selectedObj, frame, selectedFailure, city.name, aboveCount, phoneMode, kind)
+                    PanelStrip(
+                        title = title,
+                        line = line,
+                        picture = selectedObj?.let { ObjectPictures.of(it) },
+                        shape = selectedObj?.type,
+                        onOpen = { panelOpen = true },
+                        onClose = if (selectedObj != null) ({ vm.select(null) }) else null,
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                }
+                val panelMax = (maxCard * 0.46f).coerceAtLeast(160.dp)
+                if (panelOpen) Surface(
                     shape = RoundedCornerShape(20.dp),
                     color = p.surface.copy(alpha = 0.95f),
                     border = BorderStroke(1.dp, p.outline),
                     modifier = Modifier.fillMaxWidth().heightIn(max = panelMax),
                 ) {
                     Column(Modifier.verticalScroll(rememberScrollState()).padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        FoldButton("Show more of the sky", down = true) { panelOpen = false }
                         if (selectedObj != null && obs != null) {
                             val st = frame?.selected
                             SelectedCard(
                                 info = SelectedInfo(
                                     obj = selectedObj,
                                     state = st,
-                                    failure = when {
-                                        engine?.has(selectedObj.id) == false -> "We cannot work out where it is: there are no usable orbit data for it."
-                                        frame?.selectedFailure != null -> SkyWords.span(ark.spacetrace.orbit.EpochSpan.UNSUPPORTED)
-                                        else -> null
-                                    },
+                                    failure = selectedFailure,
                                     pass = pass,
                                     summary = engine?.orbitSummary(selectedObj.id),
                                     epoch = engine?.elementEpoch(selectedObj.id),
@@ -416,7 +456,7 @@ private fun SkyMain(
                             IdleHint(
                                 light = frame?.light,
                                 cityName = city.name,
-                                aboveCount = frame?.above?.count { objects[it.id]?.let { o -> SkyWords.filterKey(o.type) in settings.skyTypes } == true } ?: 0,
+                                aboveCount = aboveCount,
                                 issAvailable = engine?.has(SkyWords.ISS_ID) == true,
                                 phoneMode = phoneMode,
                                 kind = kind,
@@ -619,6 +659,42 @@ private fun LineUpPanel(
     }
     Text("Turned by hand: ${headingOffset.roundToInt()}°", style = MaterialTheme.typography.bodyMedium, color = p.textMuted)
     SecondaryButton("Undo all lining up", Modifier.fillMaxWidth(), onClick = onReset)
+}
+
+/**
+ * The two lines of the folded strip: what is chosen and where it is, or what to do when nothing is
+ * chosen. The daytime sentence stays here too, so the Sun warning is never folded away.
+ */
+internal fun skyStrip(
+    selected: CatalogObject?,
+    frame: SkyFrame?,
+    failure: String?,
+    cityName: String,
+    aboveCount: Int,
+    phoneMode: Boolean,
+    kind: SkyTimeKind,
+): Pair<String, String> {
+    if (selected != null) {
+        val st = frame?.selected
+        val line = when {
+            failure != null -> "We cannot work out where it is."
+            st == null -> "Working out where it is…"
+            st.elevationDeg > 0 -> SkyWords.whereInSky(st.azimuthDeg, st.elevationDeg).replaceFirstChar { it.uppercase() } + " · " + SkyWords.visibilityShort(st.visibility)
+            else -> if (kind == SkyTimeKind.NOW) "Below the horizon right now" else "Below the horizon at that time"
+        }
+        return selected.name to line
+    }
+    val title = if (phoneMode) "Move the phone around. Tap a shape." else "Drag the sky. Tap a shape."
+    val line = when {
+        frame == null -> "Getting the sky ready…"
+        frame.light == SkyLight.DAY -> "Daytime: the sky is too bright to see satellites. Never look at the Sun."
+        aboveCount > 0 -> (if (aboveCount == 1) "1 thing is" else "$aboveCount things are") + " above $cityName's horizon " + when (kind) {
+            SkyTimeKind.NOW -> "now"
+            else -> "at that time"
+        }
+        else -> "Nothing from the app's catalogue is above the horizon"
+    }
+    return title to line
 }
 
 /** Buttons that do what dragging and pinching do (brief §6: no interaction is gesture-only). */

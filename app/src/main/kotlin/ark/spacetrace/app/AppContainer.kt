@@ -5,12 +5,14 @@ import ark.spacetrace.app.data.CatalogRepository
 import ark.spacetrace.app.data.CatalogState
 import ark.spacetrace.app.data.CityRepository
 import ark.spacetrace.app.data.ContentRepository
+import ark.spacetrace.app.data.EarthTodayRepository
 import ark.spacetrace.app.data.SettingsRepository
 import ark.spacetrace.app.feature.journal.JournalDatabase
 import ark.spacetrace.app.speech.Narrator
 import java.time.Clock
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -27,6 +29,8 @@ class AppContainer(context: Context, val clock: Clock = Clock.systemUTC()) {
     val cities by lazy { CityRepository(app.assets) }
     val content by lazy { ContentRepository(app.assets) }
     val catalog by lazy { CatalogRepository(app, BuildConfig.VERSION_CODE, BuildConfig.SNAPSHOT_BASE_URL) }
+    /** Real pictures of the whole Earth; downloads happen only when a grown-up has switched them on. */
+    val earthToday by lazy { EarthTodayRepository(app) { settings.settings.first().realEarthPictures } }
     val journalDb by lazy { JournalDatabase.open(app) }
     val narrator by lazy { Narrator(app) }
 
@@ -54,6 +58,7 @@ class AppContainer(context: Context, val clock: Clock = Clock.systemUTC()) {
             runCatching { cities }
             runCatching { content.load() }
             catalog.load()
+            runCatching { earthToday.load() }
             runCatching { cities.warmSearch() }
         }
     }

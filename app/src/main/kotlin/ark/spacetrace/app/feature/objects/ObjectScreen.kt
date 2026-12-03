@@ -53,11 +53,14 @@ import ark.spacetrace.app.ui.components.ReadToMeButton
 import ark.spacetrace.app.ui.components.SecondaryButton
 import ark.spacetrace.app.ui.components.SectionTitle
 import ark.spacetrace.app.ui.components.Tag
+import ark.spacetrace.app.ui.pictures.ObjectPictureCard
+import ark.spacetrace.app.ui.pictures.ObjectPictures
 import ark.spacetrace.app.ui.theme.LocalSpace
 import ark.spacetrace.catalog.CatalogObject
 import ark.spacetrace.orbit.Geodetic
 import ark.spacetrace.orbit.PassSearchResult
 import ark.spacetrace.sky.SkyFailure
+import ark.spacetrace.sky.SkyVisibility
 import ark.spacetrace.sky.SkyObjectState
 import ark.spacetrace.sky.SkySkipReason
 import java.time.Instant
@@ -178,6 +181,8 @@ private fun ObjectDetails(o: CatalogObject, data: SpaceData, settings: Settings,
             data.dataTag?.let { Tag(it, color = if (data.demo) p.caution else p.good) }
             if (favourite) Tag("★ Favourite", color = p.accent)
         }
+        // A real photo for the two that have one in the app; a general drawing of its kind otherwise.
+        ObjectPictures.of(o)?.let { ObjectPictureCard(it) }
 
         InfoCard("What it is", listOfNotNull(purpose, ObjectWords.brightNote(o)).joinToString(" "), accent = p.accent2, icon = ArkIcons.satellite)
         if (cameDown != null) Callout(cameDown, color = p.accent3)
@@ -185,7 +190,8 @@ private fun ObjectDetails(o: CatalogObject, data: SpaceData, settings: Settings,
         SectionTitle(if (data.isReplay) "On the replay day" else "Right now")
         Text(where, style = MaterialTheme.typography.bodyLarge, color = p.text, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
         live?.state?.let { s ->
-            if (data.city != null) Text(SkyWords.visibility(s.visibility, o.type, live = !data.isReplay), style = MaterialTheme.typography.bodyLarge, color = p.textMuted)
+            // "Below the horizon" is already said by the sentence above; the others add to it.
+            if (data.city != null && s.visibility != SkyVisibility.BELOW_HORIZON) Text(SkyWords.visibility(s.visibility, o.type, live = !data.isReplay), style = MaterialTheme.typography.bodyLarge, color = p.textMuted)
             FactRow("Height above Earth", ObjectWords.km(s.altitudeKm))
             FactRow("Speed", ObjectWords.speed(s.inertialSpeedKmS))
             if (data.city != null) FactRow("Distance from your observing city", ObjectWords.km(s.rangeKm))
@@ -202,7 +208,7 @@ private fun ObjectDetails(o: CatalogObject, data: SpaceData, settings: Settings,
 
         // The four actions the brief asks for, plus a favourite. Each says what it does in words.
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            if (canPlace) PrimaryButton("Follow in space", Modifier.fillMaxWidth(), icon = ArkIcons.earth, color = p.accent3) { actions.follow(o.id) }
+            if (canPlace) PrimaryButton("See it around Earth", Modifier.fillMaxWidth(), icon = ArkIcons.earth, color = p.accent3) { actions.follow(o.id) }
             if (canPlace) PrimaryButton("Show in the sky", Modifier.fillMaxWidth(), icon = ArkIcons.sky, color = p.accent2) { actions.showInSky(o.id) }
             val (lesson, label) = ObjectWords.lessonFor(o)
             SecondaryButton(label, Modifier.fillMaxWidth(), icon = ArkIcons.book) { actions.lesson(lesson) }

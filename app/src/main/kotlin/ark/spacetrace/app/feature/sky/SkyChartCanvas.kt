@@ -19,6 +19,8 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.rotate
+import androidx.compose.ui.graphics.drawscope.scale
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.contentDescription
@@ -78,6 +80,8 @@ data class SkyChartOptions(
     /** Heights [px] of the controls drawn over the top and bottom of the chart: names stay out from under them. */
     val labelKeepOutTopPx: Int = 0,
     val labelKeepOutBottomPx: Int = 0,
+    /** The observing city is south of the equator: the Moon's lit side is drawn mirrored. */
+    val southern: Boolean = false,
 )
 
 /**
@@ -165,6 +169,10 @@ private class ChartDraw(
     private val dp = s.density
     private fun px(v: Float) = v * dp
 
+    /** How high the Sun is for the sky being drawn; a dark sky until the first one is worked out. */
+    private var sunDeg = SkyColours.UNKNOWN_SUN_DEG
+    private fun themed(c: Color): Color = if (p.isNight) SkyColours.dimmed(c) else c
+
     fun draw(frame: SkyFrame?, source: SkyViewSource, hfovDeg: Double) {
         probe.positions.clear()
         probe.selectedOnScreen = false
@@ -178,7 +186,8 @@ private class ChartDraw(
         probe.viewPort = vp
         probe.basis = basis
         probe.waitingForSensor = basis == null
-        background(frame?.light)
+        sunDeg = frame?.sunElevationDeg ?: SkyColours.UNKNOWN_SUN_DEG
+        background(basis, vp)
         if (basis == null || !vp.isValid) return
         ground(basis, vp)
         grid(basis, vp)
@@ -198,18 +207,46 @@ private class ChartDraw(
 
     // ------------------------------------------------------------------------------ background
 
-    private fun background(light: SkyLight?) {
+    private fun background(basis: ViewBasis?, vp: ViewPort) {
         if (o.camera) {
             // A light veil keeps markers readable on a bright camera picture; the picture stays visible.
             s.drawRect(Color.Black.copy(alpha = 0.18f))
             return
         }
-        val (top, bottom) = when (light) {
-            SkyLight.DAY -> if (p.isNight) Color(0xFF0D1D33) to Color(0xFF1B3550) else Color(0xFF1C4A80) to Color(0xFF4F7FB3)
-            SkyLight.TWILIGHT -> if (p.isNight) Color(0xFF070B18) to Color(0xFF141C36) else Color(0xFF101A40) to Color(0xFF34457C)
-            else -> p.skyTop to p.skyHorizon
+        // The colours follow the Sun's real height and the height above the horizon of each part
+        // of the picture: darkest straight up, lightest in the thick air low down.
+        val brush = if (basis != null && vp.isValid) alongUp(basis, vp) { el -> themed(SkyColours.at(sunDeg, el)) }
+        else Brush.verticalGradient(listOf(themed(SkyColours.zenith(sunDeg)), themed(SkyColours.horizon(sunDeg))))
+        s.drawRect(brush)
+    }
+
+    /**
+     * A gradient that runs across the screen in the direction in which the sky gets higher, with
+     * the colour that [colourAt] gives for the elevation [deg] of each step. It follows the phone
+     * when it is tilted or rolled, and is exact along the line through the middle of the screen.
+     */
+    private fun alongUp(basis: ViewBasis, vp: ViewPort, colourAt: (Double) -> Color): Brush {
+        var gx = basis.right.z
+        var gy = -basis.up.z
+        val len = kotlin.math.sqrt(gx * gx + gy * gy)
+        if (len < 1e-6) { gx = 0.0; gy = -1.0 } else { gx /= len; gy /= len }
+        val reach = kotlin.math.abs(gx) * vp.widthPx / 2 + kotlin.math.abs(gy) * vp.heightPx / 2
+        val f = vp.focalLengthPx
+        val colours = ArrayList<Color>(GRADIENT_STEPS + 1)
+        for (i in 0..GRADIENT_STEPS) {
+            val t = -reach + 2 * reach * i / GRADIENT_STEPS
+            // The direction seen at this step: forward, plus t pixels along the "higher" direction.
+            val z = f * basis.forward.z + t * (gx * basis.right.z - gy * basis.up.z)
+            val n = kotlin.math.sqrt(f * f + t * t)
+            colours += colourAt(Math.toDegrees(kotlin.math.asin((z / n).coerceIn(-1.0, 1.0))))
         }
-        s.drawRect(Brush.verticalGradient(listOf(top, bottom)))
+        val cx = vp.widthPx / 2
+        val cy = vp.heightPx / 2
+        return Brush.linearGradient(
+            colours,
+            start = Offset((cx - gx * reach).toFloat(), (cy - gy * reach).toFloat()),
+            end = Offset((cx + gx * reach).toFloat(), (cy + gy * reach).toFloat()),
+        )
     }
 
     private fun ground(basis: ViewBasis, vp: ViewPort) {
@@ -220,10 +257,17 @@ private class ChartDraw(
                 for (i in 1 until poly.size) lineTo(poly[i].x.toFloat(), poly[i].y.toFloat())
                 close()
             }
-            s.drawPath(path, if (o.camera) p.ground.copy(alpha = 0.45f) else p.ground)
+            if (o.camera) s.drawPath(path, p.ground.copy(alpha = 0.45f))
+            else {
+                // Plain ground, a little lighter beside the horizon. It is a flat stand-in: the app
+                // does not know the hills, trees or buildings around the observer, and draws none.
+                val near = themed(SkyColours.groundNear(sunDeg))
+                val far = themed(SkyColours.groundFar(sunDeg))
+                s.drawPath(path, alongUp(basis, vp) { el -> lerp(near, far, (-el / GROUND_FADE_DEG).coerceIn(0.0, 1.0).toFloat()) })
+            }
         }
         SkyChart.horizonSegment(basis, vp)?.let { (a, b) ->
-            s.drawLine(p.accent2, Offset(a.x.toFloat(), a.y.toFloat()), Offset(b.x.toFloat(), b.y.toFloat()), strokeWidth = px(3f))
+            s.drawLine(p.accent2, Offset(a.x.toFloat(), a.y.toFloat()), Offset(b.x.toFloat(), b.y.toFloat()), strokeWidth = px(2.5f))
         }
     }
 
@@ -272,7 +316,21 @@ private class ChartDraw(
             if (!SkyChart.onScreen(pt, vp)) return@forEachIndexed
             val r = px((3.4f - 0.55f * star.vMag.toFloat()).coerceIn(1.3f, 3.6f))
             val highlighted = o.highlightStar == star.name
-            s.drawCircle(Color(0xFFFFF1D6), r, Offset(pt.x.toFloat(), pt.y.toFloat()))
+            val c = Offset(pt.x.toFloat(), pt.y.toFloat())
+            // Stars fade as the sky gets bright, as real ones do; one being lined up stays clear.
+            val strength = if (o.camera || highlighted) 1f else SkyColours.starStrength(sunDeg)
+            if (star.vMag < 1.5) {
+                // The brightest stars get a soft glow, and the very brightest a small sparkle.
+                s.drawCircle(STAR.copy(alpha = 0.10f * strength), r * 3.0f, c)
+                s.drawCircle(STAR.copy(alpha = 0.18f * strength), r * 1.9f, c)
+            }
+            if (star.vMag < 0.3) {
+                val arm = r * 3.4f
+                val glint = STAR.copy(alpha = 0.55f * strength)
+                s.drawLine(glint, Offset(c.x - arm, c.y), Offset(c.x + arm, c.y), px(1f), StrokeCap.Round)
+                s.drawLine(glint, Offset(c.x, c.y - arm), Offset(c.x, c.y + arm), px(1f), StrokeCap.Round)
+            }
+            s.drawCircle(STAR.copy(alpha = strength.coerceAtLeast(0.45f)), r, c)
             if (highlighted) s.drawCircle(p.accent, px(14f), Offset(pt.x.toFloat(), pt.y.toFloat()), style = Stroke(px(3f)))
             if ((o.labels && star.vMag < 0.9) || highlighted) {
                 val key = STAR_KEY_BASE - i
@@ -288,8 +346,25 @@ private class ChartDraw(
         val pt = SkyProjector.project(m.azimuthDeg, m.elevationDeg, basis, vp) ?: return
         if (!SkyChart.onScreen(pt, vp, px(20f).toDouble())) return
         val c = Offset(pt.x.toFloat(), pt.y.toFloat())
-        val r = px(11f) // enlarged; the real Moon is about half a degree across
-        s.drawCircle(Color(0xFFEDE6D3), r, c)
+        val r = px(14f) // enlarged; the real Moon is about half a degree across
+        val lit = m.illuminatedFraction.coerceIn(0.0, 1.0).toFloat()
+        if (!o.camera && sunDeg < 0.0) {
+            // Moonlight: a soft glow that grows with the lit part.
+            s.drawCircle(MOON_LIT.copy(alpha = 0.05f + 0.07f * lit), r * 2.3f, c)
+            s.drawCircle(MOON_LIT.copy(alpha = 0.07f + 0.10f * lit), r * 1.55f, c)
+        }
+        // The whole disc, dim, then today's lit part on top: the real phase for this day.
+        s.drawCircle(MOON_DARK, r, c)
+        val shape = MoonShape.of(m.illuminatedFraction, m.waxing, o.southern)
+        val half = r * kotlin.math.abs(shape.terminator)
+        val litPath = Path().apply {
+            moveTo(c.x, c.y - r)
+            arcTo(androidx.compose.ui.geometry.Rect(c.x - r, c.y - r, c.x + r, c.y + r), -90f, 180f, false)
+            if (half < 0.5f) lineTo(c.x, c.y - r)
+            else arcTo(androidx.compose.ui.geometry.Rect(c.x - half, c.y - r, c.x + half, c.y + r), 90f, if (shape.terminator > 0) -180f else 180f, false)
+            close()
+        }
+        s.scale(if (shape.litOnRight) 1f else -1f, 1f, c) { drawPath(litPath, MOON_LIT) }
         s.drawCircle(Color(0xFF6E6A5E), r, c, style = Stroke(px(1.5f)))
         if (o.highlightMoon) s.drawCircle(p.accent, r + px(8f), c, style = Stroke(px(3f)))
         names[MOON_KEY] = "Moon"
@@ -340,6 +415,9 @@ private class ChartDraw(
             probe.positions += st.id to pt
             val c = Offset(pt.x.toFloat(), pt.y.toFloat())
             if (st.visibility == SkyVisibility.POTENTIALLY_VISIBLE) {
+                // In sunlight under a dark sky: it glows, with a ring so the sign is not colour alone.
+                s.drawCircle(p.accent.copy(alpha = 0.14f), r * 2.8f, c)
+                s.drawCircle(p.accent.copy(alpha = 0.22f), r * 1.9f, c)
                 s.drawCircle(p.accent.copy(alpha = 0.9f), r * 1.9f, c, style = Stroke(px(2f)))
             }
             marker(obj.type, c, r, typeColour(obj.type), filled = st.sunlit == true)
@@ -513,6 +591,12 @@ private class ChartDraw(
         const val TRACK_KEY_TOP = -11L
         const val TRACK_KEY_SET = -12L
         val TRACK_KEYS = setOf(TRACK_KEY_RISE, TRACK_KEY_TOP, TRACK_KEY_SET)
+        const val GRADIENT_STEPS = 10
+        /** The ground reaches its darkest this far [deg] below the horizon. */
+        const val GROUND_FADE_DEG = 35.0
+        val STAR = Color(0xFFFFF1D6)
+        val MOON_LIT = Color(0xFFF3ECD8)
+        val MOON_DARK = Color(0xFF2A303C)
     }
 }
 

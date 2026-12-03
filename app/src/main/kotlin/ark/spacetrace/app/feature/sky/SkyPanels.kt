@@ -65,6 +65,8 @@ import ark.spacetrace.app.ui.components.Pip
 import ark.spacetrace.app.ui.components.PrimaryButton
 import ark.spacetrace.app.ui.components.SecondaryButton
 import ark.spacetrace.app.ui.components.Tag
+import ark.spacetrace.app.ui.pictures.ObjectPictureCard
+import ark.spacetrace.app.ui.pictures.ObjectPictures
 import ark.spacetrace.app.ui.theme.LocalSpace
 import ark.spacetrace.app.ui.theme.SpacePalette
 import ark.spacetrace.catalog.CatalogObject
@@ -248,6 +250,7 @@ fun SelectedCard(
             Tag("Status: ${SkyWords.statusName(o.opsStatus)}", color = p.accent4)
             if (info.favourite) Tag("★ Favourite", color = p.accent)
         }
+        ObjectPictures.of(o)?.let { ObjectPictureCard(it) }
         Text(where, style = MaterialTheme.typography.bodyLarge, color = p.text)
         if (vis != null) Text(vis, style = MaterialTheme.typography.bodyLarge, color = p.textMuted)
         if (st != null) Text("Distance from your observing city: ${km(st.rangeKm)}", style = MaterialTheme.typography.bodyLarge, color = p.textMuted)
@@ -256,7 +259,7 @@ fun SelectedCard(
         if (moreDetail) MoreDetail(info)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             SecondaryButton("All about it", onClick = onDetails)
-            if (onFollow != null) SecondaryButton("Follow in space", onClick = onFollow)
+            if (onFollow != null) SecondaryButton("See it around Earth", onClick = onFollow)
             SecondaryButton("Save to my journal", onClick = onSave)
             val next = (info.pass as? PassInfo.Ready)?.track?.pass
             if (next != null) SecondaryButton("Save the next pass") { onSavePass(next) }
@@ -478,7 +481,10 @@ fun AboutThisSky(cityName: String, demo: Boolean, attribution: String?) {
     val lines = listOfNotNull(
         "The dots are predictions from orbit data, not live pictures or tracking.",
         "They are worked out for the centre of $cityName. If you are far from it, times and directions are a little different.",
-        "The horizon is flat here. Real hills, trees and buildings hide the lowest part of the sky.",
+        "The horizon is flat here. Real hills, trees and buildings hide the lowest part of the sky. The app does not know them and draws none.",
+        "The sky's colours follow how high the Sun is in $cityName. The drawn sky is always clear: the app does not know about clouds or weather.",
+        "The glow at dusk and dawn is drawn all the way round. It does not show where the Sun is. Never look at the Sun.",
+        "The Moon's shape is right for the day. Its tilt is not worked out.",
         "Only catalogued objects in this app's data are shown. Most debris is far too small to see with your eyes or a phone.",
         "The camera picture is only a background. The app does not find or recognise anything in it, and nothing is saved.",
         "Phone compasses can be a few degrees off. \"Line up\" helps.",

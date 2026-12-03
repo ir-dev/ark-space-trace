@@ -30,8 +30,8 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import ark.spacetrace.app.data.Settings
-import ark.spacetrace.app.feature.PendingScreen
 import ark.spacetrace.app.feature.city.CityPickerScreen
+import ark.spacetrace.app.feature.explore.ExploreScreen
 import ark.spacetrace.app.feature.home.HomeActions
 import ark.spacetrace.app.feature.learn.GlossaryScreen
 import ark.spacetrace.app.feature.learn.LearnScreen
@@ -158,8 +158,15 @@ private fun ArkNavHost(settings: Settings, reduced: Boolean) {
                 onFollow = { nav.navigate(Routes.explore(it)) },
             )
         }
-        composable(Routes.EXPLORE, arguments = listOf(navArgument("objectId") { type = NavType.StringType; nullable = true })) {
-            PendingScreen("Explore", back)
+        composable(Routes.EXPLORE, arguments = listOf(navArgument("objectId") { type = NavType.StringType; nullable = true })) { entry ->
+            ExploreScreen(
+                settings = settings,
+                initialObjectId = entry.arguments?.getString("objectId")?.toLongOrNull(),
+                onBack = back,
+                onOpenObject = { nav.navigate(Routes.obj(it)) },
+                onShowInSky = { nav.navigate(Routes.sky(it)) },
+                onLesson = { nav.navigate(Routes.lesson(it)) },
+            )
         }
         composable(Routes.LEARN) {
             LearnScreen(onBack = back, onLesson = { nav.navigate(Routes.lesson(it)) }, onLab = { nav.navigate(Routes.lab(it)) }, onGlossary = { nav.navigate(Routes.GLOSSARY) })

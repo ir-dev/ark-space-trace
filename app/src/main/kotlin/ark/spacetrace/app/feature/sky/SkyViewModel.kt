@@ -58,6 +58,8 @@ data class SkyFrame(
     val stars: List<StarInSky>,
     val light: SkyLight,
     val failedCount: Int,
+    /** Height of the Sun [deg], for the colours of the drawn sky. Its direction is never kept. */
+    val sunElevationDeg: Double = SkyColours.UNKNOWN_SUN_DEG,
 )
 
 sealed interface PassInfo {
@@ -232,6 +234,7 @@ class SkyViewModel(private val c: AppContainer) : ViewModel() {
                     stars = base.stars,
                     light = snap.light,
                     failedCount = base.failed.size,
+                    sunElevationDeg = snap.sunElevationDeg,
                 )
                 delay(FRAME_MS)
             }

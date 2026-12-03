@@ -68,6 +68,13 @@ class ObjectWordsTest {
         assertTrue(ObjectWords.cameDown(obj(decay = "2024-05-01"))!!.contains("2024"))
     }
 
+    @Test fun speedMatchesTheExploreCard() {
+        // Explore shows "7.66 km every second (about 27,600 km/h)"; the details screen must show the same numbers.
+        val kmS = 7.66
+        assertEquals("${ObjectWords.fmt(kmS, 2)} km per second (about ${ObjectWords.grouped(27_600)} km per hour)", ObjectWords.speed(kmS))
+        assertTrue(ark.spacetrace.app.feature.explore.ExploreWords.speed(kmS).contains(ObjectWords.grouped(27_600)))
+    }
+
     @Test fun lessonLinksFollowWhatTheObjectIs() {
         assertEquals("satellite-navigation", ObjectWords.lessonFor(obj(groups = listOf("gps-ops"))).first)
         assertEquals("what-is-space-debris", ObjectWords.lessonFor(obj(type = ObjectType.DEBRIS)).first)

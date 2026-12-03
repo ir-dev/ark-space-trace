@@ -9,6 +9,10 @@
 
     <!-- Downloads the shared catalogue file (only when the build has an update address). -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Tells Wi-Fi from a paid-by-the-megabyte network, so that the optional Earth picture is only
+         fetched on Wi-Fi. Already in the merged manifest through WorkManager; stated here because
+         the app's own code relies on it. Granted at install, never asked for. -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <!-- Optional sky camera view, asked for only when a child taps "Use the camera". -->
     <uses-permission android:name="android.permission.CAMERA" />
 

@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+  The crew and the Earth from the app's own artwork (logos/, cut by tools/assets/make_brand_assets.py)
+  fill the whole 108 dp layer, with the three faces inside the 66 dp circle every launcher keeps.
+  The background only shows if a launcher moves the layers apart. The one-colour version stays a drawing.
+-->
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
     <background android:drawable="@drawable/ic_launcher_background" />
-    <foreground android:drawable="@drawable/ic_launcher_foreground" />
+    <foreground android:drawable="@mipmap/ic_launcher_foreground" />
     <monochrome android:drawable="@drawable/ic_launcher_monochrome" />
 </adaptive-icon>

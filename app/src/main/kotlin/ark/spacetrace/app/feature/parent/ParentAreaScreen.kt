@@ -26,7 +26,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
@@ -35,6 +37,9 @@ import ark.spacetrace.app.BuildConfig
 import ark.spacetrace.app.container
 import ark.spacetrace.app.data.CatalogState
 import ark.spacetrace.app.data.DataMode
+import ark.spacetrace.app.data.EarthPictures
+import ark.spacetrace.app.data.EarthTodayRepository
+import ark.spacetrace.app.data.RealEarthPicture
 import ark.spacetrace.app.data.Settings
 import ark.spacetrace.app.data.UpdatePolicy
 import ark.spacetrace.app.feature.journal.JournalExport
@@ -121,6 +126,41 @@ private fun ParentContent(settings: Settings, onChangeCity: () -> Unit, onResetD
         }
     }
 
+    // ---- Real pictures of the Earth ------------------------------------------------------------
+    SectionTitle("Pictures of Earth")
+    val earthPicture by c.earthToday.picture.collectAsState()
+    var earthNote by remember { mutableStateOf<String?>(null) }
+    InfoCard(
+        null,
+        "\"Explore around Earth\" can show a real picture of the whole Earth, clouds and all, taken by the " +
+            "NOAA-20 weather satellite. The app comes with the picture of ${EarthPictures.dayWords(RealEarthPicture.BUNDLED.day)}.\n\n" +
+            "If you switch this on, the app fetches a newer picture from NASA about once a day, on Wi-Fi only " +
+            "(about half a megabyte). Every device asks for the same picture: the request holds a date and " +
+            "nothing about this device, the city or the journal. NASA's server sees this device's internet " +
+            "address, as any website does.\n\n" +
+            "Picture in use: ${EarthPictures.dayWords(earthPicture.day)}" + (if (earthPicture.bundled) " (came with the app)." else " (downloaded)."),
+    ) {
+        SettingSwitch("Fetch newer pictures from NASA", "One picture a day, the same for everyone", settings.realEarthPictures) { on ->
+            earthNote = null
+            scope.launch {
+                c.settings.update { it.copy(realEarthPictures = on) }
+                if (on) {
+                    earthNote = "Looking for a newer picture…"
+                    earthNote = when (val r = c.earthToday.refresh()) {
+                        is EarthTodayRepository.Outcome.Installed -> "Now showing ${EarthPictures.dayWords(r.day)}."
+                        EarthTodayRepository.Outcome.AlreadyCurrent -> "This is already the newest picture."
+                        is EarthTodayRepository.Outcome.Failed -> "No newer picture could be fetched just now (${r.reason}). The app will try again later."
+                        EarthTodayRepository.Outcome.NotAllowed -> null
+                    }
+                } else {
+                    c.earthToday.clear()
+                    earthNote = "Downloaded pictures removed. The picture that came with the app is in use."
+                }
+            }
+        }
+        earthNote?.let { Text(it, style = MaterialTheme.typography.bodyLarge, color = p.textMuted, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }) }
+    }
+
     // ---- City -------------------------------------------------------------------------------
     SectionTitle("Observing city")
     InfoCard(
@@ -188,7 +228,7 @@ private fun ParentContent(settings: Settings, onChangeCity: () -> Unit, onResetD
 
     // ---- Reset ------------------------------------------------------------------------------
     SectionTitle("Start again")
-    InfoCard(null, "Removes the journal, favourites, lesson progress, the chosen city, settings, the PIN and downloaded data from this device.") {
+    InfoCard(null, "Removes the journal, favourites, lesson progress, the chosen city, settings, the PIN and downloaded data and pictures from this device.") {
         SecondaryButton("Reset everything") { confirm = "all" }
     }
 
@@ -199,7 +239,8 @@ private fun ParentContent(settings: Settings, onChangeCity: () -> Unit, onResetD
         "No account, no ads, no analytics, no chat, no in-app purchases. The app does not ask for location, " +
             "microphone, contacts or photos. The camera is optional, used only while the sky camera view is open, " +
             "and nothing it sees is saved or sent. Reading aloud uses a voice installed on the device. " +
-            "The only network request is the catalogue download described above, if this build has one.",
+            "The app uses the network for two things only, both described above: the catalogue download, if this " +
+            "build has one, and the daily picture of Earth from NASA, if you switch it on.",
     ) {
         if (BuildConfig.PRIVACY_URL.isNotBlank()) LinkButton("Read the privacy policy", BuildConfig.PRIVACY_URL)
         if (BuildConfig.SUPPORT_URL.isNotBlank()) LinkButton("Help and contact", BuildConfig.SUPPORT_URL)
@@ -211,7 +252,12 @@ private fun ParentContent(settings: Settings, onChangeCity: () -> Unit, onResetD
             "Orbit model: SGP4, ported from the public code by David Vallado et al. (AIAA 2006-6753).\n" +
             "Compass model: World Magnetic Model 2025 (NOAA NCEI / British Geological Survey), public domain.\n" +
             "City list: Natural Earth populated places, public domain.\n" +
-            "Earth map: drawn for this app from Natural Earth outlines.\n" +
+            "Earth pictures: NASA Blue Marble Next Generation and Black Marble (NASA Earth Observatory), and " +
+            "daily pictures from NASA's Global Imagery Browse Services (GIBS), part of NASA's Earth Science " +
+            "Data and Information System (ESDIS).\n" +
+            "Photographs of the International Space Station and the Hubble Space Telescope: NASA.\n" +
+            "NASA does not endorse this app.\n" +
+            "App artwork (crew, satellites, debris): made for Ark Space Trace.\n" +
             "Fonts: Fredoka (The Fredoka Project Authors) and Nunito (The Nunito Project Authors), " +
             "SIL Open Font License 1.1.\n" +
             "Libraries: AndroidX, Jetpack Compose, CameraX, Room, WorkManager, DataStore, Kotlin and kotlinx " +
@@ -251,6 +297,7 @@ private fun ParentContent(settings: Settings, onChangeCity: () -> Unit, onResetD
                                 val dao = c.journalDb.dao()
                                 dao.clearEntries(); dao.clearFavourites(); dao.clearProgress()
                                 c.catalog.clearDownloads()
+                                c.earthToday.clear()
                                 c.narrator.stop()
                                 c.settings.clearAll()
                                 SnapshotSync.apply(context, Settings().updatePolicy)

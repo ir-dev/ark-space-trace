@@ -391,6 +391,13 @@ class SkyEngine(objects: List<CatalogObject>, val config: SkyConfig = SkyConfig(
     fun elementEpoch(id: Long): Instant? = byId[id]?.propagator?.elements?.epoch
 
     /**
+     * The propagator this engine holds for [id], or `null` for an unknown id. It is immutable and
+     * safe to share between threads, so other views of the same catalogue (the 3D scene,
+     * `scene.OrbitScene`) use it instead of building a second propagator per object.
+     */
+    fun propagator(id: Long): Sgp4Propagator? = byId[id]?.propagator
+
+    /**
      * Share (0..1) of usable objects whose elements still support [at] (span != UNSUPPORTED). The
      * UI uses it to choose "Now" vs "Replay". 0.0 when the engine holds no usable object.
      */

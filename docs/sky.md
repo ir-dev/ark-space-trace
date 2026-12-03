@@ -413,6 +413,39 @@ described in its KDoc, not an exception.
 * **`UNKNOWN`.** Reachable only if the Sun-centre margin cannot be computed (an object inside the
   WGS-84 radius, or non-finite vectors). No test produces it from element data.
 
+### How the chart is painted (app, `feature/sky/SkyChartCanvas.kt`, `SkyColours.kt`)
+
+The drawn sky is meant to look like a sky without claiming more than the module knows:
+
+* **Colours from the Sun's height only.** `SkyColours` blends between six key heights of the Sun
+  (-18°, -12°, -6°, -1°, 4°, 12°): each gives a colour straight up, one at the horizon, and two for
+  the ground. Across the screen the colour follows each part's height above the horizon
+  (`(1 - sin el)^3` towards the horizon colour), along the direction in which the sky gets higher,
+  so it stays right when the phone is tilted or rolled. The daytime sky is kept deeper than a
+  real one so that names and shapes stay readable (tested: luminance below 0.34 everywhere).
+* **No Sun direction.** `SkyFrame.sunElevationDeg` is the only Sun value the screen has. The warm
+  band at dusk and dawn is drawn the same all the way round and does not show where the Sun is;
+  "About this sky" says so.
+* **Always a clear sky.** No clouds, haze or weather are drawn; "About this sky" says the app does
+  not know them.
+* **Flat, empty ground.** A plain shaded area below the horizon line, with no hills, trees or
+  buildings, since the app does not know them and must not suggest that it does.
+* **Stars** are the catalogue's 58 only (none are invented). They fade to 30% in daylight, as a
+  reminder that real ones cannot be seen then, but stay on the chart because they are used for
+  lining up; the brightest get a soft glow.
+* **The Moon** shows the day's real phase (`illuminatedFraction`, `waxing`): a dim whole disc with
+  the lit part on top. It is drawn upright as seen from the northern half of Earth and mirrored
+  for a city south of the equator; its tilt is not computed (see above), and "About this sky"
+  says so. The disc is enlarged (14 dp), not to scale.
+* **Sunlit objects under a dark sky** get a soft glow as well as the ring; shapes and filled or
+  hollow still carry the meaning, never colour or glow alone.
+
+**Full view.** The system bars are hidden while the Sky screen is open, the card is folded into a
+strip that names the chosen object and where it is ("▲ More" opens it, "▼ Show more of the sky"
+folds it), and the six move buttons are behind "Move buttons" (out from the start with a screen
+reader's explore-by-touch). The strip keeps the daytime sentence "Never look at the Sun", so the
+warning is never folded away (tested in `SkyStripTest`).
+
 ---
 
 ## 9. Measured results

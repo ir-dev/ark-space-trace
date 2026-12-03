@@ -182,7 +182,10 @@ fun HomeScreen(settings: Settings, actions: HomeActions) {
                 }
             }
             city != null && catalog?.mode == DataMode.DEMO -> PipSays(
-                "Open the sky for ${city.name} and watch the demo replay. Then find the space station in Explore.", title = "Try this",
+                // Same Now/Replay rule as the data tag: say "replay" only when the sky really replays.
+                if (nowSupported == false) "Open the sky for ${city.name} and watch the demo replay. Then find the space station in Explore."
+                else "Open the sky for ${city.name} and look for the dots from the demo data. Then find the space station in Explore.",
+                title = "Try this",
             ) {
                 SecondaryButton("Look at the sky", onClick = actions.sky)
             }
