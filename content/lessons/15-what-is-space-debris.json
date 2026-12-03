@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "id": "what-is-space-debris",
+  "order": 15,
+  "version": 1,
+  "title": "What is space debris?",
+  "topics": [15],
+  "objective": "I can tell apart working payloads, payloads that stopped working, rocket bodies and fragments, explain why a broken satellite is still listed as a payload, and say why many pieces are too small to track.",
+  "ageGuidance": "Ages 6-8 with a grown-up reading along; ages 9-12 on their own. More detail is for older children and grown-ups.",
+  "minutes": 5,
+  "reviewDate": "2026-12-02",
+  "review": { "status": "unreviewed", "notes": "Author-checked against nasa-odpo-faq, esa-about-space-debris, esa-space-environment-statistics, esa-mitigating-debris, celestrak-satcat-format and celestrak-satcat-status on 2026-12-02. Numbers carry their reference dates. Awaiting human subject review." },
+  "glossary": ["space-debris", "payload-object", "operational-status", "rocket-body", "rocket-stage", "fragment", "low-earth-orbit"],
+  "sources": ["nasa-odpo-faq", "esa-about-space-debris", "esa-space-environment-statistics", "esa-mitigating-debris", "celestrak-satcat-format", "celestrak-satcat-status"],
+  "limits": "The pictures put objects close together so you can see them all; real objects are spread across an enormous amount of space, very far apart. The sorting game is a model. Numbers about debris change over time, so each one in this lesson carries its date. Most debris cannot be seen or detected with an ordinary phone.",
+  "tryTogether": "Gather a working torch, a toy with flat batteries, an empty box and a few paper scraps. Sort them together: which is like a working payload, a payload that stopped working, a rocket body, and fragments? Then tear one scrap into tiny bits. Which things would be hardest to count one by one?",
+  "recap": [
+    "Space debris is anything people put in orbit that no longer does a useful job.",
+    "Old satellites, used rocket bodies and fragments are all debris.",
+    "A satellite that stops working is still a payload. Its status says it no longer works.",
+    "Many pieces are too small to track one by one, so scientists estimate them."
+  ],
+  "related": { "objectTypes": ["payload", "rocket_body", "debris"], "objectIds": [24946, 33773], "orbitFamilies": ["LEO"] },
+  "mascot": [
+    { "phrase": "space clutter", "formalTerm": "space debris (orbital debris)", "note": "Pip's gentle word. Scientists say space debris or orbital debris." },
+    { "phrase": "what it is and how it's doing", "formalTerm": "object type and operational status", "note": "Pip's way to remember that type and status are two separate things in a catalogue." }
+  ],
+  "claims": [
+    { "claim": "Orbital debris is any human-made object in Earth orbit that no longer serves a useful purpose; examples include derelict spacecraft, rocket upper stages, fragments from explosions and collisions, and paint flecks.", "sources": ["nasa-odpo-faq", "esa-space-environment-statistics"], "simplification": "Mission-related objects (such as lens covers) are folded into 'other pieces'." },
+    { "claim": "Catalogues record object type (payload, rocket body, debris, unknown) separately from operational status (for example operational or nonoperational), so a satellite that stops working remains a payload.", "sources": ["celestrak-satcat-format", "celestrak-satcat-status"], "simplification": "Status codes such as backup, spare and extended mission are not taught." },
+    { "claim": "Iridium 33 and Cosmos 2251 collided accidentally on 10 February 2009; both were destroyed and many trackable fragments were created.", "sources": ["esa-about-space-debris", "nasa-odpo-faq"], "simplification": "Told calmly without speeds or fragment counts in the simple text." },
+    { "claim": "In low Earth orbit, debris travels at about 7 to 8 km per second.", "sources": ["nasa-odpo-faq"], "simplification": "Given as 'about 7 to 8 kilometres every second'." },
+    { "claim": "The US Space Surveillance Network routinely tracks objects larger than about 10 cm; as of August 2026 it had catalogued more than 34,000 objects in Earth orbit. Smaller debris is estimated with radar measurements and models.", "sources": ["nasa-odpo-faq"], "simplification": "Only the dated catalogue count is quoted." },
+    { "claim": "ESA statistics (last update 17 November 2026) give about 19,770 satellites still in space, of which about 15,800 still function, and estimate about 1.5 million objects from 1 to 10 cm (MASTER-8 model, reference population February 2026).", "sources": ["esa-space-environment-statistics"], "simplification": "Rounded as ESA gives them; quoted only in More detail, with dates." },
+    { "claim": "Collision-avoidance manoeuvres are a regular part of flying missions in low Earth orbit.", "sources": ["esa-mitigating-debris", "nasa-odpo-faq"], "simplification": "Said as 'steer working satellites out of the way'." }
+  ],
+  "screens": [
+    {
+      "id": "what-is-debris",
+      "kind": "explain",
+      "title": "What is space debris?",
+      "simple": "Space debris is anything people put in orbit that no longer does a useful job. Old satellites, used rocket parts and broken pieces are all debris. They keep going around Earth, often for many years.",
+      "detail": "NASA describes orbital debris as human-made objects in orbit that no longer serve a useful purpose. Examples include spacecraft that stopped working, used upper stages of rockets, pieces from explosions and collisions, and even tiny flecks of paint. Most of it is within 2,000 kilometres of Earth's surface, in low Earth orbit.",
+      "illustration": { "id": "debris-types", "state": "all", "description": "Earth with several labelled objects around it: a working satellite, a satellite that stopped working, a long used rocket body, some broken fragments and a scattering of tiny dots." },
+      "glossary": ["space-debris", "low-earth-orbit"]
+    },
+    {
+      "id": "meet-the-objects",
+      "kind": "interact",
+      "title": "Meet the objects",
+      "simple": "Choose an object. Find out what it is, and whether it counts as debris.",
+      "detail": "Catalogues sort tracked objects by type: payload, rocket body, or debris piece. Whether a payload still works is written down separately, as its status.",
+      "illustration": { "id": "debris-types", "state": "all", "description": "Earth with different kinds of objects around it. The object you choose is highlighted and labelled." },
+      "interaction": {
+        "type": "choice",
+        "instructions": "Choose an object. Each button highlights it and tells you what it is.",
+        "choices": [
+          { "id": "active", "label": "Working satellite", "consequence": "A payload still doing its job, like a weather satellite. It is not debris.", "illustrationState": "active" },
+          { "id": "inactive", "label": "Satellite that stopped working", "consequence": "The catalogue still calls it a payload. But it no longer does a useful job, so it also counts as debris.", "illustrationState": "inactive" },
+          { "id": "rocket-body", "label": "Used rocket part", "consequence": "The empty top part of a rocket that carried a satellite up. Catalogues call it a rocket body. It is debris.", "illustrationState": "rocket-body" },
+          { "id": "fragments", "label": "Broken pieces", "consequence": "Fragments from break-ups, such as an explosion or a collision. The bigger ones are tracked and listed as debris.", "illustrationState": "fragments" },
+          { "id": "too-small", "label": "Tiny bits", "consequence": "Flecks of paint and small chips. Most are too small to track one by one, so scientists estimate how many there are.", "illustrationState": "too-small" }
+        ]
+      },
+      "limits": "A drawing, not to scale. Real objects are spread over huge distances, very far apart.",
+      "glossary": ["payload-object", "rocket-body", "rocket-stage", "fragment"]
+    },
+    {
+      "id": "iridium-example",
+      "kind": "example",
+      "title": "A real example: Iridium 33",
+      "simple": "Iridium 33 was a communications satellite. In 2009 it collided with another satellite, Cosmos 2251, by accident. Both broke apart. The catalogue still lists Iridium 33 as a payload. Its status says it is not working. Its tracked pieces are listed as debris.",
+      "detail": "This shows an important idea: type and status are different things. Type says what the object is: a payload, a rocket body, or a debris piece. Status says whether it still works. A payload that stopped working keeps the type 'payload' in the catalogue. In the wider sense used by scientists, it is now space debris.",
+      "illustration": { "id": "debris-types", "state": "inactive", "description": "A satellite that has stopped working, with two labels: type, payload; status, not working. A few small fragments drift nearby." },
+      "example": { "text": "Open Iridium 33 in the app. Look for its type (payload) and its status (not working). Then open one of its pieces, listed as debris.", "objectId": 24946, "sources": ["esa-about-space-debris", "nasa-odpo-faq", "celestrak-satcat-status"] },
+      "glossary": ["payload-object", "operational-status", "space-debris"]
+    },
+    {
+      "id": "small-and-fast",
+      "kind": "explain",
+      "title": "Small, fast and counted with care",
+      "simple": "Objects in low orbits move about 7 to 8 kilometres every second. At that speed, even small pieces matter. Experts track the bigger pieces and steer working satellites out of their way. Tiny pieces are too small to track one by one, so scientists estimate them.",
+      "detail": "The US Space Surveillance Network routinely tracks objects bigger than about 10 centimetres. As of August 2026 it had catalogued more than 34,000 objects in Earth orbit. ESA's statistics, last updated in November 2026, count about 19,770 satellites still in space, of which about 15,800 still work. ESA's model for February 2026 estimates about 1.5 million pieces between 1 and 10 centimetres.",
+      "illustration": { "id": "debris-types", "state": "too-small", "description": "A close-up of tiny dots and flecks spread far apart around Earth, with a magnifying glass showing a fleck of paint. A label says: too small to track one by one." },
+      "glossary": ["space-debris", "fragment"]
+    },
+    {
+      "id": "check-still-payload",
+      "kind": "check",
+      "title": "Think about it",
+      "simple": "A weather satellite stops working but stays in orbit. What does the catalogue call it?",
+      "check": {
+        "id": "still-payload",
+        "question": "A weather satellite stops working but stays in orbit. What does the catalogue call it?",
+        "options": [
+          { "id": "payload", "text": "Still a payload. Its status changes to not working.", "correct": true, "explanation": "Yes! Its type stays payload. Its status shows it no longer works, and scientists count it as debris." },
+          { "id": "rocket-body", "text": "A rocket body", "correct": false, "explanation": "Good thinking, but a rocket body is a used part of a rocket. This object was built as a satellite, so its type stays payload." },
+          { "id": "gone", "text": "It disappears from the catalogue.", "correct": false, "explanation": "Good question—let's see. It is still in orbit, so it stays in the catalogue. Only its status changes." }
+        ],
+        "explainTogether": "Explain to your grown-up the difference between what an object is and how it is doing."
+      }
+    },
+    {
+      "id": "check-track-all",
+      "kind": "check",
+      "title": "Why not track them all?",
+      "simple": "Why can't every piece of debris be tracked one by one?",
+      "check": {
+        "id": "track-all",
+        "question": "Why can't every piece of debris be tracked one by one?",
+        "options": [
+          { "id": "too-small", "text": "Many pieces are too small to track.", "correct": true, "explanation": "Yes. Trackers routinely follow pieces bigger than about 10 centimetres. Smaller ones are estimated with measurements and models." },
+          { "id": "not-interested", "text": "Nobody is interested in them.", "correct": false, "explanation": "Good thinking, but scientists study small debris carefully. Let's try another path: think about size." },
+          { "id": "stopped", "text": "Debris stops moving after a while.", "correct": false, "explanation": "Let's try another path. Debris keeps moving very fast around Earth, often for many years." }
+        ]
+      }
+    },
+    {
+      "id": "recap",
+      "kind": "recap",
+      "title": "What we found out",
+      "simple": "Space debris is anything people put in orbit that no longer does a useful job. Old satellites, used rocket bodies and fragments are all debris. A satellite that stops working is still a payload. Its status says it no longer works. Many pieces are too small to track one by one.",
+      "narration": "Here is what we found out. Space debris is anything people put in orbit that no longer does a useful job. Old satellites, used rocket bodies and fragments are all debris. A satellite that stops working is still called a payload, and its status says it no longer works. And many pieces are too small to track one by one.",
+      "illustration": { "id": "mascot", "state": "cheer", "description": "Pip the explorer cheering beside four labelled boxes: working payload, payload not working, rocket body and fragments." }
+    }
+  ]
+}

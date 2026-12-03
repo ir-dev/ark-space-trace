@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "id": "the-space-station",
+  "order": 12,
+  "version": 1,
+  "title": "The space station",
+  "topics": [12],
+  "objective": "I can explain that a space station is a satellite, that astronauts float because they and the station fall around Earth together, and that the air is kept inside the sealed station.",
+  "ageGuidance": "Ages 6-8 with a grown-up reading along; ages 9-12 on their own. More detail is for older children and grown-ups.",
+  "minutes": 4,
+  "prerequisites": ["staying-in-orbit"],
+  "reviewDate": "2026-12-02",
+  "review": { "status": "unreviewed", "notes": "Author-checked against nasa-microgravity, nasa-what-is-iss, nasa-scan-fun-facts, jaxa-kids-outer-space, nasa-what-is-a-spacewalk, nasa-eclss and nasa-spot-the-station-faq on 2026-12-02. Awaiting human subject review." },
+  "glossary": ["space-station", "artificial-satellite", "free-fall", "microgravity", "gravity", "vacuum"],
+  "sources": ["nasa-microgravity", "nasa-what-is-iss", "nasa-scan-fun-facts", "jaxa-kids-outer-space", "nasa-what-is-a-spacewalk", "nasa-eclss", "nasa-spot-the-station-faq"],
+  "limits": "The station pictures are drawings, not to scale. The dropping game shows things falling together; in orbit they also move sideways very fast, so they fall around Earth instead of down to the floor. The bottle shows air kept inside a closed container; a real station also has to control pressure, oxygen, carbon dioxide and temperature.",
+  "tryTogether": "Hold a soft toy and a rolled-up sock at the same height and let go at the same moment. Do they land together? Now imagine you, the toy, the sock and the whole room all falling together: would the toy seem to float next to you? Then squeeze a closed, empty plastic bottle. What is inside keeping it puffy?",
+  "recap": [
+    "A space station is a satellite that people live in.",
+    "Gravity still pulls on it. Astronauts float because everything falls around Earth together.",
+    "Air is kept inside the sealed station. Outside there is almost no air.",
+    "Astronauts who go outside wear spacesuits that carry oxygen."
+  ],
+  "related": { "objectTypes": ["payload"], "objectIds": [25544], "orbitFamilies": ["LEO"] },
+  "mascot": [
+    { "phrase": "floating", "formalTerm": "microgravity (free fall)", "note": "Pip says astronauts float. Scientists say microgravity: they only seem weightless because everything falls together." },
+    { "phrase": "falling around Earth together", "formalTerm": "orbit in shared free fall", "note": "Pip's everyday words. Gravity is still pulling the whole time." }
+  ],
+  "claims": [
+    { "claim": "The International Space Station is a human-made satellite: a large spacecraft that orbits Earth.", "sources": ["nasa-scan-fun-facts", "nasa-what-is-iss"], "simplification": "None needed beyond calling it 'a satellite people live in'." },
+    { "claim": "The station orbits roughly 400 km (about 250 miles) above Earth and circles it about every 90 minutes.", "sources": ["nasa-what-is-iss", "jaxa-kids-outer-space", "nasa-spot-the-station-faq"], "simplification": "Rounded; its height changes a little over time, and the app shows the current predicted altitude." },
+    { "claim": "Crew and objects float because the spacecraft and everything in it are in free fall together; gravity at that altitude is about 90 percent of surface gravity.", "sources": ["nasa-microgravity"], "simplification": "Small effects such as air drag and tides inside the station are ignored." },
+    { "claim": "Where the ISS flies there is almost no air (a vacuum); air is kept inside the ISS, so astronauts can move about without spacesuits.", "sources": ["jaxa-kids-outer-space", "nasa-what-is-a-spacewalk"], "simplification": "'Almost no air' rather than a pressure figure." },
+    { "claim": "The station's life support controls pressure and oxygen, makes oxygen by splitting water, removes carbon dioxide and recovers about 90 percent of its water.", "sources": ["nasa-eclss"], "simplification": "Machines described simply; backup oxygen supplies are not mentioned." },
+    { "claim": "Astronauts leave through an airlock that is kept airtight, and their spacesuits give them oxygen to breathe.", "sources": ["nasa-what-is-a-spacewalk"], "simplification": "Spacesuit cooling and protection are not described." },
+    { "claim": "The station is as big inside as a house with five bedrooms.", "sources": ["nasa-what-is-iss"], "simplification": "NASA's own comparison, used as is." }
+  ],
+  "screens": [
+    {
+      "id": "station-is-a-satellite",
+      "kind": "explain",
+      "title": "A satellite people live in",
+      "simple": "The International Space Station is a satellite. People built it, and it orbits Earth. Astronauts live and work inside it. It flies about 400 kilometres above the ground.",
+      "detail": "Any object that orbits a planet is a satellite, and the ones people build are artificial satellites. The station is a big spacecraft, as roomy inside as a house with five bedrooms. It goes all the way around Earth about every 90 minutes.",
+      "illustration": { "id": "space-station", "state": "free-fall", "description": "The space station, with long solar panels like wings, circling high above Earth. A small window shows astronauts inside." },
+      "glossary": ["space-station", "artificial-satellite"]
+    },
+    {
+      "id": "explore-station",
+      "kind": "interact",
+      "title": "Explore the station",
+      "simple": "Choose what to try on board. Find out what happens.",
+      "detail": "Inside, the station is sealed and full of air. Outside, there is almost none. Everything on board is falling around Earth together.",
+      "illustration": { "id": "space-station", "state": "free-fall", "description": "Inside the space station. The picture changes with the button you choose." },
+      "interaction": {
+        "type": "choice",
+        "instructions": "Choose something to try. Each button shows and tells you what happens.",
+        "choices": [
+          { "id": "apple", "label": "Let go of an apple", "consequence": "The apple floats beside you. You, the apple and the station are all falling around Earth together.", "illustrationState": "free-fall" },
+          { "id": "breath", "label": "Take a deep breath inside", "consequence": "There is air inside the sealed station. Machines keep it fresh: they make oxygen and take away the air we breathe out.", "illustrationState": "inside-air" },
+          { "id": "window", "label": "Look out of the window", "consequence": "Outside there is almost no air at all. Astronauts who go out wear spacesuits that carry oxygen.", "illustrationState": "outside-vacuum" }
+        ]
+      },
+      "limits": "A simple drawing, not to scale. Real station air also needs the right pressure and temperature, which machines control.",
+      "glossary": ["free-fall", "vacuum"]
+    },
+    {
+      "id": "why-float",
+      "kind": "explain",
+      "title": "Why things float",
+      "simple": "Gravity still pulls on the station. Up there it is almost as strong as on the ground. The station and everything inside fall together around Earth. Nothing presses on the floor, so things float.",
+      "detail": "Scientists call this microgravity: people and things only appear weightless. At the station's height, gravity is about 90 percent as strong as at Earth's surface. Astronauts float because they are in free fall with their station, not because gravity has gone. The station also moves sideways very fast, so its fall keeps curving around Earth.",
+      "illustration": { "id": "space-station", "state": "free-fall", "description": "An astronaut and an apple floating side by side inside the station. An arrow points down toward Earth, labelled gravity, showing gravity still pulls on them." },
+      "glossary": ["microgravity", "gravity", "free-fall"]
+    },
+    {
+      "id": "station-example",
+      "kind": "example",
+      "title": "A real example: air on board",
+      "simple": "On the station, machines make fresh oxygen from water. Other machines clean the air and take away what astronauts breathe out. To go outside, astronauts use an airtight door called an airlock.",
+      "detail": "The station's life-support system also controls the air pressure and recycles about 90 percent of the water on board. The airlock stays sealed so the air inside cannot leak out. Spacewalkers wear suits with oxygen to breathe, because there is almost no air where the station flies.",
+      "illustration": { "id": "space-station", "state": "inside-air", "description": "Inside the station: a fan and a boxy air machine with small arrows showing air flowing around the cabin. A round airlock door is closed tight." },
+      "example": { "text": "Open the International Space Station in the app to see where it is predicted to be right now.", "objectId": 25544, "sources": ["nasa-eclss", "nasa-what-is-a-spacewalk"] },
+      "glossary": ["space-station", "vacuum"]
+    },
+    {
+      "id": "check-why-float",
+      "kind": "check",
+      "title": "Think about it",
+      "simple": "Why do astronauts float inside the space station?",
+      "check": {
+        "id": "why-float",
+        "question": "Why do astronauts float inside the space station?",
+        "options": [
+          { "id": "no-gravity", "text": "There is no gravity up there.", "correct": false, "explanation": "Good thinking, but gravity is still pulling, almost as strongly as on the ground. Let's try another path: what are the astronauts and the station doing together?" },
+          { "id": "falling-together", "text": "They and the station are falling around Earth together.", "correct": true, "explanation": "Yes! Everything falls together, so nothing presses on the floor. That makes things float." },
+          { "id": "air-holds", "text": "The air inside holds them up.", "correct": false, "explanation": "Good question—let's see. The air inside is for breathing. Air does not hold people up, on the station or in your room." }
+        ],
+        "explainTogether": "Tell your grown-up in your own words why an apple floats on the station."
+      }
+    },
+    {
+      "id": "check-where-air",
+      "kind": "check",
+      "title": "Where is the air?",
+      "simple": "Where can an astronaut find air to breathe?",
+      "check": {
+        "id": "where-air",
+        "question": "Where can an astronaut find air to breathe?",
+        "options": [
+          { "id": "inside", "text": "Inside the sealed station, or inside a spacesuit.", "correct": true, "explanation": "Yes. Air is kept inside the station, and spacesuits carry oxygen for trips outside." },
+          { "id": "everywhere", "text": "Everywhere in space, just a bit thinner.", "correct": false, "explanation": "Good question—let's see. Where the station flies there is almost no air at all. That is why spacesuits carry oxygen." },
+          { "id": "nowhere", "text": "Nowhere. Astronauts always wear helmets.", "correct": false, "explanation": "Let's try another path. Inside the sealed station there is air, so astronauts can work there without spacesuits." }
+        ]
+      }
+    },
+    {
+      "id": "recap",
+      "kind": "recap",
+      "title": "What we found out",
+      "simple": "A space station is a satellite that people live in. Gravity still pulls on it. Astronauts float because everything falls around Earth together. Air is kept inside the sealed station. Outside there is almost no air.",
+      "narration": "Here is what we found out. A space station is a satellite that people live in. Gravity still pulls on it. Astronauts float because the station and everything in it fall around Earth together. Air is kept inside the sealed station, and outside there is almost no air.",
+      "illustration": { "id": "mascot", "state": "cheer", "description": "Pip the explorer cheering inside a cartoon space station, with a floating apple beside them." }
+    }
+  ]
+}

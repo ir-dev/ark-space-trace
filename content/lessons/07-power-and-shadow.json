@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "id": "power-and-shadow",
+  "order": 7,
+  "version": 1,
+  "title": "Power and shadow",
+  "topics": [7],
+  "objective": "I can explain how many satellites use solar arrays in sunlight and batteries in Earth's shadow, and that not all spacecraft use solar power.",
+  "ageGuidance": "Ages 6-8 with a grown-up reading along; ages 9-12 on their own. More detail is for older children and grown-ups.",
+  "minutes": 4,
+  "prerequisites": ["inside-a-satellite"],
+  "reviewDate": "2026-12-02",
+  "review": { "status": "unreviewed", "notes": "Author-checked against nasa-bsf-power, nasa-iss-facts, nasa-iss-batteries-2020, nasa-radioisotope-power and nasa-what-is-a-satellite on 2026-12-02. Awaiting human subject review." },
+  "glossary": ["solar-array", "battery", "satellite-eclipse", "earth-shadow", "radioisotope-power"],
+  "sources": ["nasa-bsf-power", "nasa-iss-facts", "nasa-iss-batteries-2020", "nasa-radioisotope-power", "nasa-what-is-a-satellite"],
+  "limits": "The pictures are not to scale, and the Sun is drawn far closer than it really is. How long a satellite stays in shadow depends on its orbit and the time of year, and some orbits spend long stretches in sunlight. The power lab uses made-up battery sizes and power use, and it speeds up time. The torch game in Try together is a model: a torch is far weaker than the Sun.",
+  "tryTogether": "In a dim room, a grown-up holds a torch as the Sun. Hold a ball as Earth and move a small toy satellite slowly around it. When is the toy in the ball's shadow? What would the toy need to keep working there? (Never look into the torch, and never look at the real Sun.)",
+  "recap": [
+    "Many satellites make electricity from sunlight with solar arrays.",
+    "Batteries store some of it, so the satellite keeps working in Earth's shadow.",
+    "Not all spacecraft use solar power: some faraway probes use radioisotope power."
+  ],
+  "related": { "objectTypes": ["payload"], "objectIds": [25544, 20580], "orbitFamilies": ["LEO", "MEO", "GEO"] },
+  "mascot": [
+    { "phrase": "saving sunshine for later", "formalTerm": "storing energy in rechargeable batteries", "note": "Pip's words. The battery stores electricity made from sunlight, not sunlight itself." }
+  ],
+  "claims": [
+    { "claim": "Spacecraft that use solar arrays usually carry rechargeable batteries that charge in sunlight and supply power whenever the arrays are shadowed by the planet.", "sources": ["nasa-bsf-power"], "simplification": "Battery chemistry, ageing and power electronics are left out." },
+    { "claim": "Most Earth-orbiting spacecraft, including the Hubble Space Telescope, use solar power.", "sources": ["nasa-bsf-power"], "simplification": "Says 'many satellites' in the simple text." },
+    { "claim": "Beyond about the orbit of Mars, sunlight is weak enough that solar panels would need to be impractically large.", "sources": ["nasa-bsf-power"], "simplification": "Some missions do use very large arrays far out; the rule is given as 'far from the Sun, sunlight is too weak'." },
+    { "claim": "Radioisotope power systems turn heat from the natural decay of plutonium-238 into electricity, largely independent of sunlight; the Voyagers rely on them far from the Sun.", "sources": ["nasa-radioisotope-power", "nasa-bsf-power"], "simplification": "Safety reviews and how the converters work are left out." },
+    { "claim": "The space station makes 16 orbits of Earth in 24 hours, passing through 16 sunrises and sunsets.", "sources": ["nasa-iss-facts"], "simplification": "Rounded to 'about 16'." },
+    { "claim": "The station's batteries store power from its solar arrays for when it is not in sunlight during orbital night; in 2020, spacewalkers replaced older nickel-hydrogen batteries with lithium-ion ones.", "sources": ["nasa-iss-batteries-2020"], "simplification": "Describes one battery upgrade spacewalk, not the full replacement programme." }
+  ],
+  "screens": [
+    {
+      "id": "power-from-sunlight",
+      "kind": "explain",
+      "title": "Power from sunlight",
+      "simple": "Many satellites have solar arrays. They turn sunlight into electricity. Some of that electricity charges the satellite's batteries.",
+      "detail": "Solar cells turn light straight into electricity. Engineers join many cells together into panels, also called arrays. Most satellites that orbit Earth, including the Hubble Space Telescope, use solar power. The arrays often turn to keep facing the Sun.",
+      "illustration": { "id": "sun-shadow", "state": "sunlit", "description": "A satellite in bright sunlight beside Earth. Its solar wings face the Sun, and a battery meter on its side is filling up." },
+      "glossary": ["solar-array", "battery"]
+    },
+    {
+      "id": "into-the-shadow",
+      "kind": "interact",
+      "title": "Into the shadow",
+      "simple": "On many trips around Earth, a satellite passes through Earth's shadow. This is called an eclipse. No sunlight reaches the arrays there. The batteries keep the satellite working.",
+      "detail": "An eclipse does not switch the satellite off. Its batteries were charged in sunlight, and now they give power back until the Sun returns. Engineers plan how much power each part may use, so the batteries last through the shadow. Try the power lab, then try the long-eclipse and small-battery examples.",
+      "illustration": { "id": "sun-shadow", "state": "eclipse", "description": "The satellite behind Earth, inside Earth's dark shadow. Its solar wings get no light. The battery meter is slowly going down, and the satellite's lights are still on." },
+      "interaction": { "type": "lab", "instructions": "Move the satellite into sunlight or into shadow with the buttons. The lab tells you in words how much power the arrays make and how full the battery is.", "lab": "power", "preset": "default" },
+      "limits": "A simplified model with made-up numbers. The battery size and the power the satellite uses are assumed, and time runs much faster than in real life. Real engineers also plan for heat and for batteries wearing out over the years.",
+      "glossary": ["satellite-eclipse", "earth-shadow", "battery"]
+    },
+    {
+      "id": "not-all-solar",
+      "kind": "explain",
+      "title": "Not every spacecraft is solar",
+      "simple": "Not all spacecraft use solar power. Far from the Sun, sunlight is too weak. Some space probes carry a power source that turns heat into electricity instead.",
+      "detail": "This is called a radioisotope power system. Its heat comes from the natural decay of a material called plutonium-238, so it works whether or not sunlight reaches it. The two Voyager probes, very far from the Sun, rely on this kind of power. Farther out than about Mars, solar panels would need to be too big to be practical.",
+      "illustration": { "id": "mascot", "state": "think", "description": "Pip the explorer thinking hard about how faraway space probes get their power." },
+      "glossary": ["radioisotope-power"]
+    },
+    {
+      "id": "station-example",
+      "kind": "example",
+      "title": "A real example: 16 sunsets a day",
+      "simple": "The space station goes around Earth about 16 times a day. So it sees about 16 sunrises and 16 sunsets! Its batteries power it through each orbital night.",
+      "detail": "The station's big solar arrays charge its batteries in sunlight. In Earth's shadow, the batteries keep the laboratory running. In 2020, spacewalking astronauts replaced some older station batteries with newer lithium-ion ones.",
+      "illustration": { "id": "sun-shadow", "state": "leaving", "description": "The space station coming out of Earth's shadow into sunlight, like a sunrise seen from space." },
+      "example": { "text": "Open the International Space Station in the app. Each time it moves into Earth's shadow, its batteries take over.", "objectId": 25544, "sources": ["nasa-iss-facts", "nasa-iss-batteries-2020"] },
+      "glossary": ["battery", "satellite-eclipse"]
+    },
+    {
+      "id": "check-in-shadow",
+      "kind": "check",
+      "title": "Think about it",
+      "simple": "A satellite flies into Earth's shadow. What keeps it working?",
+      "check": {
+        "id": "in-shadow",
+        "question": "A satellite flies into Earth's shadow. What keeps it working?",
+        "options": [
+          { "id": "batteries", "text": "Its batteries, charged earlier in sunlight", "correct": true, "explanation": "Yes! The batteries were charged while the arrays were in sunlight. Now they power the satellite until the Sun returns." },
+          { "id": "switch-off", "text": "Nothing: it switches off until the Sun comes back", "correct": false, "explanation": "Good thinking, but most satellites keep working in the shadow. Their batteries, charged in sunlight, keep them running until the light returns." },
+          { "id": "moonlight", "text": "Moonlight charges it instead", "correct": false, "explanation": "Good question—let's see. Moonlight is far too faint to power a satellite. Let's try another path: what did the arrays fill up in sunlight?" }
+        ],
+        "explainTogether": "Tell your grown-up what happens to a satellite's power on one trip around Earth, from sunlight to shadow and back."
+      }
+    },
+    {
+      "id": "check-far-probe",
+      "kind": "check",
+      "title": "A faraway probe",
+      "simple": "A space probe is going very far from the Sun. Why might it not use solar arrays?",
+      "check": {
+        "id": "far-probe",
+        "question": "A space probe is going very far from the Sun. Why might it not use solar arrays?",
+        "options": [
+          { "id": "weak-sunlight", "text": "Sunlight is too weak out there, so it may use radioisotope power", "correct": true, "explanation": "Yes! Far from the Sun, solar arrays would need to be huge. A radioisotope power system makes electricity from heat instead." },
+          { "id": "earth-only", "text": "Solar arrays only work on Earth", "correct": false, "explanation": "Good thinking: solar arrays do need light. But they work well in space near the Sun. Let's try another path: what happens to sunlight far away?" },
+          { "id": "no-power", "text": "Probes do not need electricity", "correct": false, "explanation": "Let's try another path. Every probe needs electricity for its computer, radio and instruments. The question is where that electricity comes from." }
+        ]
+      }
+    },
+    {
+      "id": "recap",
+      "kind": "recap",
+      "title": "What we found out",
+      "simple": "Many satellites make electricity from sunlight. Batteries store some of it for Earth's shadow. An eclipse does not switch a satellite off. Not all spacecraft use solar power.",
+      "narration": "Here is what we found out. Many satellites make electricity from sunlight. Batteries store some of it for the time in Earth's shadow. An eclipse does not switch a satellite off. And not all spacecraft use solar power.",
+      "illustration": { "id": "mascot", "state": "cheer", "description": "Pip the explorer cheering next to a satellite with its solar wings in sunlight." }
+    }
+  ]
+}

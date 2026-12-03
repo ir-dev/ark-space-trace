@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "id": "caring-for-space",
+  "order": 16,
+  "version": 1,
+  "title": "Caring for space",
+  "topics": [16],
+  "objective": "I can explain why preventing debris comes first, describe ways a satellite's mission can end safely (air drag, guided re-entry, graveyard orbit), and say that some pieces can survive re-entry.",
+  "ageGuidance": "Ages 6-8 with a grown-up reading along; ages 9-12 on their own. More detail is for older children and grown-ups.",
+  "minutes": 5,
+  "prerequisites": ["what-is-space-debris"],
+  "reviewDate": "2026-12-02",
+  "review": { "status": "unreviewed", "notes": "Author-checked against nasa-odpo-faq, esa-mitigating-debris, esa-reentry-collision-avoidance, esa-active-debris-removal and esa-graveyard-orbit on 2026-12-02. Awaiting human subject review." },
+  "glossary": ["drag", "re-entry", "graveyard-orbit", "space-debris", "geostationary-orbit", "low-earth-orbit"],
+  "sources": ["nasa-odpo-faq", "esa-mitigating-debris", "esa-reentry-collision-avoidance", "esa-active-debris-removal", "esa-graveyard-orbit"],
+  "limits": "The pictures, choices and lab are simplified educational scenarios. They are not instructions for flying spacecraft, they do not clear or control any real object, and the times they give are rough. There is no score and nothing to buy. The paper game is a model: real debris moves very fast and is spread very far apart.",
+  "tryTogether": "Tear a sheet of scrap paper into lots of small pieces and scatter them on a tray. Time how long it takes to pick up every piece. Was it quicker to make the mess or to tidy it? What could you plan next time so the tray stays tidy?",
+  "recap": [
+    "The best care for space is making less debris in the first place.",
+    "Low satellites can be lowered so the thin air brings them down.",
+    "Some re-entries are guided over the ocean. Some strong parts can survive and reach the ground.",
+    "Very high satellites can move up to a graveyard orbit. Cleaning up later is hard."
+  ],
+  "related": { "objectTypes": ["payload", "rocket_body", "debris"], "orbitFamilies": ["LEO", "GEO"] },
+  "mascot": [
+    { "phrase": "the air brake", "formalTerm": "atmospheric drag", "note": "Pip's name for the thin air that slowly slows low satellites until they re-enter." },
+    { "phrase": "tidy as you go", "formalTerm": "debris mitigation", "note": "Pip's words for preventing new debris and planning each mission's ending." }
+  ],
+  "claims": [
+    { "claim": "Preventing the creation of new debris is the most important action; cleaning up the environment remains a technical and economic challenge.", "sources": ["nasa-odpo-faq", "esa-active-debris-removal"], "simplification": "Said as 'prevention comes first; cleaning up is hard'." },
+    { "claim": "Debris mitigation includes safe disposal by re-entry or by re-orbiting, using up leftover energy such as fuel and battery charge (passivation), and not releasing parts such as lens covers.", "sources": ["esa-mitigating-debris"], "simplification": "Passivation described as 'using up leftover fuel and draining batteries so nothing can burst later'." },
+    { "claim": "Debris below about 600 km normally re-enters within several years; at 800 km it often takes centuries; above 1,000 km, 1,000 years or more.", "sources": ["nasa-odpo-faq", "esa-about-space-debris"], "simplification": "Given as 'a few years' low down and 'centuries' higher up." },
+    { "claim": "Most re-entering objects are destroyed by heating, but fragments of large or dense spacecraft, especially steel or titanium parts, may reach the ground; controlled re-entries aim at an uninhabited ocean area.", "sources": ["esa-reentry-collision-avoidance", "nasa-odpo-faq"], "simplification": "The very low risk to people is mentioned without numbers." },
+    { "claim": "Geostationary satellites should be raised about 300 km above the geostationary ring at the end of their mission (a graveyard or disposal orbit).", "sources": ["esa-graveyard-orbit", "nasa-odpo-faq"], "simplification": "Rounded figure; recommendations vary a little between guidelines." },
+    { "claim": "ESA lowered ERS-2 in 2011, cutting its remaining time in orbit from more than 200 years to under 15; it re-entered on 21 February 2024. In 2023 ESA's Aeolus made an assisted re-entry aimed towards the ocean.", "sources": ["esa-mitigating-debris"], "simplification": "Dates kept; manoeuvre details left out." },
+    { "claim": "Removing debris needs a chaser to match the target's orbit and capture an object that may be tumbling and was not built to be captured; this is costly and not always possible.", "sources": ["esa-active-debris-removal"], "simplification": "Specific missions are not named in the simple text." }
+  ],
+  "screens": [
+    {
+      "id": "prevention-first",
+      "kind": "explain",
+      "title": "Prevention comes first",
+      "simple": "The best care for space is making less debris in the first place. Cleaning up later is very hard. So teams plan how each satellite will leave its orbit at the end.",
+      "detail": "Space agencies agree that preventing new debris matters most. Teams avoid letting parts such as lens covers float away. At the end of a mission they use up leftover fuel and drain batteries, so nothing can burst later. Cleaning up is hard: a chaser spacecraft must match an old satellite's orbit and catch an object that may be tumbling and was never built to be caught.",
+      "illustration": { "id": "clean-space", "state": "left-in-orbit", "description": "An old satellite circling Earth with a dotted path that goes around and around. A thought bubble shows a plan with arrows for the satellite's ending." },
+      "glossary": ["space-debris"]
+    },
+    {
+      "id": "plan-the-ending",
+      "kind": "interact",
+      "title": "Plan the ending",
+      "simple": "A satellite has finished its job. Choose a plan. Find out what happens next.",
+      "detail": "Which plan fits depends on the orbit. Low satellites can use the thin air to come down. Very high geostationary satellites are too far from the air, so they move up and out of the way instead.",
+      "illustration": { "id": "clean-space", "state": "drag", "description": "Earth with a satellite at the end of its mission. The picture changes with the plan you choose." },
+      "interaction": {
+        "type": "choice",
+        "instructions": "Choose a plan. Each button shows and tells you what happens to the satellite.",
+        "choices": [
+          { "id": "drag", "label": "Lower it into the thin air", "consequence": "Thin air slowly slows it until it falls back in. Most of it melts away, but some strong parts may survive and land, usually in the ocean or empty land.", "illustrationState": "drag" },
+          { "id": "controlled-reentry", "label": "Guide it down on purpose", "consequence": "Engines steer it down over a remote part of the ocean. Any pieces that survive land far from people.", "illustrationState": "controlled-reentry" },
+          { "id": "graveyard", "label": "Raise it to a graveyard orbit", "consequence": "This is for very high geostationary satellites. It moves about 300 kilometres higher, out of the busy ring, and stays there.", "illustrationState": "graveyard" },
+          { "id": "left-in-orbit", "label": "Leave it where it is", "consequence": "It keeps circling as debris. Very low down, air brings it back in a few years. Higher up, it may stay for centuries.", "illustrationState": "left-in-orbit" }
+        ]
+      },
+      "limits": "An educational scenario with four simplified plans. Real choices depend on fuel, design, orbit and rules. Nothing here moves or controls a real spacecraft.",
+      "glossary": ["drag", "re-entry", "graveyard-orbit", "geostationary-orbit"]
+    },
+    {
+      "id": "clean-space-lab",
+      "kind": "interact",
+      "title": "Clean-space lab",
+      "simple": "Try the clean-space lab. Pick an orbit and an ending plan. The lab tells you how long it might stay, and where it ends up.",
+      "interaction": {
+        "type": "lab",
+        "instructions": "Choose an orbit and an ending plan with the buttons. The lab describes the result in words after each choice.",
+        "lab": "clean-space",
+        "preset": "default"
+      },
+      "limits": "An educational scenario, not operational instructions. Times are rough and rounded. It does not clear, track or control any real object, there is no score, and nothing can be bought.",
+      "glossary": ["drag", "graveyard-orbit"]
+    },
+    {
+      "id": "ers2-example",
+      "kind": "example",
+      "title": "A real example: ERS-2",
+      "simple": "ERS-2 was a European satellite that watched Earth. Its work ended in 2011. Then its team lowered its orbit and used up its fuel. That cut its time in orbit from over 200 years to under 15. It came back into the air in February 2024.",
+      "detail": "This was a planned ending using air drag. When something re-enters, most of it is destroyed by the heat, but pieces of big or very strong spacecraft can survive and reach the ground. In 2023, ESA's Aeolus satellite went a step further: its team aimed its re-entry towards the ocean, to make the very small risk from any surviving pieces even smaller.",
+      "illustration": { "id": "clean-space", "state": "drag", "description": "A satellite on a spiral path, slowly getting lower each time around Earth, until it meets a thin glowing layer of air at the edge of Earth." },
+      "example": { "text": "ERS-2 has already come back down, so it is no longer in the app's catalogue. It is a real example of a planned ending.", "sources": ["esa-mitigating-debris", "esa-reentry-collision-avoidance"] },
+      "glossary": ["re-entry", "drag"]
+    },
+    {
+      "id": "check-reentry",
+      "kind": "check",
+      "title": "Think about it",
+      "simple": "An old satellite comes back into Earth's air. What happens to it?",
+      "check": {
+        "id": "reentry",
+        "question": "An old satellite comes back into Earth's air. What happens to it?",
+        "options": [
+          { "id": "most-breaks-up", "text": "Most of it breaks up and melts, but some strong parts can survive.", "correct": true, "explanation": "Yes! Heat from rushing through the air destroys most of it. Big or very strong parts can reach the ground, so teams aim some re-entries at the ocean." },
+          { "id": "nothing-left", "text": "Every bit of it always vanishes.", "correct": false, "explanation": "Good thinking, but not always. Pieces of big or very strong spacecraft can survive and land. Let's try another path: why do teams aim some re-entries at the ocean?" },
+          { "id": "bounces", "text": "It bounces off the air back into space.", "correct": false, "explanation": "Good question—let's see. The air slows it down more and more, so it keeps falling in rather than bouncing away." }
+        ],
+        "explainTogether": "Tell your grown-up why some re-entries are steered over the ocean."
+      }
+    },
+    {
+      "id": "check-geostationary",
+      "kind": "check",
+      "title": "A very high satellite",
+      "simple": "A geostationary satellite, about 36,000 kilometres up, is finishing its job. What is the usual plan?",
+      "check": {
+        "id": "geostationary-plan",
+        "question": "A geostationary satellite, about 36,000 kilometres up, is finishing its job. What is the usual plan?",
+        "options": [
+          { "id": "graveyard", "text": "Move it up to a graveyard orbit, about 300 kilometres higher.", "correct": true, "explanation": "Yes. That clears the busy ring for working satellites. It is far too high for the air to bring it down." },
+          { "id": "wait", "text": "Wait for the air to bring it down.", "correct": false, "explanation": "Good thinking, but at that height there is almost no air to slow it. It would stay in its busy orbit for a very long time." },
+          { "id": "leave", "text": "Leave it in the busy ring.", "correct": false, "explanation": "Let's try another path. Left there, it could get in the way of working satellites. Where could it move instead?" }
+        ]
+      }
+    },
+    {
+      "id": "recap",
+      "kind": "recap",
+      "title": "What we found out",
+      "simple": "The best care for space is making less debris in the first place. Low satellites can be lowered so the thin air brings them down. Some re-entries are guided over the ocean, because some strong parts can survive. Very high satellites move up to a graveyard orbit. Cleaning up later is hard.",
+      "narration": "Here is what we found out. The best care for space is making less debris in the first place. Low satellites can be lowered so the thin air brings them down. Some re-entries are guided over the ocean, because some strong parts can survive and reach the ground. Very high satellites move up to a graveyard orbit. And cleaning up later is hard.",
+      "illustration": { "id": "mascot", "state": "cheer", "description": "Pip the explorer cheering next to a tidy tray and a checklist for a satellite's planned ending." }
+    }
+  ]
+}

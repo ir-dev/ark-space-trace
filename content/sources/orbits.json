@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "sources": [
+    { "id": "nasa-microgravity", "title": "What Is Microgravity? (Grades 5-8)", "publisher": "NASA", "url": "https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-microgravity-grades-5-8/", "accessed": "2026-12-02", "kind": "educational", "note": "States gravity at station altitude is about 90 percent of surface gravity, and that crews float because they are in free fall." },
+    { "id": "nasa-what-is-an-orbit", "title": "What Is an Orbit? (Grades 5-8)", "publisher": "NASA", "url": "https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-an-orbit-grades-5-8/", "accessed": "2026-12-02", "kind": "educational", "note": "Sideways speed keeps an orbiting object from hitting the planet. Its GEO figure (about 23,000 miles) is rounded; we use ESA's 35,786 km." },
+    { "id": "spaceplace-orbits", "title": "What Is an Orbit?", "publisher": "NASA Space Place", "url": "https://spaceplace.nasa.gov/orbits/en/", "accessed": "2026-12-02", "kind": "educational" },
+    { "id": "esa-types-of-orbits", "title": "Types of orbits", "publisher": "European Space Agency", "url": "https://www.esa.int/Enabling_Support/Space_Transportation/Types_of_orbits", "accessed": "2026-12-02", "kind": "educational", "note": "LEO under 2000 km and about 7.8 km/s; GEO above the equator at 35 786 km; MEO used by Galileo; polar and Sun-synchronous orbits." },
+    { "id": "nasa-what-is-iss", "title": "What Is the International Space Station? (Grades K-4)", "publisher": "NASA", "url": "https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-the-international-space-station-grades-k-4/", "accessed": "2026-12-02", "kind": "educational" },
+    { "id": "nasa-basics-of-space-flight-orbits", "title": "Basics of Space Flight, Chapter 5: Planetary Orbits", "publisher": "NASA", "url": "https://science.nasa.gov/learn/basics-of-space-flight/chapter5-1/", "accessed": "2026-12-02", "kind": "primary" },
+    { "id": "nasa-orbits-catalog", "title": "Catalog of Earth Satellite Orbits", "publisher": "NASA Earth Observatory", "url": "https://earthobservatory.nasa.gov/features/OrbitsCatalog", "accessed": "2026-12-02", "kind": "educational" },
+    { "id": "nasa-odpo-faq", "title": "Orbital Debris FAQ", "publisher": "NASA Orbital Debris Program Office", "url": "https://orbitaldebris.jsc.nasa.gov/faq/", "accessed": "2026-12-02", "kind": "primary" },
+    { "id": "esa-about-space-debris", "title": "About space debris", "publisher": "European Space Agency", "url": "https://www.esa.int/Space_Safety/Space_Debris/About_space_debris", "accessed": "2026-12-02", "kind": "educational" }
+  ]
+}

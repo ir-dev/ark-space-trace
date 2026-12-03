@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "sources": [
+    { "id": "nasa-what-is-a-satellite", "title": "What Is a Satellite? (Grades K-4 and 5-8)", "publisher": "NASA", "url": "https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-a-satellite-2/", "accessed": "2026-12-02", "kind": "educational", "note": "Brief source S16. Used as a fact check; our text is written independently." },
+    { "id": "nasa-spaceplace-gps", "title": "What Is GPS?", "publisher": "NASA Space Place", "url": "https://spaceplace.nasa.gov/gps/en/", "accessed": "2026-12-02", "kind": "educational", "note": "Brief source S17." },
+    { "id": "faa-gps-how-it-works", "title": "Satellite Navigation - GPS - How It Works", "publisher": "US Federal Aviation Administration", "url": "https://www.faa.gov/about/office_org/headquarters_offices/ato/service_units/techops/navservices/gnss/gps/howitworks", "accessed": "2026-12-02", "kind": "primary", "note": "Brief source S18." },
+    { "id": "nasa-scan-fun-facts", "title": "SCaN Outreach: Fun Facts", "publisher": "NASA Space Communications and Navigation", "url": "https://www.nasa.gov/directorates/space-operations/space-communications-and-navigation-scan-program/scan-outreach/fun-facts/", "accessed": "2026-12-02", "kind": "educational", "note": "Brief source S19." },
+    { "id": "esa-space-environment-statistics", "title": "Space Environment Statistics", "publisher": "European Space Agency, Space Debris Office", "url": "https://sdup.esoc.esa.int/discosweb/statistics/", "accessed": "2026-12-02", "kind": "data", "note": "Brief source S15. Numbers change; any number we quote carries its reference date." },
+    { "id": "celestrak-gp-formats", "title": "A New Way to Obtain GP Data (GP data formats)", "publisher": "CelesTrak", "url": "https://celestrak.org/NORAD/documentation/gp-data-formats.php", "accessed": "2026-12-02", "kind": "data", "note": "Brief source S2." },
+    { "id": "celestrak-satcat-format", "title": "SATCAT Format Documentation", "publisher": "CelesTrak", "url": "https://celestrak.org/satcat/satcat-format.php", "accessed": "2026-12-02", "kind": "data", "note": "Brief source S3." },
+    { "id": "vallado-2006-sgp4", "title": "Revisiting Spacetrack Report #3 (AIAA 2006-6753)", "publisher": "Vallado, Crawford, Hujsak, Kelso / CelesTrak", "url": "https://celestrak.org/publications/AIAA/2006-6753/", "accessed": "2026-12-02", "kind": "primary", "note": "Brief source S7: the SGP4 model the app uses." },
+    { "id": "celestrak-sgp4-tutorial", "title": "SGP4 tutorial", "publisher": "CelesTrak", "url": "https://celestrak.org/software/tutorials/sgp4.php", "accessed": "2026-12-02", "kind": "primary", "note": "Brief source S7." }
+  ]
+}

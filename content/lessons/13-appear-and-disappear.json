@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "id": "appear-and-disappear",
+  "order": 13,
+  "version": 1,
+  "title": "Why satellites appear and disappear",
+  "topics": [13],
+  "objective": "I can explain that we see a satellite only when sunlight reaches it, our sky is dark enough and it is above our horizon, and why it can fade away in Earth's shadow.",
+  "ageGuidance": "Ages 6-8 with a grown-up reading along; ages 9-12 on their own. More detail is for older children and grown-ups.",
+  "minutes": 4,
+  "reviewDate": "2026-12-02",
+  "review": { "status": "unreviewed", "notes": "Author-checked against nasa-spot-the-station-faq, nasa-skywatching and nasa-apod-flare-and-galaxy on 2026-12-02. Awaiting human subject review." },
+  "glossary": ["earth-shadow", "horizon", "twilight", "satellite-eclipse"],
+  "sources": ["nasa-spot-the-station-faq", "nasa-skywatching", "nasa-apod-flare-and-galaxy"],
+  "limits": "The sky pictures and the lamp model are not to scale: the real Sun is much bigger and very far away, and Earth's shadow stretches a long way into space. Weather, city lights, trees and buildings also affect what you can see. The app can predict when seeing a satellite may be possible; it cannot promise a sighting. Nobody needs to go outside or stay up late for this lesson.",
+  "tryTogether": "Make a model sky indoors. In a dim room, a lamp is the Sun (never stare into the bulb, and never look at the real Sun). A ball is Earth. A grown-up holds a small bead on a thread and moves it slowly around the ball. Where does the bead light up? Where does it go dark in the ball's shadow? Where on the ball would it be dark enough to see the shining bead?",
+  "recap": [
+    "We see a satellite because sunlight bounces off it.",
+    "It needs to be in sunlight while our sky is dark, and above our horizon.",
+    "It can fade away when it flies into Earth's shadow.",
+    "Its brightness can change, and not every satellite overhead can be seen."
+  ],
+  "related": { "objectTypes": ["payload", "rocket_body"], "objectIds": [25544, 20580], "orbitFamilies": ["LEO"] },
+  "mascot": [
+    { "phrase": "borrowed sunlight", "formalTerm": "reflected sunlight", "note": "Pip's words for the sunlight a satellite reflects. Satellites do not shine with their own light for us to see." },
+    { "phrase": "the night-side shadow", "formalTerm": "Earth's shadow", "note": "Pip's name for the shadow Earth casts into space, away from the Sun." }
+  ],
+  "claims": [
+    { "claim": "The ISS is visible because it reflects sunlight, as the Moon does, and it is not bright enough to see in the daytime sky.", "sources": ["nasa-spot-the-station-faq"], "simplification": "Applied to satellites in general; some very bright satellites are still hard to see in daylight." },
+    { "claim": "Satellites are easiest to spot around dawn and dusk, because they are often in sunlight while the observer is in twilight.", "sources": ["nasa-skywatching"], "simplification": "Said as 'sunlight on the satellite and a dark sky for you'." },
+    { "claim": "Satellites fade as they move into Earth's shadow and can appear as they move back into sunlight; a pass can therefore start or end partway across the sky.", "sources": ["nasa-skywatching", "nasa-spot-the-station-faq"], "simplification": "Earth's shadow drawn as a simple dark region; the gradual edge is not shown." },
+    { "claim": "A satellite's brightness can change: shiny antennas lined up between the observer and the Sun can make a brief flare lasting several seconds.", "sources": ["nasa-apod-flare-and-galaxy", "nasa-skywatching"], "simplification": "Only one cause of brightness change is named." },
+    { "claim": "ISS viewing opportunities range from about one a month to several a week, around dawn and dusk; no telescope is needed. Not every time it is overhead is it visible.", "sources": ["nasa-spot-the-station-faq"], "simplification": "Depends on location and season; the app computes passes for the chosen city." }
+  ],
+  "screens": [
+    {
+      "id": "borrowed-light",
+      "kind": "explain",
+      "title": "Shining with sunlight",
+      "simple": "We see a satellite because sunlight bounces off it. The Moon shines the same way! To see a satellite, sunlight must reach it. And your sky must be dark enough.",
+      "detail": "Satellites are easiest to see around dawn and dusk. Then the ground where you are is in twilight, but sunlight still reaches a satellite high above you. In the bright daytime sky, even the space station is too faint to spot. The satellite also has to be above your horizon.",
+      "illustration": { "id": "visibility-sky", "state": "visible", "description": "A dark blue evening sky above rooftops, with a small dot of light crossing it. Sunbeams from below the horizon reach the dot but not the ground." },
+      "glossary": ["twilight"]
+    },
+    {
+      "id": "can-we-see-it",
+      "kind": "interact",
+      "title": "Can we see it?",
+      "simple": "Choose a situation. Find out if the satellite can be seen from your city.",
+      "detail": "Three things have to be true at once: the satellite is in sunlight, your sky is dark, and the satellite is above your horizon.",
+      "illustration": { "id": "visibility-sky", "state": "visible", "description": "A sky above a city with a satellite. The picture changes with the situation you choose." },
+      "interaction": {
+        "type": "choice",
+        "instructions": "Choose a situation. Each button shows the sky and tells you whether the satellite can be seen.",
+        "choices": [
+          { "id": "visible", "label": "Dark sky, satellite in sunlight", "consequence": "Yes! Your sky is dark and sunlight still reaches the satellite. It looks like a moving dot of light.", "illustrationState": "visible" },
+          { "id": "in-shadow", "label": "Satellite in Earth's shadow", "consequence": "Not now. The satellite is still there, but no sunlight reaches it, so it cannot shine for us.", "illustrationState": "in-shadow" },
+          { "id": "daytime", "label": "Bright daytime sky", "consequence": "Not now. Sunlight reaches the satellite, but the sky around it is far too bright to spot it.", "illustrationState": "daytime" },
+          { "id": "below-horizon", "label": "Below the horizon", "consequence": "Not now. Earth itself is in the way, so the satellite is out of sight from your city.", "illustrationState": "below-horizon" }
+        ]
+      },
+      "limits": "A drawing that leaves out weather, city lights, trees and buildings. Even when all three things are true, seeing a satellite is possible, not certain.",
+      "glossary": ["horizon", "earth-shadow"]
+    },
+    {
+      "id": "into-the-shadow",
+      "kind": "explain",
+      "title": "Fading into Earth's shadow",
+      "simple": "Earth casts a giant shadow into space. A satellite can fly into it halfway across your sky. Then it fades away, even though it is still there. It can also appear as it flies out into sunlight.",
+      "detail": "That is why a satellite can appear or vanish in the middle of the sky. Its brightness can also change on the way. When shiny antennas or panels line up between you and the Sun, a satellite can flash brightly for a few seconds. And not every satellite above your horizon is sunlit and bright enough to see.",
+      "illustration": { "id": "sun-shadow", "state": "entering", "description": "The Sun on the left, Earth in the middle with a long dark shadow behind it, and a small satellite on its orbit just slipping into the shadow." },
+      "glossary": ["earth-shadow", "satellite-eclipse"]
+    },
+    {
+      "id": "station-example",
+      "kind": "example",
+      "title": "A real example: the space station",
+      "simple": "The space station is one of the easiest satellites to see. It looks like a bright dot of light moving smoothly across the sky. You do not need a telescope. Good chances come around dawn and dusk.",
+      "detail": "Depending on where you live, chances to see it range from about once a month to several times a week. Sometimes it appears and disappears in nearly the same direction. That happens when it slips into Earth's shadow partway through a pass. Watching it is always optional: the indoor model in Try together shows the same idea.",
+      "illustration": { "id": "visibility-sky", "state": "visible", "description": "An evening sky with a bright dot gliding in a smooth line above the rooftops." },
+      "example": { "text": "Open the International Space Station in the app. Its pass list shows when it is above the horizon for your observing city, and whether it is predicted to be in sunlight.", "objectId": 25544, "sources": ["nasa-spot-the-station-faq"] },
+      "glossary": ["twilight"]
+    },
+    {
+      "id": "check-daytime",
+      "kind": "check",
+      "title": "Think about it",
+      "simple": "On a sunny afternoon, the space station passes above your city. Why can't you see it?",
+      "check": {
+        "id": "daytime",
+        "question": "On a sunny afternoon, the space station passes above your city. Why can't you see it?",
+        "options": [
+          { "id": "bright-sky", "text": "The sky is far too bright.", "correct": true, "explanation": "Yes! The station is in sunlight, but the bright blue sky hides it. We need a dark sky to see it." },
+          { "id": "lights-off", "text": "The station switches its lights off in the daytime.", "correct": false, "explanation": "Good thinking, but we never see the station by its own lamps. We see sunlight bouncing off it. Let's try another path: what is the sky like?" },
+          { "id": "shadow", "text": "It is in Earth's shadow.", "correct": false, "explanation": "Good question—let's see. If your sky is sunny, the station above you is in sunlight too. The trouble is the bright sky around it." }
+        ],
+        "explainTogether": "Tell your grown-up the three things that need to be true to see a satellite."
+      }
+    },
+    {
+      "id": "check-fades",
+      "kind": "check",
+      "title": "Where did it go?",
+      "simple": "A satellite fades away in the middle of the sky. What most likely happened?",
+      "check": {
+        "id": "fades",
+        "question": "A satellite fades away in the middle of the sky. What most likely happened?",
+        "options": [
+          { "id": "shadow", "text": "It flew into Earth's shadow.", "correct": true, "explanation": "Yes. It is still there, going around Earth. It just stopped getting sunlight, so it stopped shining for us." },
+          { "id": "fell", "text": "It fell out of the sky.", "correct": false, "explanation": "Let's try another path. The satellite is still in its orbit. Something stopped it shining for us. What could block the sunlight?" },
+          { "id": "horizon", "text": "It went below the horizon.", "correct": false, "explanation": "Good thinking, but the horizon is at the edge of the sky. Something in the middle of the sky has not reached it yet." }
+        ]
+      }
+    },
+    {
+      "id": "recap",
+      "kind": "recap",
+      "title": "What we found out",
+      "simple": "We see a satellite because sunlight bounces off it. It must be in sunlight while our sky is dark. It must be above our horizon. It fades away in Earth's shadow. Its brightness can change, and not every satellite overhead can be seen.",
+      "narration": "Here is what we found out. We see a satellite because sunlight bounces off it. It must be in sunlight while our sky is dark, and it must be above our horizon. It fades away when it flies into Earth's shadow. Its brightness can change, and not every satellite overhead can be seen.",
+      "illustration": { "id": "mascot", "state": "cheer", "description": "Pip the explorer cheering beside a lamp, a ball and a small shining bead from the indoor model." }
+    }
+  ]
+}

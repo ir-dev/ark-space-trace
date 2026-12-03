@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "id": "satellite-jobs",
+  "order": 5,
+  "version": 1,
+  "title": "What do satellites do?",
+  "topics": [5],
+  "objective": "I can name five jobs satellites do, give an everyday example of each, and describe an honest limit of satellite help.",
+  "ageGuidance": "Ages 6-8 with a grown-up reading along; ages 9-12 on their own. More detail is for older children and grown-ups.",
+  "minutes": 4,
+  "prerequisites": ["what-is-a-satellite"],
+  "reviewDate": "2026-12-02",
+  "review": { "status": "unreviewed", "notes": "Author-checked against nasa-what-is-a-satellite, spaceplace-what-is-a-satellite, noaa-geostationary-satellites, noaa-jpss, nasa-orbits-catalog, gpsgov-accuracy and esa-types-of-orbits on 2026-12-02. Awaiting human subject review." },
+  "glossary": ["artificial-satellite", "weather-satellite", "communications-satellite", "gps", "earth-observation"],
+  "sources": ["nasa-what-is-a-satellite", "spaceplace-what-is-a-satellite", "noaa-geostationary-satellites", "noaa-jpss", "nasa-orbits-catalog", "gpsgov-accuracy", "esa-types-of-orbits"],
+  "limits": "Sorting satellites into five jobs is a simplification: many satellites do more than one job, and forecasts and maps combine data from many satellites and from the ground. The pictures are drawings, not real satellite images or real coverage areas.",
+  "tryTogether": "Look around your home with a grown-up. Can you find three things that get help from satellites? Think about a weather forecast, a map on a phone, or a TV programme. Which satellite job helps each one? What would be different if that help stopped for a day?",
+  "recap": [
+    "Satellites watch the weather, pass on calls and TV, help with navigation, study space and watch Earth.",
+    "They help because they are high up, so they can see or reach large areas.",
+    "They also have limits: each one sees only part of Earth at a time, and signals can be blocked."
+  ],
+  "related": { "objectTypes": ["payload"], "objectIds": [60133, 51850, 54234, 43013, 20580, 43873, 25994], "orbitFamilies": ["LEO", "MEO", "GEO"] },
+  "mascot": [
+    { "phrase": "sky helpers", "formalTerm": "artificial satellites, described by mission", "note": "Pip's nickname for working satellites. Scientists describe them by mission: meteorological, communications, navigation, science and Earth observation." }
+  ],
+  "claims": [
+    { "claim": "Satellites take pictures that help forecast weather and track hurricanes, carry TV signals and phone calls, help GPS receivers find their location, study the Sun, planets and universe, and observe Earth's land, air, water and fires.", "sources": ["nasa-what-is-a-satellite", "spaceplace-what-is-a-satellite"], "simplification": "Grouped into five jobs; real missions often combine several." },
+    { "claim": "From high up, satellites can see large areas at once, and above the clouds, dust and atmosphere they can see into space better than ground telescopes.", "sources": ["nasa-what-is-a-satellite"], "simplification": "'Blur the view' stands for the atmosphere blocking and distorting light." },
+    { "claim": "GOES satellites orbit above the equator at the speed of Earth's rotation; the GOES-R series imager provides images as often as every 30 seconds; GOES-19 operates as NOAA's GOES East.", "sources": ["noaa-geostationary-satellites"], "simplification": "'As often as every 30 seconds' is NOAA's fastest stated rate, not the rate for every picture." },
+    { "claim": "JPSS polar-orbiting weather satellites go from pole to pole 14 times a day, giving full global coverage twice daily.", "sources": ["noaa-jpss"], "simplification": "Rounded to 'about twice a day' for any one place." },
+    { "claim": "Geostationary satellites sit above the equator, so far northern and southern places are at the edge of their view; GOES East and West together watch more than half the globe.", "sources": ["nasa-orbits-catalog", "noaa-geostationary-satellites"], "simplification": "Coverage edges described in words, not mapped." },
+    { "claim": "GPS-enabled smartphones are typically accurate to within about 4.9 m under open sky, and accuracy worsens near buildings, bridges and trees.", "sources": ["gpsgov-accuracy"], "simplification": "Rounded to 'about 5 metres'." },
+    { "claim": "TV signals travel in straight lines and can be blocked by mountains or tall buildings.", "sources": ["nasa-what-is-a-satellite"], "simplification": "Line of sight explained as 'a clear view of each other'." }
+  ],
+  "screens": [
+    {
+      "id": "satellites-have-jobs",
+      "kind": "explain",
+      "title": "Satellites have jobs",
+      "simple": "Most satellites people build have a job. Some watch the weather. Some pass on phone calls and TV. Some help maps find the way. Some study space or watch Earth.",
+      "detail": "Satellites are useful because they are high up. From there, they can see large areas of Earth at once, and their signals can reach places far apart. Telescopes on satellites also see space more clearly, because they are above the clouds, dust and air that blur the view from the ground.",
+      "illustration": { "id": "satellite-jobs", "state": "all", "description": "Five small satellites around Earth, each with a label: a cloud for weather, a phone for communications, a map pin for navigation, a star for science, and a tree for Earth observation." },
+      "glossary": ["artificial-satellite"]
+    },
+    {
+      "id": "five-jobs",
+      "kind": "interact",
+      "title": "Five jobs",
+      "simple": "Tap a job to see how it helps you. Each job also has a limit.",
+      "detail": "Most of these jobs use groups of satellites working together, along with antennas and computers on the ground.",
+      "illustration": { "id": "satellite-jobs", "state": "all", "description": "Earth with five labelled satellites. The job you choose is highlighted." },
+      "interaction": {
+        "type": "choice",
+        "instructions": "Choose a job. Each button tells you how it helps and one thing it cannot do.",
+        "choices": [
+          { "id": "weather", "label": "Weather", "consequence": "Weather satellites watch clouds and storms. Forecasters use their pictures to make your forecast. Limit: high weather satellites sit above the equator, so places far north and south are at the edge of their view.", "illustrationState": "weather" },
+          { "id": "communications", "label": "Communications", "consequence": "Communications satellites pass TV signals and phone calls between places far apart. Limit: the signals travel in straight lines, so the dish and the satellite need a clear view of each other.", "illustrationState": "communications" },
+          { "id": "navigation", "label": "Navigation", "consequence": "Navigation satellites send out time signals. A phone uses them to work out where it is. Limit: near tall buildings, bridges and trees, the answer is less exact.", "illustrationState": "navigation" },
+          { "id": "science", "label": "Science", "consequence": "Space telescopes and other science satellites study the Sun, planets, stars and galaxies, seeing clearly from above the air. Limit: each one can only measure what its instruments were built to measure.", "illustrationState": "science" },
+          { "id": "earth-observation", "label": "Watching Earth", "consequence": "Earth-watching satellites map forests, ice, oceans, crops and fires. Limit: many fly low and pass over each place only at certain times, so they do not watch one spot all day.", "illustrationState": "earth-observation" }
+        ]
+      },
+      "glossary": ["weather-satellite", "communications-satellite", "gps", "earth-observation"]
+    },
+    {
+      "id": "helpful-not-magic",
+      "kind": "explain",
+      "title": "Helpful, but not magic",
+      "simple": "Satellites help a lot, but they cannot do everything. A weather satellite does not make the weather. A forecast is still a prediction. A phone's map can be a few metres off.",
+      "detail": "Two geostationary weather satellites can together watch more than half the globe, but places near the poles sit at the edge of their view. Polar weather satellites cover the whole globe, but they pass over each place only about twice a day. A phone using GPS under open sky is often accurate to about 5 metres, and less accurate near tall buildings, bridges and trees.",
+      "illustration": { "id": "satellite-jobs", "state": "weather", "description": "A weather satellite above the equator looking down at Earth. Places near the top and bottom of Earth are at the edge of its view." },
+      "glossary": ["weather-satellite"]
+    },
+    {
+      "id": "weather-example",
+      "kind": "example",
+      "title": "A real example: weather watchers",
+      "simple": "GOES 19 is a weather satellite high above the equator. It can send new pictures of storms as often as every 30 seconds. Forecasters use them to warn people.",
+      "detail": "GOES 19 works as NOAA's GOES East satellite. Other weather satellites, such as NOAA 21, fly low from pole to pole about 14 times a day. Together, high and low weather satellites give forecasters a fuller picture.",
+      "illustration": { "id": "satellite-jobs", "state": "weather", "description": "A weather satellite far above the equator, with a swirling storm on Earth below it." },
+      "example": { "text": "Open GOES 19 in the app. It stays above the same place over the equator, watching the weather below.", "objectId": 60133, "sources": ["noaa-geostationary-satellites", "noaa-jpss"] },
+      "glossary": ["weather-satellite"]
+    },
+    {
+      "id": "check-which-job",
+      "kind": "check",
+      "title": "Think about it",
+      "simple": "Your family checks tomorrow's weather forecast. Which satellite job helped?",
+      "check": {
+        "id": "which-job",
+        "question": "Your family checks tomorrow's weather forecast. Which satellite job helped?",
+        "options": [
+          { "id": "weather", "text": "Weather satellites", "correct": true, "explanation": "Yes! Weather satellites watch clouds and storms. Forecasters use their pictures and measurements to make the forecast." },
+          { "id": "navigation", "text": "Navigation satellites", "correct": false, "explanation": "Good thinking: navigation satellites help every day too. But they help with finding the way. Let's try another path: which job watches clouds?" },
+          { "id": "science", "text": "A space telescope", "correct": false, "explanation": "Good question—let's see. Space telescopes look out at stars and galaxies, not at our clouds. Which satellites look down at the weather?" }
+        ]
+      }
+    },
+    {
+      "id": "check-city-map",
+      "kind": "check",
+      "title": "A puzzle in the city",
+      "simple": "Near tall buildings, a phone's map can be a few metres off. Why might that happen?",
+      "check": {
+        "id": "city-map",
+        "question": "Next to tall buildings, a phone's map shows you a few metres from where you really are. Why might that happen?",
+        "options": [
+          { "id": "blocked", "text": "Buildings can block or bounce the satellite signals", "correct": true, "explanation": "Yes! Buildings, bridges and trees can block signals or bounce them around. That makes the position less exact." },
+          { "id": "photo", "text": "The satellites took a blurry photo of you", "correct": false, "explanation": "Good question—let's see. Navigation satellites do not take photos at all. They only send out signals, and tall buildings can get in the way of those signals." },
+          { "id": "broken", "text": "The satellites are broken", "correct": false, "explanation": "Let's try another path. The satellites are usually working well. The trouble is close to you, where buildings get in the way." }
+        ]
+      }
+    },
+    {
+      "id": "recap",
+      "kind": "recap",
+      "title": "What we found out",
+      "simple": "Satellites watch the weather, pass on calls and TV, and help us find the way. They also study space and watch Earth. They are very helpful. They also have limits, and it is good to know them.",
+      "narration": "Here is what we found out. Satellites watch the weather, pass on calls and TV, help us find the way, study space and watch Earth. They are very helpful. They also have limits, and it is good to know them.",
+      "illustration": { "id": "mascot", "state": "cheer", "description": "Pip the explorer cheering beside five small satellites, each doing a different job." }
+    }
+  ]
+}

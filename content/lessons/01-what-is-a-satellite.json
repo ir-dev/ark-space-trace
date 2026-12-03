@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "id": "what-is-a-satellite",
+  "order": 1,
+  "version": 1,
+  "title": "What is a satellite?",
+  "topics": [1],
+  "objective": "I can explain that a satellite travels around a planet or a star again and again, and tell a natural satellite, like the Moon, from an artificial satellite that people built.",
+  "ageGuidance": "Ages 6-8 with a grown-up reading along; ages 9-12 on their own. More detail is for older children and grown-ups.",
+  "minutes": 4,
+  "reviewDate": "2026-12-02",
+  "review": { "status": "unreviewed", "notes": "Author-checked against nasa-what-is-a-satellite, spaceplace-what-is-a-satellite, spaceplace-orbits, nasa-moon-facts, nasa-what-is-iss and nasa-scan-fun-facts on 2026-12-02. Awaiting human subject review." },
+  "glossary": ["satellite", "natural-satellite", "artificial-satellite", "orbit"],
+  "sources": ["nasa-what-is-a-satellite", "spaceplace-what-is-a-satellite", "spaceplace-orbits", "nasa-moon-facts", "nasa-what-is-iss", "nasa-scan-fun-facts"],
+  "limits": "The pictures are not to scale. The Moon is really so far away that about 30 Earths could fit in the gap, and real satellites would be far too small to see at this size. The ball game in Try together shows only the path: your hand moves the toy Moon, but in space gravity does that without touching anything.",
+  "tryTogether": "Use a big ball as Earth and a small ball or toy as the Moon. Move the Moon slowly around Earth, again and again. Now pick another toy to be a satellite that people built. How are your two satellites the same? How are they different?",
+  "recap": [
+    "A satellite travels around a planet or a star, again and again.",
+    "The Moon is Earth's natural satellite. Nobody built it.",
+    "Artificial satellites, like the space station, were built by people and launched on rockets.",
+    "This app is all about artificial objects around Earth."
+  ],
+  "related": { "objectTypes": ["payload", "rocket_body", "debris"], "objectIds": [25544, 20580], "orbitFamilies": ["LEO", "MEO", "GEO", "GSO_INCLINED", "HEO"] },
+  "mascot": [
+    { "phrase": "going round and round", "formalTerm": "orbiting", "note": "Pip's everyday words. Scientists say a satellite orbits, and its path is an orbit." },
+    { "phrase": "space machines", "formalTerm": "artificial satellites", "note": "Pip's nickname for satellites people built. Not all of them are still working." }
+  ],
+  "claims": [
+    { "claim": "A satellite is an object that orbits a planet or a star; Earth and the Moon are natural satellites, and the word usually means a machine launched into space.", "sources": ["nasa-what-is-a-satellite", "spaceplace-what-is-a-satellite"], "simplification": "'Travels around again and again' stands in for the formal idea of an orbit." },
+    { "claim": "An orbit is a regular, repeating path that one object in space takes around another.", "sources": ["spaceplace-orbits"], "simplification": "Ignores that orbits are ellipses and that both bodies move around a shared centre." },
+    { "claim": "The Moon is Earth's only natural satellite. It orbits Earth in about 27 days at an average distance of about 384,400 km, far enough that about 30 Earths could fit between them.", "sources": ["nasa-moon-facts"], "simplification": "Rounded to 'about 27 days' and 'about 384,000 kilometres'; the distance changes a little along the Moon's oval orbit." },
+    { "claim": "Scientists think the Moon formed from debris after a Mars-sized body collided with the young Earth.", "sources": ["nasa-moon-facts"], "simplification": "Stated as the leading idea ('scientists think'), without the evidence." },
+    { "claim": "Sputnik 1, launched by the Soviet Union in 1957, was the first artificial satellite; thousands of artificial satellites now orbit Earth.", "sources": ["nasa-what-is-a-satellite", "spaceplace-what-is-a-satellite"], "simplification": "No current count is given because the number changes." },
+    { "claim": "The International Space Station is a crewed artificial satellite assembled in space from many pieces; the Hubble Space Telescope is also an artificial satellite.", "sources": ["nasa-what-is-iss", "nasa-scan-fun-facts"], "simplification": "Assembly history left out." }
+  ],
+  "screens": [
+    {
+      "id": "round-and-round",
+      "kind": "explain",
+      "title": "Round and round",
+      "simple": "A satellite is something that travels around a planet or a star. It goes around again and again. Its path is called an orbit.",
+      "detail": "Scientists use the word satellite for any object that orbits a bigger one. Earth is a satellite of the Sun, and the Moon is a satellite of Earth. In everyday talk, though, 'satellite' usually means a machine that people launched into space.",
+      "illustration": { "id": "earth-moon", "state": "both", "description": "Earth in the middle of the picture. The Moon travels around Earth on a big circle. A small machine with two solar panels travels around Earth on a smaller circle, closer in." },
+      "glossary": ["satellite", "orbit"]
+    },
+    {
+      "id": "the-moon",
+      "kind": "explain",
+      "title": "The Moon: a natural satellite",
+      "simple": "The Moon is Earth's natural satellite. Nobody built it. It formed long ago, without any help from people. It takes about 27 days to go once around Earth.",
+      "detail": "Scientists think the Moon formed after a body about the size of Mars crashed into the young Earth. Pieces from the crash came together to make the Moon. It is about 384,000 kilometres away on average, so far that about 30 Earths could fit in the gap. Earth has just one natural satellite, but other planets have moons too. In 1610, Galileo spotted four moons going around Jupiter.",
+      "illustration": { "id": "earth-moon", "state": "moon", "description": "Earth and the Moon. A curved arrow shows the Moon travelling around Earth. There is no machine in this picture." },
+      "glossary": ["natural-satellite"]
+    },
+    {
+      "id": "natural-or-built",
+      "kind": "interact",
+      "title": "Natural or built?",
+      "simple": "Some satellites are natural. Others were built by people. Sort each one into a group. Each answer tells you why.",
+      "illustration": { "id": "earth-moon", "state": "both", "description": "Earth with the Moon on a far circle and a built satellite on a near circle, ready for sorting." },
+      "interaction": {
+        "type": "sort",
+        "instructions": "Tap an item, then tap the group it belongs in. Each item then tells you why. You can change your mind at any time.",
+        "buckets": [
+          { "id": "natural", "label": "Natural satellite" },
+          { "id": "built", "label": "Built by people" }
+        ],
+        "items": [
+          { "id": "moon", "label": "The Moon", "bucket": "natural", "explanation": "Natural. Nobody built the Moon. It formed long ago and travels around Earth." },
+          { "id": "station", "label": "The International Space Station", "bucket": "built", "explanation": "Built by people. Astronauts joined its pieces together in space. People live and work inside it." },
+          { "id": "weather", "label": "A weather satellite", "bucket": "built", "explanation": "Built by people. Engineers made it, and a rocket launched it. It takes pictures of clouds and storms." },
+          { "id": "earth", "label": "Earth, going around the Sun", "bucket": "natural", "explanation": "Natural. Earth travels around the Sun again and again, so scientists call it a satellite of the Sun!" },
+          { "id": "hubble", "label": "The Hubble Space Telescope", "bucket": "built", "explanation": "Built by people. It is a telescope that travels around Earth and looks out into space." }
+        ]
+      },
+      "glossary": ["natural-satellite", "artificial-satellite"]
+    },
+    {
+      "id": "station-example",
+      "kind": "example",
+      "title": "A real example: the space station",
+      "simple": "The International Space Station is an artificial satellite. People built it in pieces and joined them together in space. Astronauts live and work inside it.",
+      "detail": "The very first artificial satellite was Sputnik 1, launched in 1957. Today, thousands of artificial satellites travel around Earth. Some still work, and some no longer do. This app is all about artificial objects like these.",
+      "illustration": { "id": "earth-moon", "state": "satellite", "description": "Earth with a built satellite travelling around it on a circle close to Earth. The Moon is not in this picture." },
+      "example": { "text": "Open the International Space Station in the app to see where it is predicted to be. It is a satellite that people built.", "objectId": 25544, "sources": ["nasa-what-is-iss", "nasa-what-is-a-satellite"] },
+      "glossary": ["artificial-satellite"]
+    },
+    {
+      "id": "check-which-natural",
+      "kind": "check",
+      "title": "Think about it",
+      "simple": "Which of these is a natural satellite of Earth?",
+      "check": {
+        "id": "which-natural",
+        "question": "Which of these is a natural satellite of Earth?",
+        "options": [
+          { "id": "moon", "text": "The Moon", "correct": true, "explanation": "Yes! The Moon travels around Earth, and nobody built it. That makes it a natural satellite." },
+          { "id": "station", "text": "The International Space Station", "correct": false, "explanation": "Good thinking: the station is a satellite. But people built it, so it is an artificial satellite. Let's try another path: which one formed without people?" },
+          { "id": "weather", "text": "A weather satellite", "correct": false, "explanation": "Let's try another path. A weather satellite is a machine that people built and launched. Which one did nobody build?" }
+        ],
+        "explainTogether": "Tell your grown-up one natural satellite and one artificial satellite, and how you can tell them apart."
+      }
+    },
+    {
+      "id": "check-what-makes",
+      "kind": "check",
+      "title": "What makes a satellite?",
+      "simple": "What makes something a satellite?",
+      "check": {
+        "id": "what-makes",
+        "question": "What makes something a satellite?",
+        "options": [
+          { "id": "path", "text": "It travels around a bigger object, again and again.", "correct": true, "explanation": "Yes! A satellite is all about its path. The Moon and the space station both go around Earth again and again." },
+          { "id": "panels", "text": "It has solar panels.", "correct": false, "explanation": "Good thinking: many built satellites do have solar panels. But the Moon has none, and it is still a satellite. Let's try another path: think about how it moves." },
+          { "id": "far", "text": "It is very far away.", "correct": false, "explanation": "Good question—let's see. Faraway stars are very far away, but they do not go around Earth. A satellite is about going around, not just being far." }
+        ]
+      }
+    },
+    {
+      "id": "recap",
+      "kind": "recap",
+      "title": "What we found out",
+      "simple": "A satellite travels around a planet or a star, again and again. The Moon is Earth's natural satellite. Artificial satellites were built by people. This app is all about the artificial ones.",
+      "narration": "Here is what we found out. A satellite travels around a planet or a star, again and again. The Moon is Earth's natural satellite. Artificial satellites were built by people and launched on rockets. This app is all about the artificial ones.",
+      "illustration": { "id": "mascot", "state": "cheer", "description": "Pip the explorer cheering, with the Moon on one side and a small built satellite on the other." }
+    }
+  ]
+}

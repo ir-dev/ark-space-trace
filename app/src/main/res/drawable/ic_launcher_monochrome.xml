@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Themed-icon version of the foreground: Earth, the orbit and the satellite in one colour. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <group android:rotation="-28" android:pivotX="54" android:pivotY="54">
+        <path android:strokeColor="#FFFFFF" android:strokeAlpha="0.5" android:strokeWidth="2.2" android:strokeLineCap="round"
+            android:fillColor="#00000000" android:pathData="M24,54a30,11 0,0 1,60 0" />
+    </group>
+    <path android:fillColor="#FFFFFF" android:pathData="M54,54m-18,0a18,18 0,1 1,36 0a18,18 0,1 1,-36 0" />
+    <group android:rotation="-28" android:pivotX="54" android:pivotY="54">
+        <path android:strokeColor="#FFFFFF" android:strokeWidth="2.6" android:strokeLineCap="round"
+            android:fillColor="#00000000" android:pathData="M24,54a30,11 0,0 0,60 0" />
+        <group android:translateX="69" android:translateY="63.5" android:rotation="10">
+            <path android:fillColor="#FFFFFF" android:pathData="M-10.5,-2.2h6.2v4.4h-6.2z" />
+            <path android:fillColor="#FFFFFF" android:pathData="M4.3,-2.2h6.2v4.4h-6.2z" />
+            <path android:fillColor="#FFFFFF" android:pathData="M-3,-3.2h6v6.4h-6z" />
+        </group>
+    </group>
+    <path android:fillColor="#FFFFFF"
+        android:pathData="M77,28q1.2,3.8 5,5q-3.8,1.2 -5,5q-1.2,-3.8 -5,-5q3.8,-1.2 5,-5z" />
+</vector>

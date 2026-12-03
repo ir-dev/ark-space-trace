@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "id": "getting-to-space",
+  "order": 3,
+  "version": 1,
+  "title": "Getting to space",
+  "topics": [3],
+  "objective": "I can explain that a rocket has to give a satellite both height and a very fast sideways speed, and that most rockets drop empty stages on the way to orbit.",
+  "ageGuidance": "Ages 6-8 with a grown-up reading along; ages 9-12 on their own. More detail is for older children and grown-ups.",
+  "minutes": 4,
+  "prerequisites": ["staying-in-orbit"],
+  "reviewDate": "2026-12-02",
+  "review": { "status": "unreviewed", "notes": "Author-checked against esa-types-of-orbits, spaceplace-launching-into-space, nasa-bsf-launch, nasa-what-is-a-rocket, nasa-grc-staging and nasa-odpo-faq on 2026-12-02. Awaiting human subject review." },
+  "glossary": ["rocket", "rocket-stage", "orbit-insertion", "orbit", "speed", "rocket-body"],
+  "sources": ["esa-types-of-orbits", "spaceplace-launching-into-space", "nasa-bsf-launch", "nasa-what-is-a-rocket", "nasa-grc-staging", "nasa-odpo-faq"],
+  "limits": "The launch pictures are simplified and not to scale. Real rockets differ: some have two stages, some three, and some have boosters strapped to their sides. Some satellites are first placed on a stretched transfer orbit and finish the trip with their own engines. The orbit lab leaves out air, Earth's spin and the pulls of the Moon and Sun. The backpack game in Try together is a model of staging, not a rocket.",
+  "tryTogether": "Put a few empty plastic bottles in a backpack and walk across the room. Then take the bottles out and walk again. Which felt easier? Why might a rocket let go of its empty parts? (This game needs no rockets at all, only a bag and some bottles.)",
+  "recap": [
+    "A rocket climbs above most of the air.",
+    "Then it pushes the satellite sideways, very fast. Height alone is not enough.",
+    "Most rockets drop empty stages to get lighter on the way."
+  ],
+  "related": { "objectTypes": ["rocket_body"], "objectIds": [], "orbitFamilies": [] },
+  "mascot": [
+    { "phrase": "the big sideways push", "formalTerm": "reaching orbital velocity", "note": "Pip's words. Engineers call the speed needed to stay in orbit the orbital velocity." },
+    { "phrase": "dropping empty tanks", "formalTerm": "staging", "note": "Pip's words for staging: a rocket discards stages whose propellant is used up." }
+  ],
+  "claims": [
+    { "claim": "A launcher's job is first to pass through the atmosphere and then to provide the horizontal speed needed to get into orbit.", "sources": ["esa-types-of-orbits", "spaceplace-launching-into-space"], "simplification": "'Sideways' stands for horizontal; the gradual, curved turn of a real launch is shown as simple steps." },
+    { "claim": "Orbiting speed in low Earth orbit is about 7.8 km per second, roughly 28,000 km per hour.", "sources": ["esa-types-of-orbits", "nasa-bsf-launch"], "simplification": "Rounded to 'about 8 kilometres every second'; the exact speed depends on height." },
+    { "claim": "Most launchers discard parts of the vehicle (staging) to lighten it so it can reach orbital velocity.", "sources": ["nasa-grc-staging"], "simplification": "Shows serial staging only; parallel boosters are mentioned in the limits." },
+    { "claim": "Powered flight ends when the rocket's last stage burns out; the spacecraft then separates and continues in free fall.", "sources": ["nasa-bsf-launch"], "simplification": "Called 'orbit insertion'; transfer orbits and later engine burns are left to the limits." },
+    { "claim": "Sounding rockets go up and come back down instead of flying into orbit.", "sources": ["nasa-what-is-a-rocket"], "simplification": "Used as the real example that height without sideways speed does not give an orbit." },
+    { "claim": "Spent launch vehicle upper stages can remain in orbit and are catalogued as rocket bodies.", "sources": ["nasa-odpo-faq"], "simplification": "Not every upper stage stays in orbit; many fall back or are disposed of." }
+  ],
+  "screens": [
+    {
+      "id": "two-jobs",
+      "kind": "explain",
+      "title": "Two jobs for a rocket",
+      "simple": "To reach orbit, a rocket does two jobs. First, it climbs above most of the air. Then it pushes the satellite sideways, very, very fast. Height alone is not enough.",
+      "detail": "Thick air near the ground slows fast things down, so rockets climb first. But what keeps a satellite up is its sideways speed. In low orbit that is about 8 kilometres every second, or about 28,000 kilometres per hour. Without that speed, gravity pulls the satellite back down.",
+      "illustration": { "id": "rocket-launch", "state": "liftoff", "description": "A tall rocket rising straight up from its launch pad, with a bright trail of exhaust below it and an arrow pointing up, labelled height." },
+      "glossary": ["rocket", "speed"]
+    },
+    {
+      "id": "launch-steps",
+      "kind": "interact",
+      "title": "A launch, step by step",
+      "simple": "Let's follow a launch. Tap Next to see each step. Watch how the path bends from straight up to sideways.",
+      "detail": "Most rockets are built in stages. Each stage has its own engines and fuel tanks. When a stage runs out of fuel, it is dropped so the rest of the rocket is lighter. That helps the last stage reach orbit speed. Then its engine stops, the satellite separates, and it keeps falling around Earth.",
+      "illustration": { "id": "rocket-launch", "state": "liftoff", "description": "A rocket and its path above a curved Earth. The picture changes with each step of the launch." },
+      "interaction": {
+        "type": "sequence",
+        "instructions": "Tap Next to go forward and Back to go back. Each step tells you what happens.",
+        "steps": [
+          { "label": "Liftoff", "text": "The engines push hot gas down, and the rocket rises straight up off the pad.", "illustrationState": "liftoff" },
+          { "label": "Turning sideways", "text": "The rocket's path slowly bends over. More and more of its push now goes sideways.", "illustrationState": "turn" },
+          { "label": "Dropping a stage", "text": "The first stage has used up its fuel. It drops away, and the next stage's engine starts. The rocket is now much lighter.", "illustrationState": "staging" },
+          { "label": "Into orbit", "text": "The last stage reaches orbit speed and its engine stops. The satellite separates and keeps falling around Earth. That is orbit insertion.", "illustrationState": "insertion" }
+        ]
+      },
+      "limits": "A simplified launch. Real rockets differ in how many stages they have and when they turn, and nothing here is to scale.",
+      "glossary": ["rocket-stage", "orbit-insertion"]
+    },
+    {
+      "id": "orbit-lab",
+      "kind": "interact",
+      "title": "Try it yourself",
+      "simple": "Now you are in charge. Choose how high to start and how fast to go sideways. Does your satellite fall back, stay in orbit, or fly away?",
+      "detail": "Try starting very high with only a little sideways speed. The satellite still falls back to Earth. Then keep the height and add sideways speed until it goes all the way around. With even more speed, it escapes into space.",
+      "illustration": { "id": "orbit-cannon", "state": "orbit", "description": "Earth with a satellite circling it. One arrow points sideways along its path, labelled speed, and another points to the middle of Earth, labelled gravity." },
+      "interaction": { "type": "lab", "instructions": "Change the starting height and the sideways speed with the buttons. The lab tells you in words what happens to the satellite.", "lab": "orbit", "preset": "default" },
+      "limits": "A simplified model, separate from the app's real satellite predictions. Earth is a perfect ball with no air and no spin, and only Earth's gravity pulls. Real orbits are also nudged by thin air, the Moon and the Sun, and satellites use small engines to adjust.",
+      "glossary": ["orbit", "speed"]
+    },
+    {
+      "id": "up-and-down-example",
+      "kind": "example",
+      "title": "A real example: up and straight back down",
+      "simple": "Scientists sometimes use small rockets called sounding rockets. They fly up into space and come straight back down. They never go fast enough sideways to orbit.",
+      "detail": "Sounding rockets carry science experiments on a short trip. Rockets that reach orbit are different: their last stage gives the big sideways speed. Some of those used upper stages end up in orbit too. In the app, they are called rocket bodies.",
+      "illustration": { "id": "rocket-launch", "state": "height-only", "description": "Two rocket paths from the same launch pad. One goes straight up and falls straight back down. The other bends over and curves all the way around Earth." },
+      "example": { "text": "Sounding rockets show that height alone is not enough. To orbit, a rocket must also go very fast sideways.", "sources": ["nasa-what-is-a-rocket", "nasa-odpo-faq"] },
+      "glossary": ["rocket", "rocket-body"]
+    },
+    {
+      "id": "check-two-things",
+      "kind": "check",
+      "title": "Think about it",
+      "simple": "What must a rocket give a satellite so it can orbit Earth?",
+      "check": {
+        "id": "two-things",
+        "question": "What must a rocket give a satellite so it can orbit Earth?",
+        "options": [
+          { "id": "both", "text": "Height above most of the air, and a very fast sideways speed", "correct": true, "explanation": "Yes! It needs both. Height gets it above the thick air, and sideways speed keeps it falling around Earth." },
+          { "id": "height", "text": "Just height, going straight up", "correct": false, "explanation": "Good thinking: height matters, because it gets above the thick air. But a rocket that goes straight up comes back down, like a sounding rocket. Let's try another path: what keeps a satellite going around?" },
+          { "id": "balloon", "text": "A giant balloon to float it up", "correct": false, "explanation": "Good question—let's see. Balloons float only in air, and there is almost no air up there. Let's try another path: think about speed." }
+        ],
+        "explainTogether": "Tell your grown-up why a rocket that goes straight up comes back down."
+      }
+    },
+    {
+      "id": "check-why-stages",
+      "kind": "check",
+      "title": "Why drop stages?",
+      "simple": "Why do most rockets drop stages on the way up?",
+      "check": {
+        "id": "why-stages",
+        "question": "Why do most rockets drop stages on the way up?",
+        "options": [
+          { "id": "lighter", "text": "So the rocket gets lighter and can speed up more easily", "correct": true, "explanation": "Yes! Empty tanks are heavy. Dropping them leaves less to push, so the last stage can reach orbit speed." },
+          { "id": "broken", "text": "Because the stages are broken", "correct": false, "explanation": "Good question—let's see. The stages did their job well; their fuel is simply used up. Carrying the empty tanks would waste effort." },
+          { "id": "look", "text": "To make the rocket look smaller", "correct": false, "explanation": "Let's try another path. How a rocket looks does not matter in space. Think about how heavy empty tanks are." }
+        ]
+      }
+    },
+    {
+      "id": "recap",
+      "kind": "recap",
+      "title": "What we found out",
+      "simple": "A rocket climbs above most of the air. Then it pushes the satellite sideways, very fast. Height alone is not enough. On the way, most rockets drop empty stages to get lighter.",
+      "narration": "Here is what we found out. A rocket climbs above most of the air. Then it pushes the satellite sideways, very, very fast. Height alone is not enough. On the way, most rockets drop their empty stages to get lighter.",
+      "illustration": { "id": "mascot", "state": "cheer", "description": "Pip the explorer cheering as a small satellite reaches orbit around Earth." }
+    }
+  ]
+}

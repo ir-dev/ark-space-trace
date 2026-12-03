@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "id": "how-our-app-knows",
+  "order": 17,
+  "version": 1,
+  "title": "How our app knows",
+  "topics": [17],
+  "objective": "I can explain that people observe objects with radar and telescopes, that catalogues hold the results, that the app predicts positions from those numbers, and that predictions get less reliable as the numbers get older.",
+  "ageGuidance": "Ages 6-8 with a grown-up reading along; ages 9-12 on their own. More detail is for older children and grown-ups.",
+  "minutes": 4,
+  "reviewDate": "2026-12-02",
+  "review": { "status": "unreviewed", "notes": "Author-checked against celestrak-gp-formats, celestrak-sgp4-tutorial, celestrak-supgp, vallado-2006-sgp4 and nasa-odpo-faq on 2026-12-02. Awaiting human subject review." },
+  "glossary": ["satellite-catalogue", "orbital-elements", "prediction", "radar"],
+  "sources": ["celestrak-gp-formats", "celestrak-sgp4-tutorial", "celestrak-supgp", "vallado-2006-sgp4", "nasa-odpo-faq"],
+  "limits": "The steps and the slider are simplified. The day ranges on the slider are only examples, not measured accuracy limits: how quickly a prediction drifts depends on the object and its orbit. The rolling-ball game is a model; orbits are far more predictable than a rolling ball. The app shows predictions, not live tracking, and public catalogues are incomplete.",
+  "tryTogether": "Gently roll a ball across the floor. A grown-up says 'look away' after one second. Point to where you think the ball is now, then look. How close were you? Try again, waiting longer before you point. Is it easier to guess soon after you looked, or a long time after?",
+  "recap": [
+    "People watch objects with radar and telescopes, and catalogues hold the results.",
+    "The app predicts where objects should be. It does not watch them live.",
+    "Predictions get less reliable as the numbers get older.",
+    "When the numbers are too old, the honest answer is: We don't know yet."
+  ],
+  "related": { "objectTypes": ["payload", "rocket_body", "debris"], "objectIds": [25544], "orbitFamilies": ["LEO", "MEO", "GEO", "GSO_INCLINED", "HEO"] },
+  "mascot": [
+    { "phrase": "a careful best guess", "formalTerm": "orbit prediction (propagation)", "note": "Pip's words for a prediction. Scientists say the orbit is propagated from orbital elements with a model such as SGP4." },
+    { "phrase": "the big list", "formalTerm": "satellite catalogue", "note": "Pip's name for the catalogue of tracked objects and their orbital elements." }
+  ],
+  "claims": [
+    { "claim": "Public GP orbital data are produced by fitting observations from the US Space Surveillance Network with the SGP4 model; the same model must be used to predict positions from them.", "sources": ["celestrak-gp-formats", "celestrak-sgp4-tutorial"], "simplification": "The fitting process is described as 'experts fit orbit numbers to the measurements'." },
+    { "claim": "Those observations come from radar and optical sensors; long gaps between observations can leave old and inaccurate data.", "sources": ["celestrak-supgp"], "simplification": "Optical sensors called telescopes." },
+    { "claim": "Element sets are generally accurate to about a kilometre at their epoch, and the accuracy quickly degrades after that.", "sources": ["vallado-2006-sgp4"], "simplification": "Said as 'predictions get less reliable as the numbers get older'; no rate of growth is given." },
+    { "claim": "The US Space Surveillance Network routinely tracks objects larger than about 10 cm; smaller debris is not routinely tracked, so public catalogues are incomplete.", "sources": ["nasa-odpo-faq"], "simplification": "Sizes rounded; smaller objects in high orbits are harder still." },
+    { "claim": "CelesTrak checks for new GP data once every 2 hours.", "sources": ["celestrak-gp-formats"], "simplification": "Only mentioned in More detail." }
+  ],
+  "screens": [
+    {
+      "id": "how-it-knows",
+      "kind": "explain",
+      "title": "Watching from the ground",
+      "simple": "Our app does not watch satellites live. People on the ground measure objects with radar and telescopes. The results go into a big list called a catalogue. The app uses that list to predict where each object should be.",
+      "detail": "The public orbit numbers our app uses come from the US Space Surveillance Network, which observes with radar and optical telescopes. Experts fit a set of numbers, called orbital elements, to those observations. The app feeds them into the same model, SGP4, to predict positions. Public catalogues are incomplete: many small pieces are not in them. A dot on the sky view shows a predicted direction; it does not prove anything is there.",
+      "illustration": { "id": "how-we-know", "state": "observe", "description": "A radar dish and a telescope on the ground pointing up at a satellite. Dotted lines show measurements going from the satellite to the ground." },
+      "glossary": ["satellite-catalogue", "radar"]
+    },
+    {
+      "id": "sky-to-screen",
+      "kind": "interact",
+      "title": "From sky to screen",
+      "simple": "Here is how a position gets into the app. Go through the steps one at a time.",
+      "detail": "Each step depends on the one before. If the observations stop, the numbers stop being updated, and the prediction slowly drifts.",
+      "illustration": { "id": "how-we-know", "state": "observe", "description": "Four steps in a row: a telescope and radar dish, a list of numbers, a tablet showing a predicted path, and a fuzzy cloud of possible positions." },
+      "interaction": {
+        "type": "sequence",
+        "instructions": "Press Next to go through the steps. Each step shows a picture and tells you what happens.",
+        "steps": [
+          { "label": "Observe", "text": "Radar and telescopes on the ground measure where an object is.", "illustrationState": "observe" },
+          { "label": "Catalogue", "text": "Experts fit orbit numbers to those measurements and add them to a catalogue, with the time they describe.", "illustrationState": "catalogue" },
+          { "label": "Predict", "text": "Our app uses a model called SGP4 to work out where the object should be at the time you choose.", "illustrationState": "predict" },
+          { "label": "Less sure", "text": "As the numbers get older, the prediction gets less reliable. New observations bring it back on track.", "illustrationState": "uncertain" }
+        ]
+      },
+      "limits": "A simplified chain. Real tracking uses many sensors around the world and careful maths, and some objects are observed much less often than others.",
+      "glossary": ["orbital-elements", "prediction"]
+    },
+    {
+      "id": "how-old",
+      "kind": "interact",
+      "title": "How old are the numbers?",
+      "simple": "Predictions are best when the numbers are fresh. They get less reliable as the numbers get older. Slide to see why.",
+      "detail": "Every set of orbital elements describes one moment, called its epoch. Near that moment, a prediction is often good to about a kilometre. After that the error grows, and it can grow quickly. The app shows how old the numbers are, so you can judge.",
+      "illustration": { "id": "how-we-know", "state": "predict", "description": "A satellite's predicted dot with a small circle around it. As the numbers get older, the circle of possible places grows bigger and fuzzier." },
+      "interaction": {
+        "type": "slider",
+        "instructions": "Use the slider or the plus and minus buttons to change how old the orbit numbers are.",
+        "label": "Age of the orbit numbers",
+        "unit": "days",
+        "min": 0,
+        "max": 30,
+        "step": 1,
+        "initial": 1,
+        "bands": [
+          { "from": 0, "to": 3, "text": "Fresh numbers. The prediction is usually close, though never perfect.", "illustrationState": "predict" },
+          { "from": 3, "to": 14, "text": "Older numbers. The real object may have drifted away from the predicted spot. Treat the dot as a rough guide.", "illustrationState": "uncertain" },
+          { "from": 14, "to": 30, "text": "Old numbers. We don't know yet exactly where it is. New observations are needed before we can say.", "illustrationState": "uncertain" }
+        ]
+      },
+      "limits": "The day ranges are only examples, not measured accuracy limits. How fast a prediction drifts depends on the object and its orbit.",
+      "glossary": ["orbital-elements", "prediction"]
+    },
+    {
+      "id": "station-example",
+      "kind": "example",
+      "title": "A real example: the space station",
+      "simple": "Open the space station in the app. Look for the date and time of its orbit numbers. That tells you how fresh its prediction is.",
+      "detail": "Even for a closely watched object like the station, every set of numbers starts to age the moment it is made. CelesTrak, which publishes the public numbers, checks for new ones every two hours.",
+      "illustration": { "id": "how-we-know", "state": "catalogue", "description": "A catalogue card for the space station showing its number, 25544, and a small clock labelled: time of the orbit numbers." },
+      "example": { "text": "Open the International Space Station and find the time of its orbit numbers. Is the prediction fresh?", "objectId": 25544, "sources": ["celestrak-gp-formats", "vallado-2006-sgp4"] },
+      "glossary": ["satellite-catalogue", "orbital-elements"]
+    },
+    {
+      "id": "check-dot",
+      "kind": "check",
+      "title": "Think about it",
+      "simple": "The app shows the space station's dot in your sky view. What does the dot mean?",
+      "check": {
+        "id": "dot-meaning",
+        "question": "The app shows the space station's dot in your sky view. What does the dot mean?",
+        "options": [
+          { "id": "predicted", "text": "It shows where the station is predicted to be.", "correct": true, "explanation": "Yes! The app calculates a direction from catalogue numbers. It is a careful prediction, not a live picture." },
+          { "id": "live-camera", "text": "A camera in space is filming it live.", "correct": false, "explanation": "Good thinking, but the app does not use live pictures. It works out the direction from orbit numbers." },
+          { "id": "seen", "text": "It proves that you have seen it.", "correct": false, "explanation": "Good question—let's see. The dot only shows where to look. Whether you saw it depends on sunlight, darkness and your eyes." }
+        ],
+        "explainTogether": "Tell your grown-up the difference between a prediction and a live picture."
+      }
+    },
+    {
+      "id": "check-old-numbers",
+      "kind": "check",
+      "title": "An honest answer",
+      "simple": "A satellite's orbit numbers are a month old. Someone asks exactly where it is now. What is a good answer?",
+      "check": {
+        "id": "old-numbers",
+        "question": "A satellite's orbit numbers are a month old. Someone asks exactly where it is now. What is a good answer?",
+        "options": [
+          { "id": "dont-know", "text": "We don't know yet. Newer observations would help.", "correct": true, "explanation": "Yes. Old numbers give only a rough guess. Saying we don't know yet is honest, and it tells us what to do next." },
+          { "id": "exactly", "text": "Exactly where the app's dot shows.", "correct": false, "explanation": "Good thinking, but with old numbers the real object may have drifted a long way from the dot." },
+          { "id": "fallen", "text": "It must have fallen down.", "correct": false, "explanation": "Let's try another path. Old numbers on their own do not tell us it fell. They mean its orbit has not been updated for a while." }
+        ]
+      }
+    },
+    {
+      "id": "recap",
+      "kind": "recap",
+      "title": "What we found out",
+      "simple": "People watch objects with radar and telescopes. Catalogues hold the results. The app predicts where objects should be; it does not watch them live. Predictions get less reliable as the numbers get older. When they are too old, the honest answer is: We don't know yet.",
+      "narration": "Here is what we found out. People watch objects with radar and telescopes, and catalogues hold the results. The app predicts where objects should be. It does not watch them live. Predictions get less reliable as the numbers get older. And when the numbers are too old, the honest answer is: We don't know yet.",
+      "illustration": { "id": "mascot", "state": "think", "description": "Pip the explorer thinking, with a question mark and a fuzzy circle around a satellite, saying: We don't know yet." }
+    }
+  ]
+}

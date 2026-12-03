@@ -1,0 +1,77 @@
+{
+    "format": "ark-space-trace-snapshot",
+    "schemaVersion": 1,
+    "snapshotId": "demo-20261202T1640Z",
+    "kind": "demo",
+    "generatedAt": "2026-12-02T16:45:00Z",
+    "minAppVersionCode": 1,
+    "sources": [
+        {
+            "id": "celestrak-gp",
+            "name": "CelesTrak GP (OMM CSV)",
+            "urls": [
+                "https://celestrak.org/NORAD/elements/gp.php?GROUP=gps-ops&FORMAT=csv",
+                "https://celestrak.org/NORAD/elements/gp.php?GROUP=iridium-33-debris&FORMAT=csv",
+                "https://celestrak.org/NORAD/elements/gp.php?GROUP=science&FORMAT=csv",
+                "https://celestrak.org/NORAD/elements/gp.php?GROUP=stations&FORMAT=csv",
+                "https://celestrak.org/NORAD/elements/gp.php?GROUP=visual&FORMAT=csv",
+                "https://celestrak.org/NORAD/elements/gp.php?GROUP=weather&FORMAT=csv"
+            ],
+            "retrievedAt": "2026-12-02T16:40:00Z",
+            "attribution": "CelesTrak (celestrak.org); data originate from the US Space Force via Space-Track.org",
+            "terms": "Space-Track.org gives blanket approval to redistribute basic SSA data (GP/OMM elements, SATCAT) with appropriate citation; CelesTrak states no separate licence. Read 2026-12-02; see docs/data.md.",
+            "groups": [
+                "gps-ops",
+                "iridium-33-debris",
+                "science",
+                "stations",
+                "visual",
+                "weather"
+            ],
+            "recordCount": 429
+        },
+        {
+            "id": "celestrak-satcat",
+            "name": "CelesTrak SATCAT (CSV)",
+            "urls": [
+                "https://celestrak.org/satcat/records.php?GROUP=gps-ops&FORMAT=csv",
+                "https://celestrak.org/satcat/records.php?GROUP=iridium-33-debris&FORMAT=csv",
+                "https://celestrak.org/satcat/records.php?GROUP=science&FORMAT=csv",
+                "https://celestrak.org/satcat/records.php?GROUP=stations&FORMAT=csv",
+                "https://celestrak.org/satcat/records.php?GROUP=visual&FORMAT=csv",
+                "https://celestrak.org/satcat/records.php?GROUP=weather&FORMAT=csv"
+            ],
+            "retrievedAt": "2026-12-02T16:40:00Z",
+            "attribution": "CelesTrak (celestrak.org); data originate from the US Space Force via Space-Track.org",
+            "terms": "Space-Track.org gives blanket approval to redistribute basic SSA data (GP/OMM elements, SATCAT) with appropriate citation; CelesTrak states no separate licence. Read 2026-12-02; see docs/data.md.",
+            "groups": [
+                "gps-ops",
+                "iridium-33-debris",
+                "science",
+                "stations",
+                "visual",
+                "weather"
+            ],
+            "recordCount": 980
+        }
+    ],
+    "attribution": "Orbital data: CelesTrak (celestrak.org), from US Space Force data published via Space-Track.org. Positions are predictions from these data, not live tracking.",
+    "payload": {
+        "path": "catalog-4348b7eb2ba5d03a.json.gz",
+        "sha256": "4348b7eb2ba5d03a77ba4b4aa4ab11a5adb624ccffc6667fe028b009e927b3ff",
+        "compressedBytes": 52898,
+        "uncompressedBytes": 537283,
+        "recordCount": 980,
+        "contentSha256": "cd7d5e92c607ae2d85fc68d8c866fbaaed48c2096eb7f800c184c7c18558d8ed"
+    },
+    "counts": {
+        "total": 980,
+        "eligible": 429,
+        "payloads": 233,
+        "rocketBodies": 90,
+        "debris": 657,
+        "unknownType": 0
+    },
+    "oldestElementEpoch": "2026-11-03T14:10:30.660096",
+    "newestElementEpoch": "2026-12-04T14:58:07.488192"
+}

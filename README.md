@@ -1,2 +1,2 @@
 # ark-space-trace
-This is the game developed by Deb's ideation
+This game was inspired by a young explorer's ideas.

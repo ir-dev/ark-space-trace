@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "id": "talking-across-space",
+  "order": 8,
+  "version": 1,
+  "title": "Talking across space",
+  "topics": [8],
+  "objective": "I can explain that ground stations and satellites talk using invisible radio waves, and tell commands, health measurements and mission data apart.",
+  "ageGuidance": "Ages 6-8 with a grown-up reading along; ages 9-12 on their own. More detail is for older children and grown-ups.",
+  "minutes": 5,
+  "prerequisites": ["inside-a-satellite"],
+  "reviewDate": "2026-12-02",
+  "review": { "status": "unreviewed", "notes": "Author-checked against nasa-scan-fun-facts, nasa-bsf-telecom, nasa-bsf-structure-data, nasa-ems-anatomy, nasa-ems-intro, nasa-ems-radio and nasa-what-is-a-satellite on 2026-12-02. Awaiting human subject review." },
+  "glossary": ["radio-wave", "ground-station", "command", "telemetry", "mission-data", "relay-satellite", "antenna", "vacuum", "visible-light"],
+  "sources": ["nasa-scan-fun-facts", "nasa-bsf-telecom", "nasa-bsf-structure-data", "nasa-ems-anatomy", "nasa-ems-intro", "nasa-ems-radio", "nasa-what-is-a-satellite"],
+  "limits": "The wavy lines in the pictures are drawings: real radio waves are invisible and silent. Distances and sizes are not to scale, and real links also depend on antenna size, transmitter power and timing. The signal lab only shows whether there is a clear straight line, with one optional relay. The hand-signal game in Try together uses light you can see; real links use radio.",
+  "tryTogether": "Play mission control. One person is the ground station and one is the satellite, across the room. Agree on hand signals for a few commands, like 'take a picture' or 'turn around'. The satellite answers with a signal for 'I'm fine' and then draws a picture as its mission data. Now the satellite hides behind a sofa. Can the signals get through? How could a third person help as a relay?",
+  "recap": [
+    "Ground stations and satellites talk using radio waves, which our eyes cannot see.",
+    "Commands go up. Health measurements and mission data come down.",
+    "Sound cannot cross empty space, but radio waves can.",
+    "A relay satellite can pass messages along when Earth is in the way."
+  ],
+  "related": { "objectTypes": ["payload"], "objectIds": [25544], "orbitFamilies": ["LEO", "MEO", "GEO", "GSO_INCLINED", "HEO"] },
+  "mascot": [
+    { "phrase": "sky messages", "formalTerm": "radio link (uplink and downlink)", "note": "Pip's words. Not voices or sound: radio signals carrying data." },
+    { "phrase": "check-up message", "formalTerm": "telemetry (engineering or housekeeping data)", "note": "Pip's words for the health measurements a spacecraft sends about itself." }
+  ],
+  "claims": [
+    { "claim": "Satellites communicate with antennas on Earth using radio waves; the messages include commands to the spacecraft, science data, the satellite's health and its location.", "sources": ["nasa-scan-fun-facts"], "simplification": "Grouped into three kinds: commands, health measurements and mission data." },
+    { "claim": "The uplink from Earth carries commands; the downlink carries telemetry containing science and engineering data.", "sources": ["nasa-bsf-telecom"], "simplification": "The app uses 'telemetry' for health data only and says so in the glossary." },
+    { "claim": "Engineering (health) data include measurements such as switch positions, voltages, temperatures and pressures.", "sources": ["nasa-bsf-structure-data"], "simplification": "'Battery levels' stands for battery voltages and related readings." },
+    { "claim": "Sound waves cannot travel in the vacuum of space because there is no medium; electromagnetic waves, including radio, need no medium and can cross it.", "sources": ["nasa-ems-anatomy"], "simplification": "Space is described as 'almost empty'." },
+    { "claim": "Radio waves are a form of light outside the small visible range our eyes detect; a radio receiver turns them into sound with its speaker.", "sources": ["nasa-ems-anatomy", "nasa-ems-intro", "nasa-ems-radio"], "simplification": "Frequency bands are not discussed." },
+    { "claim": "A satellite without a clear view of a ground station cannot pass on its data directly; NASA's Tracking and Data Relay Satellites, about 35,400 km up, relay data and commands.", "sources": ["nasa-scan-fun-facts", "nasa-what-is-a-satellite"], "simplification": "The signal lab shows only straight-line blocking by Earth." },
+    { "claim": "The three Deep Space Network sites are about 120 degrees apart, so at least one can always communicate with a deep-space mission as Earth turns.", "sources": ["nasa-scan-fun-facts"], "simplification": "'About a third of the way around Earth from each other'." }
+  ],
+  "screens": [
+    {
+      "id": "messages-up-and-down",
+      "kind": "interact",
+      "title": "Messages up and down",
+      "simple": "Satellites and Earth talk using radio waves. A big dish on the ground is called a ground station. Tap each kind of message to see where it goes.",
+      "detail": "Signals sent up from Earth are called the uplink. Signals sent down are called the downlink. Engineers often call everything that comes down telemetry, and split it into health data about the spacecraft and science data from the mission.",
+      "illustration": { "id": "ground-link", "state": "idle", "description": "A dish antenna on the ground pointing up at a satellite. A dotted line joins them. The picture changes to show which way each message travels." },
+      "interaction": {
+        "type": "choice",
+        "instructions": "Choose a kind of message. Each button tells you which way it travels and what it carries.",
+        "choices": [
+          { "id": "command", "label": "Command (goes up)", "consequence": "A command travels up from the ground station. It is an instruction, like 'take a picture', 'switch on a sensor' or 'send your stored data'. The satellite's computer carries it out.", "illustrationState": "command" },
+          { "id": "health", "label": "Health check (comes down)", "consequence": "Measurements about the satellite itself come down: temperatures, battery levels and switch settings. Engineers read them to check that it is healthy.", "illustrationState": "telemetry" },
+          { "id": "mission-data", "label": "Mission data (comes down)", "consequence": "Mission data is the result of the satellite's job: pictures, weather readings or science measurements. Collecting it is why the satellite was built.", "illustrationState": "data" }
+        ]
+      },
+      "glossary": ["ground-station", "command", "telemetry", "mission-data"]
+    },
+    {
+      "id": "invisible-and-silent",
+      "kind": "explain",
+      "title": "Invisible and silent",
+      "simple": "The wavy lines in our pictures are only drawings. Real radio waves are invisible to our eyes. They are not sound, either. Sound cannot travel through empty space.",
+      "detail": "Radio waves are electromagnetic waves, a kind of light. Our eyes can see only a small part of that range, called visible light. Electromagnetic waves need nothing to travel through, so they can cross the near-empty vacuum of space. Sound is different: it needs air, water or something solid to travel through. A radio on Earth turns radio signals into sound with its speaker.",
+      "illustration": { "id": "ground-link", "state": "data", "description": "Wavy drawn lines between a satellite and a ground dish, with a label that says these lines are a drawing of invisible radio waves." },
+      "glossary": ["radio-wave", "visible-light", "vacuum"]
+    },
+    {
+      "id": "clear-line",
+      "kind": "interact",
+      "title": "A clear line",
+      "simple": "Radio signals travel in straight lines. So the ground station and the satellite need a clear line between them. Try the signal lab. What happens when Earth gets in the way?",
+      "detail": "As a satellite moves, Earth's curve can come between it and the ground station. Then the link is blocked until a station comes into view. A relay satellite high above can pass messages along, like runners passing a baton in a relay race. Try the blocked and relay examples too.",
+      "illustration": { "id": "ground-link", "state": "blocked", "description": "Earth between a ground station and a satellite, blocking the straight line between them." },
+      "interaction": { "type": "lab", "instructions": "Use the buttons to move the satellite and to switch the relay on or off. The lab tells you in words whether the link is clear or blocked.", "lab": "signal", "preset": "default" },
+      "limits": "A simplified model: it only checks for a clear straight line. Real antennas send beams of different widths, signals get weaker with distance, and hills or tall buildings can also block the view.",
+      "glossary": ["relay-satellite", "antenna"]
+    },
+    {
+      "id": "relay-example",
+      "kind": "example",
+      "title": "A real example: relay satellites",
+      "simple": "NASA uses special relay satellites high above Earth. They pass messages between the ground and other satellites. So a satellite can stay in touch even when no ground station can see it.",
+      "detail": "These Tracking and Data Relay Satellites orbit about 35,400 km above Earth. For missions far out in the Solar System, NASA uses giant dishes at three sites around the world. Each site is about a third of the way around Earth from the next, so as Earth turns, at least one can always reach a faraway spacecraft.",
+      "illustration": { "id": "ground-link", "state": "relay", "description": "A satellite low over Earth sends its message up to a relay satellite high above, which passes it down to a ground station on the other side of Earth." },
+      "example": { "text": "Relay satellites help NASA stay in touch with many satellites around the clock, without building extra ground stations everywhere.", "sources": ["nasa-scan-fun-facts"] },
+      "glossary": ["relay-satellite", "ground-station"]
+    },
+    {
+      "id": "check-which-message",
+      "kind": "check",
+      "title": "Think about it",
+      "simple": "A satellite sends down: 'Battery full, temperature 18 degrees.' What kind of message is that?",
+      "check": {
+        "id": "which-message",
+        "question": "A satellite sends down the message: 'Battery full, temperature 18 degrees.' What kind of message is it?",
+        "options": [
+          { "id": "health", "text": "A health measurement (telemetry)", "correct": true, "explanation": "Yes! It tells engineers how the satellite itself is doing. That is health data, often called telemetry." },
+          { "id": "command", "text": "A command", "correct": false, "explanation": "Good thinking, but commands go up from the ground and tell the satellite what to do. This message came down. Let's try another path." },
+          { "id": "mission-data", "text": "Mission data", "correct": false, "explanation": "Good question—let's see. Mission data is the result of the satellite's job, like a picture. This message is about the satellite's own health." }
+        ],
+        "explainTogether": "Tell your grown-up one command, one health measurement and one kind of mission data."
+      }
+    },
+    {
+      "id": "check-wavy-lines",
+      "kind": "check",
+      "title": "What are the wavy lines?",
+      "simple": "In our pictures, wavy lines join the dish and the satellite. What are they?",
+      "check": {
+        "id": "wavy-lines",
+        "question": "In our pictures, wavy lines join the dish and the satellite. What are they?",
+        "options": [
+          { "id": "drawing", "text": "A drawing of invisible radio waves", "correct": true, "explanation": "Yes! Radio waves are real, but our eyes cannot see them. The lines just help us picture the link." },
+          { "id": "sound", "text": "Sound waves you could hear in space", "correct": false, "explanation": "Good question—let's see. Sound needs air or water to travel through, and space is almost empty. Radio waves can cross space, but our ears cannot hear them." },
+          { "id": "light-beam", "text": "A beam of light you could see", "correct": false, "explanation": "Good thinking: radio waves are related to light. But they are a kind our eyes cannot see. The lines are only drawings." }
+        ]
+      }
+    },
+    {
+      "id": "recap",
+      "kind": "recap",
+      "title": "What we found out",
+      "simple": "Satellites and ground stations talk with radio waves. Commands go up. Health measurements and mission data come down. Radio waves are invisible, and sound cannot cross empty space.",
+      "narration": "Here is what we found out. Satellites and ground stations talk with radio waves. Commands go up. Health measurements and mission data come down. Radio waves are invisible, and sound cannot cross empty space. When Earth is in the way, a relay satellite can help.",
+      "illustration": { "id": "mascot", "state": "cheer", "description": "Pip the explorer cheering next to a ground station dish pointed at a satellite." }
+    }
+  ]
+}

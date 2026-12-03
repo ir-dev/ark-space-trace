@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "id": "satellite-navigation",
+  "order": 9,
+  "version": 1,
+  "title": "How satellite navigation helps a phone",
+  "topics": [9],
+  "objective": "I can explain that navigation satellites send out time and orbit information, and that a phone's receiver uses signals from four or more satellites to work out its own position.",
+  "ageGuidance": "Ages 6-8 with a grown-up reading along; ages 9-12 on their own. More detail is for older children and grown-ups.",
+  "minutes": 5,
+  "prerequisites": ["talking-across-space"],
+  "reviewDate": "2026-12-02",
+  "review": { "status": "unreviewed", "notes": "Author-checked against nasa-spaceplace-gps, faa-gps-how-it-works, gpsgov-overview, gpsgov-faq, gpsgov-space-segment, gpsgov-accuracy and gpsgov-timing on 2026-12-02. Awaiting human subject review." },
+  "glossary": ["gps", "navigation-receiver", "atomic-clock", "trilateration", "medium-earth-orbit"],
+  "sources": ["nasa-spaceplace-gps", "faa-gps-how-it-works", "gpsgov-overview", "gpsgov-faq", "gpsgov-space-segment", "gpsgov-accuracy", "gpsgov-timing"],
+  "limits": "This lesson never uses your location: every phone and place in it is pretend. The circles in the navigation lab are a flat, 2D picture of the idea, not a real receiver. A real receiver works in three dimensions, works out its own clock error, and corrects for signals slowed by the air above us. The string game in Try together uses lengths you can touch; a real receiver measures signal travel times.",
+  "tryTogether": "Play 'find the spot' with string. A grown-up tapes one end of a string to a chair leg. Where could a toy sit so the string just reaches it? Now tape a second string to another chair. Where can the toy sit so both strings just reach it? Add a third string from a third chair. How many spots are left?",
+  "recap": [
+    "Navigation satellites send out signals with the time and where they are.",
+    "The phone only listens. Its receiver works out its own position.",
+    "It uses four or more satellites, so it can also work out its own clock error."
+  ],
+  "related": { "objectTypes": ["payload"], "objectIds": [43873], "orbitFamilies": ["MEO"] },
+  "mascot": [
+    { "phrase": "lighthouse signals", "formalTerm": "one-way navigation broadcast signals", "note": "Pip's words, after the comparison GPS operators make: the satellites broadcast like lighthouses and do not track anyone." },
+    { "phrase": "the phone listens", "formalTerm": "the receiver receives radio signals", "note": "Pip's word. The phone receives radio signals; nothing is heard as sound." },
+    { "phrase": "distance circles", "formalTerm": "ranges (measured distances)", "note": "Pip's flat picture. Real receivers measure distances in 3D, as spheres, and include a clock error." }
+  ],
+  "claims": [
+    { "claim": "GPS satellites transmit one-way signals giving their current position and time; the receiver uses them to calculate its own three-dimensional position and time.", "sources": ["gpsgov-overview", "faa-gps-how-it-works"], "simplification": "'Where it is' stands for the orbit data (ephemeris) in the signal." },
+    { "claim": "GPS satellites do not track anything on the ground; they are beacons, like lighthouses, broadcasting one-way signals.", "sources": ["gpsgov-faq"], "simplification": "Phone networks and apps can share location by other means; this lesson only covers the satellite signals." },
+    { "claim": "The receiver turns the time between broadcast and reception into a distance (range); a fourth satellite's measurement lets it avoid needing its own atomic clock, so it computes latitude, longitude, altitude and time.", "sources": ["faa-gps-how-it-works", "nasa-spaceplace-gps"], "simplification": "Atmospheric delays and the maths of solving the equations are left out." },
+    { "claim": "Each GPS satellite carries multiple atomic clocks.", "sources": ["gpsgov-timing", "faa-gps-how-it-works"], "simplification": "Clock types are not described." },
+    { "claim": "GPS satellites fly in medium Earth orbit at about 20,200 km, circle Earth twice a day, and are arranged so users can see at least four from virtually anywhere; at least 24 operational satellites are maintained.", "sources": ["gpsgov-space-segment"], "simplification": "No current satellite count is given because it changes." },
+    { "claim": "GPS smartphones are typically accurate to within about 4.9 m under open sky, and less accurate near buildings, bridges and trees.", "sources": ["gpsgov-accuracy"], "simplification": "Rounded to 'about 5 metres'." },
+    { "claim": "GLONASS, Galileo and BeiDou are other satellite navigation systems that provide similar services.", "sources": ["faa-gps-how-it-works"], "simplification": "Augmentation systems are left out." }
+  ],
+  "screens": [
+    {
+      "id": "only-listening",
+      "kind": "explain",
+      "title": "Your phone only listens",
+      "simple": "Navigation satellites, like GPS, send out signals all the time. Each signal says when it was sent and where that satellite is. The phone does not send anything back to them. It only listens.",
+      "detail": "Each GPS satellite carries very accurate atomic clocks. Its signal carries the time it left and information about the satellite's orbit. The signals go one way, from space down to receivers. GPS satellites do not track anyone, and they do not take pictures. They work like lighthouses, sending out signals for anyone to use. This lesson does not use your location.",
+      "illustration": { "id": "nav-signals", "state": "one", "description": "A phone on the ground and one GPS satellite high above it. Arrows point down from the satellite to the phone. No arrows go up from the phone." },
+      "glossary": ["gps", "atomic-clock"]
+    },
+    {
+      "id": "time-to-distance",
+      "kind": "interact",
+      "title": "From time to distance",
+      "simple": "The phone notes when each signal arrives. The signal left a tiny moment earlier. That delay tells the phone how far away the satellite is. Try the navigation lab to see what distances can do.",
+      "detail": "A distance found this way is called a range. One range puts you somewhere on a circle around the satellite. Two circles usually cross at two places. A third circle picks one of them. This is measuring distances, not angles, so it is different from triangulation, which uses angles.",
+      "illustration": { "id": "nav-signals", "state": "two", "description": "Two satellites, each with a big circle around it showing its distance from the phone. The circles cross at two points." },
+      "interaction": { "type": "lab", "instructions": "Use the buttons to add or remove distance circles. The lab tells you in words how many places fit all the circles.", "lab": "navigation", "preset": "default" },
+      "limits": "A flat, 2D picture of the idea, not a real receiver. Real satellites are spread around the sky, so a real receiver uses spheres in 3D instead of circles, and it also works out its own clock error.",
+      "glossary": ["trilateration"]
+    },
+    {
+      "id": "why-four",
+      "kind": "interact",
+      "title": "Why four satellites?",
+      "simple": "Real space is 3D, and the phone's clock is not perfect. So the phone uses at least four satellites. Tap each number to see why.",
+      "detail": "A phone's clock is not an atomic clock. A tiny clock error would make every distance a little off. With a fourth measurement, the receiver can work out its clock error as well as where it is. Then it knows its latitude, longitude, height and the time.",
+      "illustration": { "id": "nav-signals", "state": "four", "description": "A phone with signal lines coming down from satellites around the sky. The number of satellites changes with your choice." },
+      "interaction": {
+        "type": "choice",
+        "instructions": "Choose how many satellites the phone hears from. Each button tells you what the phone can work out.",
+        "choices": [
+          { "id": "one", "label": "1 satellite", "consequence": "You are somewhere on a giant ball-shaped surface around that satellite. That could be almost anywhere.", "illustrationState": "one" },
+          { "id": "two", "label": "2 satellites", "consequence": "The two ball shapes meet in a ring. You are somewhere on that ring. That is still too many places.", "illustrationState": "two" },
+          { "id": "three", "label": "3 satellites", "consequence": "With a perfect clock, three would pin down your place. But the phone's clock is a tiny bit off, so every distance is a tiny bit off too.", "illustrationState": "three" },
+          { "id": "four", "label": "4 or more satellites", "consequence": "The extra measurement lets the receiver fix its clock error too. Now the phone works out its own position.", "illustrationState": "four" }
+        ]
+      },
+      "limits": "Simplified: a real receiver solves all its measurements together, and the air above us, nearby buildings and where the satellites are in the sky all affect the answer.",
+      "glossary": ["navigation-receiver", "atomic-clock"]
+    },
+    {
+      "id": "gps-example",
+      "kind": "example",
+      "title": "A real example: GPS satellites",
+      "simple": "GPS satellites fly about 20,200 kilometres up. Each one goes around Earth twice a day. They are spread out around Earth. Almost anywhere, a receiver can pick up at least four of them.",
+      "detail": "The United States keeps at least 24 GPS satellites working, and usually flies more. Other systems work the same way, such as Galileo from Europe, GLONASS from Russia and BeiDou from China. Under open sky, a phone is often accurate to about 5 metres. Near tall buildings, bridges and trees, it is less exact.",
+      "illustration": { "id": "nav-signals", "state": "four", "description": "Four GPS satellites spread across the sky above a phone, each sending signals down to it." },
+      "example": { "text": "Open a GPS satellite in the app, such as GPS BIII-1, to see its orbit about 20,200 kilometres up.", "objectId": 43873, "sources": ["gpsgov-space-segment", "faa-gps-how-it-works", "gpsgov-accuracy"] },
+      "glossary": ["gps", "medium-earth-orbit"]
+    },
+    {
+      "id": "check-who-works-it-out",
+      "kind": "check",
+      "title": "Think about it",
+      "simple": "Who works out where the phone is?",
+      "check": {
+        "id": "who-works-it-out",
+        "question": "Who works out where the phone is?",
+        "options": [
+          { "id": "receiver", "text": "The phone's own receiver, using the satellite signals", "correct": true, "explanation": "Yes! The satellites only send out signals. The receiver in the phone uses them to work out its own position." },
+          { "id": "satellites-watch", "text": "The GPS satellites watch the phone and tell it", "correct": false, "explanation": "Good thinking, but GPS satellites do not watch anyone. They only send out signals, like lighthouses. The phone does the working out." },
+          { "id": "phone-sends", "text": "The phone sends its position up to the satellites", "correct": false, "explanation": "Let's try another path. The phone does not send anything to GPS satellites. It only listens, and it works things out by itself." }
+        ],
+        "explainTogether": "Tell your grown-up, in your own words, how a phone finds where it is without sending anything to space."
+      }
+    },
+    {
+      "id": "check-why-fourth",
+      "kind": "check",
+      "title": "The fourth satellite",
+      "simple": "Why does the phone use a fourth satellite?",
+      "check": {
+        "id": "why-fourth",
+        "question": "Why does the phone use a fourth satellite?",
+        "options": [
+          { "id": "clock", "text": "To work out its own clock error too", "correct": true, "explanation": "Yes! The phone's clock is not perfect. The fourth measurement lets the receiver work out that clock error, along with its position." },
+          { "id": "broken", "text": "Because one satellite is usually broken", "correct": false, "explanation": "Good question—let's see. GPS satellites are usually healthy. The fourth one helps with something inside the phone. Let's try another path: think about clocks." },
+          { "id": "photo", "text": "To take a picture of where you are", "correct": false, "explanation": "Let's try another path. Navigation satellites do not take pictures. They send timing signals, and the phone uses them to measure distances." }
+        ]
+      }
+    },
+    {
+      "id": "recap",
+      "kind": "recap",
+      "title": "What we found out",
+      "simple": "Navigation satellites send out the time and where they are. The phone only listens. Its receiver works out its own position. It uses four or more satellites, so it can also work out its clock error.",
+      "narration": "Here is what we found out. Navigation satellites send out the time and where they are. The phone only listens. Its receiver works out its own position. It uses four or more satellites, so it can also work out its own clock error.",
+      "illustration": { "id": "mascot", "state": "cheer", "description": "Pip the explorer cheering next to a phone with four satellite signals coming down to it." }
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "id": "staying-in-orbit",
+  "order": 2,
+  "version": 1,
+  "title": "Staying in orbit",
+  "topics": [2],
+  "objective": "I can explain that gravity still pulls on a satellite, and that its fast sideways speed makes it fall around Earth instead of down to the ground.",
+  "ageGuidance": "Ages 6-8 with a grown-up reading along; ages 9-12 on their own. More detail is for older children and grown-ups.",
+  "minutes": 4,
+  "prerequisites": ["what-is-a-satellite"],
+  "reviewDate": "2026-12-02",
+  "review": { "status": "unreviewed", "notes": "Author-checked against NASA and ESA pages on 2026-12-02. Awaiting human subject review." },
+  "glossary": ["gravity", "orbit", "free-fall", "speed"],
+  "sources": ["nasa-microgravity", "nasa-what-is-an-orbit", "esa-types-of-orbits", "nasa-what-is-iss"],
+  "limits": "The cannon picture is a thought experiment: real satellites are carried up by rockets, and air near the ground would slow a fast ball down. Earth and the paths are not drawn to scale. The string game in Try together is a model: the string pulls like gravity, but gravity pulls without touching anything.",
+  "tryTogether": "With lots of space around you, swing a soft toy on a short string in a slow circle. What do you think will happen if you let go? Which way does the toy go? How is the string like gravity, and how is it different?",
+  "recap": [
+    "Gravity pulls on satellites, even in space.",
+    "A satellite moves sideways very fast while it falls.",
+    "Because Earth is round, the falling path keeps going around it. That path is an orbit."
+  ],
+  "related": { "objectTypes": ["payload", "rocket_body", "debris"], "objectIds": [25544], "orbitFamilies": ["LEO"] },
+  "mascot": [
+    { "phrase": "falling around Earth", "formalTerm": "orbit", "note": "Pip's everyday words for an orbit. Scientists say orbit." }
+  ],
+  "claims": [
+    { "claim": "At the space station's altitude, Earth's gravity is about 90 percent as strong as at the surface.", "sources": ["nasa-microgravity"], "simplification": "Rounded to 'about 9 tenths'; ignores Earth's shape and rotation." },
+    { "claim": "Astronauts float because they and their station are in free fall together, not because gravity is missing.", "sources": ["nasa-microgravity"], "simplification": "Ignores tiny effects such as air drag and tides inside the station." },
+    { "claim": "An object stays in orbit because it moves sideways fast enough that the ground curves away before it reaches it.", "sources": ["nasa-what-is-an-orbit", "esa-types-of-orbits"], "simplification": "Describes a circular orbit with no air; real orbits are slightly oval and feel some drag." },
+    { "claim": "Satellites in low Earth orbit travel at about 7.8 km per second.", "sources": ["esa-types-of-orbits"], "simplification": "Rounded to 'about 8 kilometres every second'." },
+    { "claim": "The ISS circles Earth in about 90 minutes, roughly 16 times a day.", "sources": ["esa-types-of-orbits", "nasa-what-is-iss"], "simplification": "Rounded; the app's own catalogue shows the current period for the ISS." }
+  ],
+  "screens": [
+    {
+      "id": "gravity-is-there",
+      "kind": "explain",
+      "title": "Gravity is still there",
+      "simple": "Drop a ball and it falls. Gravity pulls it toward the middle of Earth. Gravity pulls on satellites too. It does not stop in space.",
+      "detail": "Gravity gets weaker farther from Earth, but only a little at satellite heights. Where the space station flies, gravity is still about 90 percent as strong as on the ground. So why don't satellites fall down? They do fall. They just never land.",
+      "illustration": { "id": "orbit-cannon", "state": "slow", "description": "A big round Earth with a tall hill on top. A ball leaves the hill slowly and curves down to the ground close by. An arrow on the ball points down toward the middle of Earth, labelled gravity." },
+      "glossary": ["gravity"]
+    },
+    {
+      "id": "launch-sideways",
+      "kind": "interact",
+      "title": "Throw it sideways",
+      "simple": "Imagine a giant on a very tall hill, throwing a ball sideways. Choose how fast to throw it. Watch where the ball goes.",
+      "detail": "This is a famous thought experiment by Isaac Newton. The arrow toward Earth's middle never changes: gravity always pulls inward. Only the sideways speed changes.",
+      "illustration": { "id": "orbit-cannon", "state": "slow", "description": "Earth with a tall hill. The path of the thrown ball changes with the speed you choose." },
+      "interaction": {
+        "type": "choice",
+        "instructions": "Choose a speed. Each button shows and tells you what the ball does.",
+        "choices": [
+          { "id": "slow", "label": "Slow throw", "consequence": "The ball falls and lands close to the hill. Gravity pulls it down before it gets far.", "illustrationState": "slow" },
+          { "id": "faster", "label": "Faster throw", "consequence": "The ball goes much farther before it lands. Earth's ground curves away under it for a while.", "illustrationState": "faster" },
+          { "id": "orbit", "label": "Very fast throw", "consequence": "The ball keeps falling, but the ground curves away just as fast. It never lands. It is in orbit!", "illustrationState": "orbit" },
+          { "id": "escape", "label": "Super fast throw", "consequence": "The ball goes so fast that gravity cannot bend its path all the way around. It flies far away from Earth.", "illustrationState": "escape" }
+        ]
+      },
+      "limits": "A thought experiment, not to scale. There is no air in this picture; near the ground, air would slow a fast ball down. Real satellites are carried up by rockets.",
+      "glossary": ["orbit", "speed"]
+    },
+    {
+      "id": "falling-around",
+      "kind": "explain",
+      "title": "Falling around Earth",
+      "simple": "A satellite falls toward Earth all the time. It also moves sideways very, very fast. As it falls, Earth's round surface curves away below it. So it keeps falling around Earth. We call that path an orbit.",
+      "detail": "Gravity always pulls toward Earth's middle. There is no other force pushing the satellite outward. In low orbits, satellites move about 8 kilometres every second. Without that sideways speed, the satellite would fall straight down.",
+      "illustration": { "id": "orbit-cannon", "state": "orbit", "description": "A satellite circling Earth. One arrow points sideways along its path, labelled speed. Another arrow points to the middle of Earth, labelled gravity." },
+      "glossary": ["orbit", "gravity", "free-fall"]
+    },
+    {
+      "id": "space-station-example",
+      "kind": "example",
+      "title": "A real example: the space station",
+      "simple": "The International Space Station is falling around Earth right now. It goes all the way around in about an hour and a half. That is about 16 times a day!",
+      "detail": "The astronauts inside float because they and their station fall together. Nothing presses them against the floor. Gravity is still pulling on them the whole time.",
+      "illustration": { "id": "space-station", "state": "free-fall", "description": "The space station circling Earth, with an astronaut and a floating apple inside." },
+      "example": { "text": "Open the International Space Station in the app to see where it is predicted to be.", "objectId": 25544, "sources": ["esa-types-of-orbits", "nasa-what-is-iss"] },
+      "glossary": ["free-fall"]
+    },
+    {
+      "id": "check-why-not-fall",
+      "kind": "check",
+      "title": "Think about it",
+      "simple": "Why doesn't the space station fall to the ground?",
+      "check": {
+        "id": "why-not-fall",
+        "question": "Why doesn't the space station fall to the ground?",
+        "options": [
+          { "id": "no-gravity", "text": "There is no gravity in space.", "correct": false, "explanation": "Good thinking, but gravity is still there. Up at the station it is almost as strong as on the ground. Let's try another path: think about how fast it moves sideways." },
+          { "id": "sideways", "text": "It moves sideways so fast that it keeps falling around Earth.", "correct": true, "explanation": "Yes! It is falling the whole time. Its sideways speed means Earth's surface curves away before it can land." },
+          { "id": "wind", "text": "A strong wind holds it up.", "correct": false, "explanation": "There is almost no air up there, so there is no wind to hold it. Let's try another path: what is the station doing very fast?" }
+        ],
+        "explainTogether": "Tell your grown-up, in your own words, why the station does not land."
+      }
+    },
+    {
+      "id": "check-stop-moving",
+      "kind": "check",
+      "title": "What if?",
+      "simple": "What would happen if a satellite stopped moving sideways?",
+      "check": {
+        "id": "stop-moving",
+        "question": "What would happen if a satellite suddenly stopped moving sideways?",
+        "options": [
+          { "id": "fall", "text": "It would fall toward Earth.", "correct": true, "explanation": "Yes. Gravity would pull it straight down. Its sideways speed is what turns the fall into an orbit." },
+          { "id": "float", "text": "It would float in the same place.", "correct": false, "explanation": "Things only seem to float in orbit because they fall together. Without sideways speed, gravity would pull it down." },
+          { "id": "fly-away", "text": "It would fly off into space.", "correct": false, "explanation": "Flying away needs even more speed, not less. Let's try another path: what does gravity do when nothing else is happening?" }
+        ]
+      }
+    },
+    {
+      "id": "recap",
+      "kind": "recap",
+      "title": "What we found out",
+      "simple": "Gravity pulls on satellites, even in space. They move sideways very fast while they fall. So they keep falling around Earth. That path is an orbit.",
+      "narration": "Here is what we found out. Gravity pulls on satellites, even in space. They move sideways very fast while they fall. So they keep falling around Earth. That path is called an orbit.",
+      "illustration": { "id": "mascot", "state": "cheer", "description": "Pip the explorer cheering next to a small satellite in orbit." }
+    }
+  ]
+}

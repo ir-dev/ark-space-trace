@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "id": "which-way-is-it-pointing",
+  "order": 11,
+  "version": 1,
+  "title": "Which way is it pointing?",
+  "topics": [11],
+  "objective": "I can explain why antennas, instruments and solar panels often need to point a certain way, and how spinning a reaction wheel one way turns a spacecraft the other way.",
+  "ageGuidance": "Ages 6-8 with a grown-up reading along; ages 9-12 on their own. More detail is for older children and grown-ups.",
+  "minutes": 4,
+  "reviewDate": "2026-12-02",
+  "review": { "status": "unreviewed", "notes": "Author-checked against nasa-basics-of-space-flight-onboard and nasa-hubble-pointing-control on 2026-12-02. Awaiting human subject review." },
+  "glossary": ["attitude-control", "reaction-wheel", "solar-array", "antenna", "propulsion"],
+  "sources": ["nasa-basics-of-space-flight-onboard", "nasa-hubble-pointing-control"],
+  "limits": "The satellite in this lesson is a cartoon with one wheel; real spacecraft use three or more wheels, sensors and a computer, and turn very slowly. Pressing the buttons does not move, control or command any real spacecraft. The swivel-chair game is a model: in space nothing rubs or pushes back, so the turning works much more cleanly.",
+  "tryTogether": "Ask a grown-up to sit on a swivel chair with their feet lifted off the floor, holding a big book flat in front of them. When they quickly turn the book one way, which way does the chair turn? Keep the turns small and gentle, and stop if anyone feels dizzy.",
+  "recap": [
+    "Antennas, instruments and solar panels often need to point the right way.",
+    "A reaction wheel spins one way, and the spacecraft turns the other way.",
+    "Slowing the wheel turns the spacecraft back. It uses electricity, not fuel.",
+    "Moving the panels in this lesson does not move a real spacecraft."
+  ],
+  "related": { "objectTypes": ["payload"], "objectIds": [20580], "orbitFamilies": ["LEO"] },
+  "mascot": [
+    { "phrase": "which way it's pointing", "formalTerm": "attitude", "note": "Pip's everyday words. Engineers call the way a spacecraft faces its attitude, and keeping it right is attitude control." },
+    { "phrase": "the spin-the-wheel trick", "formalTerm": "reaction wheel (exchange of angular momentum)", "note": "Pip's name for turning a spacecraft by spinning a heavy wheel inside it." }
+  ],
+  "claims": [
+    { "claim": "Spacecraft attitude must be controlled so antennas can point at Earth and instruments at their targets; a high-gain antenna far from Earth must point within a fraction of a degree of Earth, and many solar panels must track the Sun.", "sources": ["nasa-basics-of-space-flight-onboard"], "simplification": "Generalised to 'many satellites must face the right way'; some spacecraft are spin-stabilised instead." },
+    { "claim": "To rotate a spacecraft one way, a reaction wheel is spun up the opposite way; slowing the wheel turns the spacecraft back.", "sources": ["nasa-basics-of-space-flight-onboard", "nasa-hubble-pointing-control"], "simplification": "Explained with one wheel and Newton's third law; angular momentum is named only in More detail." },
+    { "claim": "Extra momentum that builds up in the wheels is removed with thrusters or, on Hubble, magnetic torquers.", "sources": ["nasa-basics-of-space-flight-onboard", "nasa-hubble-pointing-control"], "simplification": "Described as 'unloading extra spin'." },
+    { "claim": "Hubble turns with four reaction wheels, each about two feet (60 cm) wide, uses no propellant to turn, and at its fastest turns about as quickly as a clock's minute hand.", "sources": ["nasa-hubble-pointing-control"], "simplification": "Wheel size given as 'a bit smaller than a car tyre', as NASA compares it." },
+    { "claim": "Hubble must point at least 50 degrees away from the Sun to protect its instruments.", "sources": ["nasa-hubble-pointing-control"], "simplification": "Rounded to 'well away from the Sun' in the simple text." }
+  ],
+  "screens": [
+    {
+      "id": "pointing-matters",
+      "kind": "explain",
+      "title": "Pointing the right way",
+      "simple": "Many satellites must face the right way to do their jobs. Dish antennas point at Earth to send messages. Solar panels face the Sun to make power. Telescopes point at what they study.",
+      "detail": "Engineers call the way a spacecraft faces its attitude. A dish antenna on a faraway spacecraft may need to point within a fraction of a degree of Earth. Many solar panels turn to keep facing the Sun. Some instruments must also point away from things: Hubble keeps its telescope at least 50 degrees away from the Sun, so bright sunlight cannot harm it.",
+      "illustration": { "id": "reaction-wheel", "state": "still", "description": "A box-shaped satellite with two solar panels and a dish antenna. A cut-away window shows a wheel inside. Arrows point from the panels to the Sun and from the dish to Earth." },
+      "glossary": ["attitude-control", "antenna", "solar-array"]
+    },
+    {
+      "id": "turn-the-satellite",
+      "kind": "interact",
+      "title": "Turn the satellite",
+      "simple": "This cartoon satellite has a heavy wheel inside. Choose what to do. Watch which way the satellite turns.",
+      "detail": "There is nothing in space to push against. So the satellite turns by spinning its wheel the opposite way. Every action has an equal and opposite reaction.",
+      "illustration": { "id": "reaction-wheel", "state": "still", "description": "A cartoon satellite with a wheel inside and two solar panels. The picture changes with the button you choose." },
+      "interaction": {
+        "type": "choice",
+        "instructions": "Choose an action. Each button shows and tells you what the satellite does.",
+        "choices": [
+          { "id": "still", "label": "Keep the wheel still", "consequence": "Nothing turns. The satellite keeps facing the same way.", "illustrationState": "still" },
+          { "id": "spin", "label": "Spin the wheel clockwise", "consequence": "The wheel inside spins clockwise. The whole satellite slowly turns the other way, anticlockwise.", "illustrationState": "wheel-spins" },
+          { "id": "slow", "label": "Slow the wheel down", "consequence": "As the wheel slows, the satellite turns back the other way. Changing the wheel's speed steers the satellite.", "illustrationState": "body-turns" },
+          { "id": "to-sun", "label": "Turn the panels to the Sun", "consequence": "The panels face the Sun and catch the most sunlight. The satellite makes plenty of power.", "illustrationState": "panels-to-sun" },
+          { "id": "away", "label": "Turn the panels away", "consequence": "Very little sunlight reaches the panels. The satellite makes much less power until they turn back.", "illustrationState": "panels-away" }
+        ]
+      },
+      "limits": "A cartoon with one wheel; real spacecraft use several wheels and turn very slowly. These buttons do not move or command any real spacecraft.",
+      "glossary": ["reaction-wheel", "solar-array"]
+    },
+    {
+      "id": "wheel-trick",
+      "kind": "explain",
+      "title": "The spin-the-wheel trick",
+      "simple": "A reaction wheel is a heavy wheel inside a spacecraft. When the wheel spins one way, the spacecraft turns the other way. Slow the wheel, and the spacecraft turns back. It runs on electricity, not fuel.",
+      "detail": "Engineers say the wheel and the spacecraft trade angular momentum. Spacecraft often carry three or more wheels, set in different directions. Over time the wheels can build up extra spin. Small thrusters, or on Hubble magnetic rods, unload it. Not every spacecraft uses reaction wheels: some steer with small thrusters, and some spin as a whole to stay steady.",
+      "illustration": { "id": "reaction-wheel", "state": "body-turns", "description": "The wheel inside the satellite has a curved arrow going clockwise. A bigger curved arrow around the satellite goes the other way, anticlockwise." },
+      "glossary": ["reaction-wheel", "attitude-control", "propulsion"]
+    },
+    {
+      "id": "hubble-example",
+      "kind": "example",
+      "title": "A real example: Hubble",
+      "simple": "The Hubble Space Telescope turns using four reaction wheels. Each one is a bit smaller than a car tyre. Hubble turns slowly and carefully. At its fastest, it moves about as quickly as a clock's minute hand.",
+      "detail": "Hubble uses no rocket fuel to turn, because exhaust could dirty its view. Its computer changes the wheel speeds to point anywhere in the sky. Magnetic rods push against Earth's magnetic field to help slow the wheels when needed.",
+      "illustration": { "id": "reaction-wheel", "state": "wheel-spins", "description": "A long telescope-shaped satellite with a wheel spinning inside it and a slow curved arrow showing the telescope turning." },
+      "example": { "text": "Open the Hubble Space Telescope in the app. The app shows where Hubble is predicted to be, not which way it is pointing.", "objectId": 20580, "sources": ["nasa-hubble-pointing-control"] },
+      "glossary": ["reaction-wheel"]
+    },
+    {
+      "id": "check-wheel",
+      "kind": "check",
+      "title": "Think about it",
+      "simple": "A satellite's reaction wheel speeds up clockwise. What does the satellite do?",
+      "check": {
+        "id": "wheel-direction",
+        "question": "A satellite's reaction wheel speeds up clockwise. What does the satellite do?",
+        "options": [
+          { "id": "anticlockwise", "text": "It turns anticlockwise.", "correct": true, "explanation": "Yes! The wheel and the spacecraft turn opposite ways. That is how a reaction wheel steers without fuel." },
+          { "id": "clockwise", "text": "It turns clockwise too.", "correct": false, "explanation": "Good thinking, but the spacecraft turns the opposite way to the wheel. Let's try another path: think of the swivel chair and the book." },
+          { "id": "faster", "text": "It flies faster along its orbit.", "correct": false, "explanation": "Good question—let's see. A reaction wheel only changes which way the satellite faces. It does not change its path around Earth." }
+        ],
+        "explainTogether": "Show your grown-up with your hands: one hand turns like the wheel, the other like the spacecraft."
+      }
+    },
+    {
+      "id": "check-real-spacecraft",
+      "kind": "check",
+      "title": "What did we move?",
+      "simple": "In this lesson you turned the panels toward the Sun. What happened to a real satellite?",
+      "check": {
+        "id": "real-spacecraft",
+        "question": "In this lesson you turned the panels toward the Sun. What happened to a real satellite?",
+        "options": [
+          { "id": "nothing", "text": "Nothing. The lesson is a model and cannot command a real spacecraft.", "correct": true, "explanation": "Yes. Only a mission's own team can send commands to its spacecraft. Our cartoon is just for learning." },
+          { "id": "moved", "text": "A real satellite turned its panels.", "correct": false, "explanation": "Good thinking, but this app never sends commands to spacecraft. Only each mission's own team can do that." },
+          { "id": "orbit", "text": "A real satellite changed its orbit.", "correct": false, "explanation": "Let's try another path. The buttons only change our drawing, and turning panels would not change an orbit anyway." }
+        ]
+      }
+    },
+    {
+      "id": "recap",
+      "kind": "recap",
+      "title": "What we found out",
+      "simple": "Antennas, instruments and solar panels often need to point the right way. A reaction wheel spins one way, and the spacecraft turns the other way. Slowing the wheel turns it back. Moving the panels in this lesson does not move a real spacecraft.",
+      "narration": "Here is what we found out. Antennas, instruments and solar panels often need to point the right way. A reaction wheel spins one way, and the spacecraft turns the other way. Slowing the wheel turns it back. And moving the panels in this lesson does not move a real spacecraft.",
+      "illustration": { "id": "mascot", "state": "cheer", "description": "Pip the explorer cheering and spinning a toy wheel, next to a small satellite turning the other way." }
+    }
+  ]
+}

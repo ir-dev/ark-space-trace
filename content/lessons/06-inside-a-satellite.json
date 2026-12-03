@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "id": "inside-a-satellite",
+  "order": 6,
+  "version": 1,
+  "title": "Inside a satellite",
+  "topics": [6],
+  "objective": "I can name the main parts of a satellite, say what each part does, and explain that different missions use different designs.",
+  "ageGuidance": "Ages 6-8 with a grown-up reading along; ages 9-12 on their own. More detail is for older children and grown-ups.",
+  "minutes": 5,
+  "prerequisites": ["satellite-jobs"],
+  "reviewDate": "2026-12-02",
+  "review": { "status": "unreviewed", "notes": "Author-checked against nasa-what-is-a-satellite, nasa-bsf-structure-data, nasa-basics-of-space-flight-onboard, nasa-bsf-power, nasa-bsf-thermal-propulsion, nasa-iss-facts and nasa-radioisotope-power on 2026-12-02. Awaiting human subject review." },
+  "glossary": ["satellite-bus", "payload", "solar-array", "battery", "antenna", "attitude-control", "thermal-control", "propulsion"],
+  "sources": ["nasa-what-is-a-satellite", "nasa-bsf-structure-data", "nasa-basics-of-space-flight-onboard", "nasa-bsf-power", "nasa-bsf-thermal-propulsion", "nasa-iss-facts", "nasa-radioisotope-power"],
+  "limits": "The cutaway is a made-up, generic satellite, not a real one. Real satellites arrange their parts in many different ways, many parts are hidden under blankets, and sizes are not to scale. The box model in Try together shows where parts might go, not how they work.",
+  "tryTogether": "With a grown-up, make a pretend satellite from a small box, paper and tape. Add labels for the bus, the payload, the solar arrays and the antenna. What job will your satellite do? Which part does that job? (Ask a grown-up to help with any cutting.)",
+  "recap": [
+    "The bus is the body that holds everything together.",
+    "The payload does the mission's job. Other parts keep it powered, pointed the right way, at a safe temperature and in touch with Earth.",
+    "Different missions need different designs."
+  ],
+  "related": { "objectTypes": ["payload"], "objectIds": [25544, 20580], "orbitFamilies": [] },
+  "mascot": [
+    { "phrase": "the satellite's brain", "formalTerm": "onboard computer (command and data handling)", "note": "Pip's nickname. The computer follows commands and programs written by engineers; it does not think like a person." },
+    { "phrase": "space blanket", "formalTerm": "multi-layer insulation", "note": "Pip's words for the shiny thermal blankets that wrap many spacecraft." }
+  ],
+  "claims": [
+    { "claim": "Satellites come in many shapes and sizes, but most have at least an antenna and a power source.", "sources": ["nasa-what-is-a-satellite"], "simplification": "The cutaway adds the other common subsystems as a generic set." },
+    { "claim": "The bus is a major part of the structure: it supports and protects components and must withstand launch loads.", "sources": ["nasa-bsf-structure-data"], "simplification": "'Shaky launch' stands for launch loads and vibration." },
+    { "claim": "A central onboard computer keeps time, interprets commands from Earth, packages telemetry, and runs fault protection that can put the spacecraft in a safe mode.", "sources": ["nasa-bsf-structure-data"], "simplification": "Called 'the computer'; real spacecraft spread computing over several units." },
+    { "claim": "Attitude control keeps antennas and instruments pointed, using reaction wheels or thrusters, with star trackers, Sun sensors and gyroscopes for reference; some spacecraft spin for stability.", "sources": ["nasa-basics-of-space-flight-onboard"], "simplification": "Magnetic torquers and other methods are left out." },
+    { "claim": "Most Earth orbiters use solar power; spacecraft with solar arrays usually carry rechargeable batteries for when the arrays are shadowed; far from the Sun, radioisotope power is used instead.", "sources": ["nasa-bsf-power", "nasa-radioisotope-power"], "simplification": "Battery types and power electronics are not described." },
+    { "claim": "Thermal control uses multi-layer insulation, heaters and, on some spacecraft, louvers; propulsion systems make attitude and orbit adjustments.", "sources": ["nasa-bsf-thermal-propulsion"], "simplification": "'Little shutters' for louvers; thruster sizes and propellants left out." },
+    { "claim": "Not all spacecraft have the same subsystems; an atmospheric probe may have no propulsion or attitude control at all.", "sources": ["nasa-bsf-structure-data"], "simplification": "Used as the example that designs follow the mission." },
+    { "claim": "The International Space Station has eight main solar arrays and more than 50 computers, and its software monitors about 350,000 sensors.", "sources": ["nasa-iss-facts"], "simplification": "Rounded figures as NASA states them; the station is far bigger than a typical satellite." }
+  ],
+  "screens": [
+    {
+      "id": "parts-with-jobs",
+      "kind": "explain",
+      "title": "Parts with jobs",
+      "simple": "Satellites come in many shapes and sizes. But most have the same kinds of parts. Each part has a job to do.",
+      "detail": "Engineers call the main body the bus. The payload is the equipment that does the mission's main job, like a camera, a telescope or a radio. Almost every satellite has at least an antenna and a power source. Other parts keep it powered, pointed the right way, at a safe temperature and in touch with Earth.",
+      "illustration": { "id": "satellite-cutaway", "state": "all", "description": "A boxy satellite drawn with its side cut away. Two flat solar wings stick out of the sides and a dish antenna sits on top. Inside the box are batteries, a computer, spinning wheels, a fuel tank and a camera." },
+      "glossary": ["satellite-bus", "payload"]
+    },
+    {
+      "id": "look-inside",
+      "kind": "interact",
+      "title": "Look inside",
+      "simple": "Tap each part of the satellite. Find out what it does.",
+      "illustration": { "id": "satellite-cutaway", "state": "all", "description": "The cutaway satellite. Each part has a label you can tap: bus, payload, solar arrays, batteries, antenna, computer, temperature control, pointing control and thrusters." },
+      "interaction": {
+        "type": "reveal",
+        "instructions": "Tap a part's name to open it, then tap More for the detail. You can open the parts in any order.",
+        "parts": [
+          { "id": "bus", "label": "Bus (body)", "text": "The bus is the satellite's main body. It holds every part in place and keeps them safe through the shaky launch.", "detail": "The structure must survive the shaking and pushing of launch. The bus also gives places to attach antennas, booms and instruments." },
+          { "id": "payload", "label": "Payload", "text": "The payload does the mission's main job. It might be a camera, a telescope, weather sensors or radios for phone calls.", "detail": "Everything else on the satellite is there to help the payload do its work." },
+          { "id": "solar-arrays", "label": "Solar arrays", "text": "Solar arrays turn sunlight into electricity. On many satellites, they turn to keep facing the Sun.", "detail": "Most Earth-orbiting satellites use solar power. Arrays are made of many solar cells joined together, and they slowly wear out over the years." },
+          { "id": "batteries", "label": "Batteries", "text": "Rechargeable batteries store electricity. They keep things running when the satellite is in Earth's shadow.", "detail": "They charge while the arrays are in sunlight and give power back when the arrays are shadowed." },
+          { "id": "antenna", "label": "Antenna", "text": "The antenna sends and receives radio signals, so the satellite can talk with Earth.", "detail": "A dish-shaped antenna sends a strong, narrow beam and must point carefully at Earth. Small low-gain antennas work in almost any direction, but carry less data." },
+          { "id": "computer", "label": "Computer", "text": "The computer runs the satellite. It follows commands from Earth, keeps time, and packs up measurements to send home.", "detail": "If something goes wrong, it can put the satellite into a protective safe mode and wait for engineers to help." },
+          { "id": "thermal", "label": "Temperature control", "text": "In space, sunlight makes things very hot and shadow makes them very cold. Shiny blankets and heaters keep the parts at safe temperatures.", "detail": "Multi-layer insulation blankets reflect sunlight and hold heat in. Heaters switch on when parts get too cold. Some satellites have little shutters, called louvers, that open to let extra heat escape." },
+          { "id": "attitude-control", "label": "Pointing control", "text": "This keeps the satellite facing the right way. Spinning wheels or tiny thrusters turn it gently.", "detail": "Engineers call this attitude control. Star trackers, Sun sensors and gyroscopes tell the satellite which way it faces. To turn one way, a reaction wheel spins the other way." },
+          { "id": "propulsion", "label": "Thrusters (optional)", "text": "Some satellites carry small rocket thrusters and fuel. They use them to adjust their orbit. Not every satellite has them.", "detail": "Small thrusters make tiny nudges for pointing and orbit trims. Larger engines can make bigger changes, such as moving into a final orbit." }
+        ]
+      },
+      "limits": "A generic cutaway: real satellites place these parts in many different ways, and some have no thrusters at all.",
+      "glossary": ["solar-array", "battery", "antenna", "attitude-control", "thermal-control", "propulsion"]
+    },
+    {
+      "id": "different-designs",
+      "kind": "explain",
+      "title": "Different jobs, different designs",
+      "simple": "Not every satellite looks the same. Its design depends on its job and where it goes. Some have huge solar wings. Some have no thrusters at all.",
+      "detail": "A probe going far from the Sun may use radioisotope power instead of solar arrays, because sunlight out there is weak. A probe built to drop into a planet's atmosphere may have no thrusters or pointing system at all. Some spacecraft spin to stay steady and cover their sides with solar cells.",
+      "illustration": { "id": "satellite-cutaway", "state": "propulsion", "description": "The cutaway satellite with its fuel tank and small thrusters highlighted and labelled: optional, not every satellite has these." },
+      "glossary": ["propulsion"]
+    },
+    {
+      "id": "station-example",
+      "kind": "example",
+      "title": "A real example: the space station",
+      "simple": "The International Space Station is a giant satellite with the same kinds of parts. Eight big solar arrays make its power. More than 50 computers help run it.",
+      "detail": "Software on the station keeps watch over about 350,000 sensors, checking that the station and its crew are safe. Its solar array wings span about 109 metres, longer than the world's largest passenger plane.",
+      "illustration": { "id": "satellite-cutaway", "state": "solar-arrays", "description": "The cutaway satellite with its two solar arrays highlighted." },
+      "example": { "text": "Open the International Space Station in the app. It is a satellite with eight big solar arrays.", "objectId": 25544, "sources": ["nasa-iss-facts"] },
+      "glossary": ["solar-array"]
+    },
+    {
+      "id": "check-power-part",
+      "kind": "check",
+      "title": "Think about it",
+      "simple": "Which part turns sunlight into electricity?",
+      "check": {
+        "id": "power-part",
+        "question": "Which part of a satellite turns sunlight into electricity?",
+        "options": [
+          { "id": "solar-arrays", "text": "The solar arrays", "correct": true, "explanation": "Yes! Solar arrays turn sunlight into electricity. Batteries then store some of it for later." },
+          { "id": "antenna", "text": "The antenna", "correct": false, "explanation": "Good thinking: the antenna is very important. But its job is sending and receiving radio signals. Let's try another path: which part faces the Sun?" },
+          { "id": "payload", "text": "The payload", "correct": false, "explanation": "Good question—let's see. The payload does the mission's main job, like taking pictures. Another part makes the electricity." }
+        ]
+      }
+    },
+    {
+      "id": "check-why-different",
+      "kind": "check",
+      "title": "Why so different?",
+      "simple": "Why don't all satellites look the same?",
+      "check": {
+        "id": "why-different",
+        "question": "Why don't all satellites look the same?",
+        "options": [
+          { "id": "job", "text": "Each mission has its own job and place, so it needs its own design", "correct": true, "explanation": "Yes! A telescope, a weather satellite and a faraway probe need different parts. Engineers design each one for its job." },
+          { "id": "shape", "text": "Each builder just picks a favourite shape", "correct": false, "explanation": "Good thinking: builders do make choices. But the design comes from what the mission needs, like power, pointing and where it flies. Let's try another path." },
+          { "id": "same-inside", "text": "They are all the same inside; only the outside changes", "correct": false, "explanation": "Let's try another path. The insides differ too. Some have no thrusters, and some use no solar arrays at all." }
+        ],
+        "explainTogether": "Tell your grown-up which parts your own pretend satellite would need for its job, and why."
+      }
+    },
+    {
+      "id": "recap",
+      "kind": "recap",
+      "title": "What we found out",
+      "simple": "The bus holds everything together. The payload does the mission's job. Other parts give power, pointing, safe temperatures and a radio link. Different missions need different designs.",
+      "narration": "Here is what we found out. The bus holds everything together. The payload does the mission's job. Other parts give power, pointing, safe temperatures and a radio link to Earth. Different missions need different designs.",
+      "illustration": { "id": "mascot", "state": "cheer", "description": "Pip the explorer cheering next to the cutaway satellite with all its parts labelled." }
+    }
+  ]
+}

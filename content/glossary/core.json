@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "terms": [
+    { "id": "satellite", "term": "Satellite", "simple": "Something that travels around a planet or a moon, again and again.", "detail": "A natural satellite, like the Moon, formed on its own. An artificial satellite was built by people and launched by a rocket.", "formal": true },
+    { "id": "artificial-satellite", "term": "Artificial satellite", "simple": "A satellite that people built and sent into space.", "detail": "Artificial satellites do jobs such as weather watching, communication, navigation and science. Old ones that no longer work can stay in orbit for years.", "formal": true },
+    { "id": "natural-satellite", "term": "Natural satellite", "simple": "A moon: a satellite that nobody built.", "detail": "Earth has one natural satellite, the Moon. Other planets have many.", "formal": true },
+    { "id": "orbit", "term": "Orbit", "simple": "The path something takes as it travels around a planet, again and again.", "detail": "An orbit happens when an object moves sideways fast enough that, while gravity pulls it down, it keeps falling around the planet instead of hitting it.", "formal": true, "mascotPhrase": "falling around Earth" },
+    { "id": "gravity", "term": "Gravity", "simple": "The pull that makes things fall toward Earth.", "detail": "Gravity pulls everything toward the centre of Earth. It gets weaker farther away, but it never switches off. At the height of the space station it is still about 90 percent as strong as on the ground.", "formal": true },
+    { "id": "free-fall", "term": "Free fall", "simple": "Falling with nothing holding you up.", "detail": "Everything in an orbiting spacecraft falls together, so nothing presses on anything else. That is why astronauts and their things float inside.", "formal": true },
+    { "id": "altitude", "term": "Altitude", "simple": "How high something is above the ground.", "detail": "For satellites we measure altitude above Earth's average surface, in kilometres.", "formal": true },
+    { "id": "speed", "term": "Speed", "simple": "How far something goes in a certain time.", "detail": "Satellites in low orbits move about 8 kilometres every second.", "formal": false }
+  ]
+}

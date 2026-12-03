@@ -1,0 +1,9 @@
+# Fixed observers (WGS-84 geodetic latitude/longitude in degrees, height above the ellipsoid in metres).
+name,lat_deg,lon_deg,height_m
+MADRID,40.4168,-3.7038,667
+NORTH_POLE_89_9,89.9,45.0,0
+EQUATOR_QUITO,0.0,-78.5,2850
+DATELINE_EAST,-16.5,179.9,10
+DATELINE_WEST,65.0,-179.9,5
+SYDNEY,-33.8688,151.2093,20
+SOUTH_POLE_89_9,-89.9,-120.0,2800

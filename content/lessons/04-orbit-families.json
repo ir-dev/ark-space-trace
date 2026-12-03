@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "id": "orbit-families",
+  "order": 4,
+  "version": 1,
+  "title": "Families of orbits",
+  "topics": [4],
+  "objective": "I can sort orbits by height (low, medium, geostationary) and by direction (polar, Sun-synchronous), and explain why not every high satellite stays above one place.",
+  "ageGuidance": "Ages 6-8 with a grown-up reading along; ages 9-12 on their own. More detail is for older children and grown-ups.",
+  "minutes": 5,
+  "prerequisites": ["staying-in-orbit"],
+  "reviewDate": "2026-12-02",
+  "review": { "status": "unreviewed", "notes": "Author-checked against esa-types-of-orbits, nasa-orbits-catalog, gpsgov-space-segment, nasa-sdo-mission, noaa-geostationary-satellites and noaa-jpss on 2026-12-02. Awaiting human subject review." },
+  "glossary": ["low-earth-orbit", "medium-earth-orbit", "geostationary-orbit", "geosynchronous-orbit", "polar-orbit", "sun-synchronous-orbit", "inclination", "equator", "altitude"],
+  "sources": ["esa-types-of-orbits", "nasa-orbits-catalog", "gpsgov-space-segment", "nasa-sdo-mission", "noaa-geostationary-satellites", "noaa-jpss"],
+  "limits": "The orbit pictures are not to scale: compared with Earth's size, geostationary satellites are much farther out than the drawing shows. Real orbits are slightly oval, and thin air, Earth's uneven shape and the pulls of the Sun and Moon slowly change them, so satellites adjust them now and then. The orange in Try together is a model: you turn it by hand, and nothing holds a real satellite on a stick.",
+  "tryTogether": "Use an orange as Earth and ask a grown-up to draw a line around its middle: that is the equator. Put a dot on the line. Hold a small toy just above the dot. Turn the orange slowly and move the toy around at the same speed, so it stays above the dot. Now move the toy over the top and bottom of the orange instead. Does it still stay above the dot?",
+  "recap": [
+    "Height sorts orbits into low, medium and high families.",
+    "Direction sorts them too: polar orbits pass over the poles, and Sun-synchronous orbits pass each place at the same local time every day.",
+    "A geostationary orbit is round, right above the equator, and takes one day.",
+    "Not every high satellite stays above one place."
+  ],
+  "related": { "objectTypes": ["payload", "rocket_body", "debris"], "objectIds": [51850, 36395], "orbitFamilies": ["LEO", "MEO", "GEO", "GSO_INCLINED", "HEO"] },
+  "mascot": [
+    { "phrase": "the stay-put orbit", "formalTerm": "geostationary orbit", "note": "Pip's nickname. The satellite is moving fast; it only seems to stay put because it keeps pace with Earth's spin." },
+    { "phrase": "pole-to-pole path", "formalTerm": "polar orbit", "note": "Pip's words for an orbit with an inclination near 90 degrees." }
+  ],
+  "claims": [
+    { "claim": "Low Earth orbit is below about 2,000 km; satellites there travel about 7.8 km per second and go around Earth in about 90 minutes.", "sources": ["esa-types-of-orbits"], "simplification": "Rounded to 'about an hour and a half'; the period depends on height." },
+    { "claim": "GPS satellites fly in medium Earth orbit at about 20,200 km and circle Earth twice a day.", "sources": ["gpsgov-space-segment", "nasa-orbits-catalog"], "simplification": "'Twice a day' rounds a period of about 12 hours." },
+    { "claim": "Geostationary satellites orbit above the equator at an altitude of 35,786 km, taking one sidereal day (23 h 56 min 4 s) per orbit and travelling at about 3 km per second.", "sources": ["esa-types-of-orbits"], "simplification": "Children's text says 'one day' and 'as long as Earth takes to spin once'. NASA kids pages round the height to about 23,000 miles; we use ESA's figure throughout." },
+    { "claim": "A geosynchronous orbit is geostationary only when it is circular with zero inclination, directly over the equator; otherwise the satellite drifts north and south.", "sources": ["nasa-orbits-catalog"], "simplification": "'Round' for circular and 'tilted' for inclined; small station-keeping drifts of real geostationary satellites are ignored." },
+    { "claim": "Polar orbits pass over or near the poles and are usually low (typically 200 to 1,000 km); Sun-synchronous orbits are polar orbits that cross each place at about the same local solar time.", "sources": ["esa-types-of-orbits", "nasa-orbits-catalog"], "simplification": "'Same local time' for 'same local solar time'; seasonal changes in sunlight angle are left out." },
+    { "claim": "Inclination is the angle between the orbit and the equator: 0 degrees is over the equator and 90 degrees crosses the poles.", "sources": ["nasa-orbits-catalog"], "simplification": "Inclinations above 90 degrees (orbits moving against Earth's spin) are not discussed." },
+    { "claim": "The Solar Dynamics Observatory flies an inclined geosynchronous orbit, chosen for nearly continuous Sun viewing and a single dedicated ground station.", "sources": ["nasa-sdo-mission"], "simplification": "Described as 'tilted, so it swings north and south'; its exact ground track is not shown." },
+    { "claim": "GOES weather satellites orbit above the equator at the speed of Earth's rotation, so they stay over the same region; GOES-18 is NOAA's GOES West.", "sources": ["noaa-geostationary-satellites"], "simplification": "NOAA gives the height as 22,236 miles; we use ESA's 35,786 km for consistency." }
+  ],
+  "screens": [
+    {
+      "id": "two-ways",
+      "kind": "explain",
+      "title": "Two ways to sort orbits",
+      "simple": "Orbits come in families. One way to sort them is by height. Another way is by direction: which way the path crosses Earth.",
+      "detail": "Height sorts orbits into low, medium and high. Direction is measured by the inclination: the angle between the orbit and the equator. An orbit right above the equator has an inclination of 0 degrees. An orbit that crosses over both poles has 90 degrees. Every satellite has a height and a direction, so it belongs to a family of each kind.",
+      "illustration": { "id": "orbit-families", "state": "all", "description": "Earth with several orbits around it: a small circle close to Earth, a wider circle farther out, a big flat circle around the equator far away, and a circle that passes over the North and South Poles." },
+      "glossary": ["inclination", "equator", "altitude"]
+    },
+    {
+      "id": "meet-the-families",
+      "kind": "interact",
+      "title": "Meet the families",
+      "simple": "Tap each family to meet it. Some families are about height. Others are about direction.",
+      "detail": "Low Earth orbit is below about 2,000 km. Medium Earth orbit lies between low orbit and geostationary orbit. Geostationary orbit is about 35,786 km above the equator. Polar and Sun-synchronous orbits are usually low orbits too: polar ones are often between 200 and 1,000 km up.",
+      "illustration": { "id": "orbit-families", "state": "all", "description": "Earth with all the orbit families drawn around it. The family you choose is highlighted." },
+      "interaction": {
+        "type": "choice",
+        "instructions": "Choose a family. Each button highlights it and tells you about it.",
+        "choices": [
+          { "id": "low", "label": "Low Earth orbit (height)", "consequence": "Close to Earth, below about 2,000 km. Satellites here zoom around Earth in about an hour and a half. The space station lives here.", "illustrationState": "leo" },
+          { "id": "medium", "label": "Medium Earth orbit (height)", "consequence": "Farther out. GPS navigation satellites fly here, about 20,200 km up. They go around Earth twice a day.", "illustrationState": "meo" },
+          { "id": "geo", "label": "Geostationary orbit (height and direction)", "consequence": "Very high, about 35,786 km up, right above the equator. One trip takes as long as Earth takes to spin once. So the satellite seems to hang still above one place.", "illustrationState": "geo" },
+          { "id": "polar", "label": "Polar orbit (direction)", "consequence": "The path goes over or near the North and South Poles. Earth turns underneath, so the satellite sees the whole planet, one strip at a time.", "illustrationState": "polar" },
+          { "id": "sso", "label": "Sun-synchronous orbit (direction)", "consequence": "A special polar orbit. The satellite passes over each place at about the same local time every day. Its pictures have similar light and shadows, so changes are easier to compare.", "illustrationState": "sso" }
+        ]
+      },
+      "limits": "Not to scale. Real families overlap: a polar orbit is usually a low orbit too, and orbits come in many heights in between.",
+      "glossary": ["low-earth-orbit", "medium-earth-orbit", "geostationary-orbit", "polar-orbit", "sun-synchronous-orbit"]
+    },
+    {
+      "id": "not-every-high",
+      "kind": "explain",
+      "title": "Not every high satellite stays put",
+      "simple": "Geostationary is a special orbit. It is round, right above the equator, and takes one day. Not every high satellite stays above one place. If its orbit is tilted, it swings north and south each day.",
+      "detail": "Any orbit that takes one turn of Earth, about 23 hours 56 minutes, is called geosynchronous. Only a round geosynchronous orbit with an inclination of 0 degrees, right above the equator, is geostationary. A tilted geosynchronous satellite drifts north and south during the day. Many other high satellites follow stretched, oval orbits and do not keep pace with Earth at all.",
+      "illustration": { "id": "orbit-families", "state": "inclined-geo", "description": "Earth with two orbits at the same great height. One is flat around the equator. The other is tilted, so it rises above the equator on one side and dips below it on the other." },
+      "glossary": ["geosynchronous-orbit", "geostationary-orbit", "inclination"]
+    },
+    {
+      "id": "real-orbits",
+      "kind": "example",
+      "title": "A real example: one day, two paths",
+      "simple": "The weather satellite GOES 18 is geostationary. It watches the same part of Earth all day. The Solar Dynamics Observatory also takes one day to go around. But its orbit is tilted, so it swings north and south.",
+      "detail": "GOES weather satellites fly about 35,786 km above the equator, keeping pace with Earth's spin, so they can watch storms over the same region all the time. The Solar Dynamics Observatory studies the Sun. Its tilted geosynchronous orbit lets it watch the Sun almost all the time and send its data to one ground station.",
+      "illustration": { "id": "orbit-families", "state": "geo", "description": "Earth with one satellite on a flat ring right above the equator, always over the same spot on the ground." },
+      "example": { "text": "Open the Solar Dynamics Observatory in the app and compare its path with a geostationary weather satellite such as GOES 18.", "objectId": 36395, "sources": ["nasa-sdo-mission", "noaa-geostationary-satellites", "nasa-orbits-catalog"] },
+      "glossary": ["geostationary-orbit", "geosynchronous-orbit"]
+    },
+    {
+      "id": "check-stays-above",
+      "kind": "check",
+      "title": "Think about it",
+      "simple": "Which satellite stays above the same place on Earth all day?",
+      "check": {
+        "id": "stays-above",
+        "question": "Which satellite stays above the same place on Earth all day?",
+        "options": [
+          { "id": "geostationary", "text": "One in a round orbit right above the equator that takes one day", "correct": true, "explanation": "Yes! That is a geostationary orbit. It keeps pace with Earth's spin, so it stays above the same place." },
+          { "id": "any-high", "text": "Any satellite that is very high up", "correct": false, "explanation": "Good thinking: geostationary satellites are very high. But height alone does not do it. The orbit must also be round, above the equator, and take one day." },
+          { "id": "polar", "text": "One in a polar orbit", "correct": false, "explanation": "Let's try another path. A polar satellite crosses over the poles while Earth turns beneath it. So it sees a new strip of Earth each time around." }
+        ],
+        "explainTogether": "Explain to your grown-up why a tilted one-day orbit does not stay above one place."
+      }
+    },
+    {
+      "id": "check-height-or-direction",
+      "kind": "check",
+      "title": "Height or direction?",
+      "simple": "Is a polar orbit a height family or a direction family?",
+      "check": {
+        "id": "height-or-direction",
+        "question": "Is a polar orbit a height family or a direction family?",
+        "options": [
+          { "id": "direction", "text": "A direction family: it tells which way the path crosses Earth", "correct": true, "explanation": "Yes! Polar describes direction: the path goes over or near the poles. Most polar orbits are low, too." },
+          { "id": "height", "text": "A height family: it tells how high the satellite is", "correct": false, "explanation": "Good question—let's see. Polar tells us the path goes over the poles. The height families are low, medium and high. Let's try another path." }
+        ]
+      }
+    },
+    {
+      "id": "recap",
+      "kind": "recap",
+      "title": "What we found out",
+      "simple": "Orbits can be sorted by height: low, medium and high. They can also be sorted by direction, like polar and Sun-synchronous. A geostationary orbit is round, above the equator, and takes one day. Not every high satellite stays above one place.",
+      "narration": "Here is what we found out. Orbits can be sorted by height: low, medium and high. They can also be sorted by direction, like polar and Sun-synchronous. A geostationary orbit is round, right above the equator, and takes one day. Not every high satellite stays above one place.",
+      "illustration": { "id": "mascot", "state": "cheer", "description": "Pip the explorer cheering next to Earth, with a flat ring around the equator and a ring passing over the poles." }
+    }
+  ]
+}

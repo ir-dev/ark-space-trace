@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "id": "how-far-away",
+  "order": 14,
+  "version": 1,
+  "title": "How far away?",
+  "topics": [14],
+  "objective": "I can explain the difference between a satellite's altitude (how high it is above the ground) and its distance from my observing city, and why the distance is longest when it is low in the sky.",
+  "ageGuidance": "Ages 6-8 with a grown-up reading along; ages 9-12 on their own. More detail is for older children and grown-ups.",
+  "minutes": 4,
+  "reviewDate": "2026-12-02",
+  "review": { "status": "unreviewed", "notes": "Author-checked against celestrak-orbital-coordinates-2, nasa-what-is-iss, jaxa-kids-outer-space and esa-types-of-orbits on 2026-12-02. Distances are the author's own spherical-Earth calculation. Awaiting human subject review." },
+  "glossary": ["altitude", "range", "elevation-angle", "horizon", "low-earth-orbit", "geostationary-orbit"],
+  "sources": ["celestrak-orbital-coordinates-2", "nasa-what-is-iss", "jaxa-kids-outer-space", "esa-types-of-orbits"],
+  "limits": "The diagram, slider and lab use a smooth, round Earth and rounded numbers, and they are not drawn to scale. The string game is a flat-floor model: Earth's surface curves. The app measures distance from the centre of your observing city, not from your phone, so its numbers are approximate for where you actually are.",
+  "tryTogether": "Ask a grown-up to hold a toy up high above one spot on the floor. Use a piece of string to measure from that spot straight up to the toy. Then measure from the far side of the room to the toy. Which string is longer? Which one is like altitude, and which one is like distance?",
+  "recap": [
+    "Altitude is how high a satellite is above the ground below it.",
+    "Distance is the straight line from your observing city to the satellite.",
+    "Overhead, the two are the same. Low in the sky, the distance is much longer.",
+    "We measure both in kilometres."
+  ],
+  "related": { "objectTypes": ["payload", "rocket_body", "debris"], "objectIds": [25544], "orbitFamilies": ["LEO", "GEO"] },
+  "mascot": [
+    { "phrase": "how far away", "formalTerm": "range (slant range)", "note": "Pip's everyday words. The app labels it 'Distance from your observing city'." },
+    { "phrase": "how high it looks", "formalTerm": "elevation angle", "note": "Pip's words for the angle above the horizon, measured in degrees, not kilometres." }
+  ],
+  "claims": [
+    { "claim": "Range is the straight-line distance from the observer to the satellite, and elevation is the angle above the horizon; both are computed from the observer's and the satellite's positions.", "sources": ["celestrak-orbital-coordinates-2"], "simplification": "Explained with a picture instead of vectors and coordinate frames." },
+    { "claim": "The International Space Station orbits roughly 400 km (about 250 miles) above Earth.", "sources": ["nasa-what-is-iss", "jaxa-kids-outer-space"], "simplification": "Rounded to 400 km; the app shows the current predicted altitude." },
+    { "claim": "For a satellite 400 km up, the distance from an observer is about 400 km straight overhead, about 550 km at 45 degrees elevation, about 1,400 km at 10 degrees and about 2,300 km at the horizon.", "sources": ["celestrak-orbital-coordinates-2"], "simplification": "Author's calculation for a spherical Earth of radius 6,371 km and a flat local horizon, rounded; real values differ a little with Earth's shape and the exact altitude." },
+    { "claim": "Geostationary satellites orbit 35,786 km above the equator, so their distance from any observer is always more than that.", "sources": ["esa-types-of-orbits", "celestrak-orbital-coordinates-2"], "simplification": "Rounded to 'about 36,000 kilometres' in the detail text." }
+  ],
+  "screens": [
+    {
+      "id": "two-numbers",
+      "kind": "explain",
+      "title": "Two different numbers",
+      "simple": "Altitude is how high a satellite is above the ground right below it. Distance is how far it is from you, in a straight line. When a satellite is straight overhead, the two are the same. Everywhere else, the distance is longer.",
+      "detail": "Scientists call the straight-line distance the range, and measure it in kilometres, like altitude. The app shows it as 'Distance from your observing city', because it measures from the centre of the city you chose, not from your phone. How high a satellite looks in your sky is a third idea: its elevation, measured in degrees.",
+      "illustration": { "id": "distance-diagram", "state": "overhead", "description": "A curved piece of Earth with a city marked by a dot. A satellite sits straight above the city. One line goes straight down from the satellite to the ground, labelled altitude, 400 kilometres. The same line is also labelled distance." },
+      "glossary": ["altitude", "range"]
+    },
+    {
+      "id": "move-across-sky",
+      "kind": "interact",
+      "title": "Move the station across your sky",
+      "simple": "The space station is about 400 kilometres up. Slide to move it from straight overhead down to your horizon. Watch the distance change.",
+      "detail": "The slider sets the elevation: 90 degrees is straight overhead and 0 degrees is the horizon. The altitude stays about the same the whole time.",
+      "illustration": { "id": "distance-diagram", "state": "overhead", "description": "A curved piece of Earth with your city and the space station. The station's position and the distance line change as you move the slider." },
+      "interaction": {
+        "type": "slider",
+        "instructions": "Use the slider or the plus and minus buttons to change how high the station is in your sky.",
+        "label": "Height in your sky (elevation)",
+        "unit": "degrees",
+        "min": 0,
+        "max": 90,
+        "step": 5,
+        "initial": 90,
+        "bands": [
+          { "from": 0, "to": 10, "text": "Near the horizon. The station is still about 400 kilometres high, but it is about 1,400 to 2,300 kilometres away from you.", "illustrationState": "horizon" },
+          { "from": 10, "to": 45, "text": "Partway up the sky. Altitude is still about 400 kilometres. Distance is about 550 to 1,400 kilometres.", "illustrationState": "low-angle" },
+          { "from": 45, "to": 90, "text": "High in the sky. Distance is about 400 to 550 kilometres. Straight overhead, distance and altitude are both about 400 kilometres.", "illustrationState": "overhead" }
+        ]
+      },
+      "limits": "Distances are for a satellite 400 kilometres up over a smooth, round Earth, and they are rounded. The picture squashes sizes so everything fits.",
+      "glossary": ["elevation-angle", "range"]
+    },
+    {
+      "id": "distance-lab",
+      "kind": "interact",
+      "title": "Distance lab",
+      "simple": "Now you move. Slide the observing point along Earth. The satellite stays where it is. See its altitude stay the same while its distance changes.",
+      "interaction": {
+        "type": "lab",
+        "instructions": "Move the observing point with the buttons or the slider. The lab tells you the altitude and the distance in kilometres after each move.",
+        "lab": "distance",
+        "preset": "default"
+      },
+      "limits": "A simplified model: a smooth, round Earth, a satellite held still, and no hills or buildings. Units are kilometres. The drawing is not to scale.",
+      "glossary": ["altitude", "range"]
+    },
+    {
+      "id": "station-example",
+      "kind": "example",
+      "title": "A real example: the space station",
+      "simple": "The space station flies about 400 kilometres up. Low in your sky, it can be over 1,000 kilometres away. Same station, same height, just seen from the side.",
+      "detail": "Altitude changes only a little as the station goes around Earth. Its distance from you changes a lot during a pass: it is closest near the highest point of the pass. Geostationary satellites are about 36,000 kilometres up, so their distance from you is always more than that.",
+      "illustration": { "id": "distance-diagram", "state": "low-angle", "description": "Earth's curved surface with a city. The space station is low in the city's sky. A short line labelled altitude goes straight down from it; a much longer slanted line labelled distance joins it to the city." },
+      "example": { "text": "Open the International Space Station in the app. Compare its altitude with its distance from your observing city.", "objectId": 25544, "sources": ["nasa-what-is-iss", "celestrak-orbital-coordinates-2"] },
+      "glossary": ["low-earth-orbit", "geostationary-orbit"]
+    },
+    {
+      "id": "check-overhead",
+      "kind": "check",
+      "title": "Think about it",
+      "simple": "A satellite is straight overhead, 400 kilometres up. How far is it from you?",
+      "check": {
+        "id": "overhead",
+        "question": "A satellite is straight overhead, 400 kilometres up. How far is it from you?",
+        "options": [
+          { "id": "400", "text": "About 400 kilometres", "correct": true, "explanation": "Yes! Straight overhead, the distance from you is the same as its altitude." },
+          { "id": "2300", "text": "About 2,300 kilometres", "correct": false, "explanation": "Good thinking, but that is how far it would be near your horizon. Overhead, the straight line to it is much shorter." },
+          { "id": "zero", "text": "Zero, because it is right above us", "correct": false, "explanation": "Good question—let's see. Being above you is not the same as being next to you. It is still 400 kilometres up." }
+        ],
+        "explainTogether": "Use your hands to show your grown-up the difference between altitude and distance."
+      }
+    },
+    {
+      "id": "check-horizon",
+      "kind": "check",
+      "title": "What changed?",
+      "simple": "The same satellite is now low, near your horizon. What changed?",
+      "check": {
+        "id": "horizon",
+        "question": "The same satellite is now low, near your horizon. What changed?",
+        "options": [
+          { "id": "distance-grew", "text": "Its distance from you grew, but its altitude stayed about the same.", "correct": true, "explanation": "Yes. It is still about 400 kilometres up. You are just seeing it from far to the side." },
+          { "id": "dropped", "text": "It dropped down closer to the ground.", "correct": false, "explanation": "Good thinking, but it only looks low from where you are. It is still about 400 kilometres up, far away to the side." },
+          { "id": "closer", "text": "It came closer to you.", "correct": false, "explanation": "Let's try another path. Near the horizon, the straight line from you to the satellite is at its longest." }
+        ]
+      }
+    },
+    {
+      "id": "recap",
+      "kind": "recap",
+      "title": "What we found out",
+      "simple": "Altitude is how high a satellite is above the ground below it. Distance is the straight line from your observing city to it. Overhead, the two are the same. Low in the sky, the distance is much longer. We measure both in kilometres.",
+      "narration": "Here is what we found out. Altitude is how high a satellite is above the ground below it. Distance is the straight line from your observing city to the satellite. Straight overhead, the two are the same. Low in the sky, the distance is much longer. We measure both in kilometres.",
+      "illustration": { "id": "mascot", "state": "cheer", "description": "Pip the explorer cheering, holding a long piece of string stretched from a city to a satellite." }
+    }
+  ]
+}

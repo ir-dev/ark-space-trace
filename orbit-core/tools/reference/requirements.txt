@@ -1,0 +1,7 @@
+# Pinned versions used to generate orbit-core/src/test/resources/reference/*.csv (2026-12-02).
+#   uv venv .venv && uv pip install --python .venv -r reference/requirements.txt
+skyfield==1.55
+sgp4==2.27
+numpy==2.5.5
+jplephem==2.24
+certifi==2026.11.20

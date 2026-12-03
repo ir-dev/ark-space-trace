@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "id": "seeing-earth",
+  "order": 10,
+  "version": 1,
+  "title": "Seeing Earth",
+  "topics": [10],
+  "objective": "I can explain that daylight cameras, infrared instruments and radar show different things about Earth, and that only satellites built with the right instruments can sense at night or through cloud.",
+  "ageGuidance": "Ages 6-8 with a grown-up reading along; ages 9-12 on their own. More detail is for older children and grown-ups.",
+  "minutes": 4,
+  "reviewDate": "2026-12-02",
+  "review": { "status": "unreviewed", "notes": "Author-checked against nasa-earthdata-sar, noaa-goes-abi, nasa-earthdata-viirs-night, nasa-earthdata-viirs and esa-biomass-launch on 2026-12-02. Awaiting human subject review." },
+  "glossary": ["remote-sensing", "visible-light", "infrared", "radar", "radio-wave", "earth-observation", "weather-satellite"],
+  "sources": ["nasa-earthdata-sar", "noaa-goes-abi", "nasa-earthdata-viirs-night", "nasa-earthdata-viirs", "esa-biomass-launch"],
+  "limits": "Every picture in this lesson is a code-drawn illustration, not a real satellite image, and nothing here is live. Real instruments are far more varied than these four examples. The cloth-and-cups game is a model: radar uses radio echoes, not touch, and infrared instruments measure warmth from very far away.",
+  "tryTogether": "Put a small toy under a thin cloth. Can your eyes see it? Can your hand still feel its shape through the cloth? Then fill one cup with cool water and one with warm (not hot) water. They look the same, but do they feel the same? Which game is a bit like radar, and which is a bit like infrared?",
+  "recap": [
+    "Different instruments show different things about Earth.",
+    "Daylight cameras need sunlight. Infrared senses warmth, by day and by night.",
+    "Radar makes its own signal, so it works at night and through cloud.",
+    "A satellite can only do what its own instruments were built for."
+  ],
+  "related": { "objectTypes": ["payload"], "objectIds": [63772, 37849, 43013, 54234, 60133], "orbitFamilies": ["LEO", "GEO"] },
+  "mascot": [
+    { "phrase": "different eyes", "formalTerm": "remote-sensing instruments", "note": "Pip's words for the instruments a satellite carries. Instruments are not eyes: they measure light, warmth or radio echoes." },
+    { "phrase": "warmth camera", "formalTerm": "infrared instrument", "note": "Pip's name for an instrument that senses infrared light given off by warm things." },
+    { "phrase": "echo camera", "formalTerm": "imaging radar (synthetic aperture radar)", "note": "Pip's name for radar, which sends out radio waves and records the echo." }
+  ],
+  "claims": [
+    { "claim": "Imaging radar is an active instrument: it sends out its own pulse and records the echo, so it can make images night or day and of land covered by cloud.", "sources": ["nasa-earthdata-sar"], "simplification": "Said as 'works at night and sees the ground through cloud'; radar images look very different from photographs." },
+    { "claim": "The visible channels of the GOES-R imager (ABI) work during the day using reflected sunlight; its infrared channels track temperature and clouds day and night.", "sources": ["noaa-goes-abi"], "simplification": "Sixteen channels reduced to 'daylight camera' and 'infrared'; near-infrared channels are left out." },
+    { "claim": "The VIIRS Day/Night Band on Suomi NPP shows city lights, fires, lightning and fishing fleets on moonless nights, and moonlit clouds when the Moon is up.", "sources": ["nasa-earthdata-viirs-night", "nasa-earthdata-viirs"], "simplification": "Called a 'night-light camera'; it is one band of a larger instrument." },
+    { "claim": "Night-light maps such as Earth at Night 2012 were assembled from cloud-free images taken on many different nights.", "sources": ["nasa-earthdata-viirs-night"], "simplification": "Said as 'stitched together from many nights'; the exact count (22 nights) is left out." },
+    { "claim": "ESA's Biomass satellite launched on 29 April 2025; its P-band radar penetrates clouds and forest layers to measure woody biomass and forest height.", "sources": ["esa-biomass-launch", "nasa-earthdata-sar"], "simplification": "Woody biomass explained as 'how much wood forests hold'; the carbon link is only mentioned in More detail." }
+  ],
+  "screens": [
+    {
+      "id": "looking-down",
+      "kind": "explain",
+      "title": "Satellites that look at Earth",
+      "simple": "Some satellites study Earth from space. They do not all sense the same way. Some use sunlight, like our eyes do. Some sense warmth. Some send out radio waves and listen for the echo.",
+      "detail": "Scientists call this remote sensing: learning about a place without touching it. A visible-light camera uses sunlight that bounces off Earth. An infrared instrument measures warmth given off by land, sea and clouds. Radar is different again: it sends out its own signal and records what comes back. Each one shows different information.",
+      "illustration": { "id": "earth-sensing", "state": "optical-day", "description": "A satellite above a sunny part of Earth. Below it you can see blue sea, green land and white clouds, as in a daytime photo. A label says: drawing, not a real image." },
+      "glossary": ["remote-sensing", "visible-light", "earth-observation"]
+    },
+    {
+      "id": "try-sensors",
+      "kind": "interact",
+      "title": "Try different instruments",
+      "simple": "Choose an instrument. See what the same patch of Earth looks like to it.",
+      "detail": "The four pictures show the same place. They look different because each instrument measures something different: reflected sunlight, faint night light, warmth, or radio echoes.",
+      "illustration": { "id": "earth-sensing", "state": "optical-day", "description": "The same patch of Earth, with a coast, a forest, a city and some clouds. The picture changes with the instrument you choose." },
+      "interaction": {
+        "type": "choice",
+        "instructions": "Choose an instrument. Each button shows the picture and tells you what that instrument can sense.",
+        "choices": [
+          { "id": "daylight", "label": "Daylight camera", "consequence": "In sunlight you see clouds, coasts and forests, a bit like a photo. Where thick cloud covers the land, you see the cloud tops instead.", "illustrationState": "optical-day" },
+          { "id": "night-light", "label": "Night-light camera", "consequence": "A very sensitive sensor picks up faint light at night. City lights and fires glow in the dark. Most daylight cameras cannot do this.", "illustrationState": "optical-night" },
+          { "id": "infrared", "label": "Infrared (warmth)", "consequence": "The picture shows warm and cool places, by day and by night. Weather forecasters use infrared to follow clouds after dark.", "illustrationState": "infrared" },
+          { "id": "radar", "label": "Radar (echoes)", "consequence": "Radio waves go out and echoes come back. The ground shows up even under the clouds, and even at night.", "illustrationState": "radar" }
+        ]
+      },
+      "limits": "These are drawings, not real satellite pictures. Each button stands for a whole family of instruments, and real ones differ a lot.",
+      "glossary": ["visible-light", "infrared", "radar", "radio-wave"]
+    },
+    {
+      "id": "not-every-satellite",
+      "kind": "explain",
+      "title": "Not every satellite can do this",
+      "simple": "Each satellite carries its own instruments. It can only sense what those instruments were built for. A daylight camera cannot see the ground at night. Only some satellites carry radar or infrared.",
+      "detail": "The imager on weather satellites such as GOES-19 has 16 channels. Two use reflected sunlight, so they only work in daytime. Ten infrared channels work day and night. Radar satellites make their own signal, so darkness and cloud do not stop them. One satellite having radar does not give radar to any other satellite.",
+      "illustration": { "id": "earth-sensing", "state": "radar", "description": "A radar satellite sending radio waves down through a layer of clouds. Grey shapes of hills and a coastline show up underneath. A label says: drawing, not a real image." },
+      "glossary": ["radar", "infrared", "weather-satellite"]
+    },
+    {
+      "id": "biomass-example",
+      "kind": "example",
+      "title": "A real example: Biomass",
+      "simple": "Biomass is a European satellite launched in April 2025. It carries a radar. The radar reaches through clouds and into forests. It helps scientists measure how much wood the world's forests hold.",
+      "detail": "Trees store carbon in their trunks and branches, so measuring forest wood helps scientists study our climate. Another real example: the Suomi NPP satellite has a night-light sensor that can show city lights, fires and fishing boats on moonless nights. Famous Earth-at-night maps are stitched together from many cloud-free nights. They are not one live photo.",
+      "illustration": { "id": "earth-sensing", "state": "radar", "description": "A radar satellite above a forest covered by clouds. The radar waves pass through the clouds and reach the trees below." },
+      "example": { "text": "Open Biomass in the app to see where it is predicted to be. The app shows its predicted position, not its pictures.", "objectId": 63772, "sources": ["esa-biomass-launch", "nasa-earthdata-viirs-night"] },
+      "glossary": ["radar"]
+    },
+    {
+      "id": "check-cloudy-night",
+      "kind": "check",
+      "title": "Think about it",
+      "simple": "It is a cloudy night. Which instrument could still make a picture of the ground?",
+      "check": {
+        "id": "cloudy-night",
+        "question": "It is a cloudy night. Which instrument could still make a picture of the ground under the clouds?",
+        "options": [
+          { "id": "daylight", "text": "A daylight camera", "correct": false, "explanation": "Good thinking, but a daylight camera needs sunlight, and clouds hide the ground from it. Let's try another path: which instrument makes its own signal?" },
+          { "id": "radar", "text": "Radar", "correct": true, "explanation": "Yes! Radar sends out its own radio waves and records the echo. It works at night and can see the ground through cloud." },
+          { "id": "any", "text": "Any satellite camera, because space is always sunny", "correct": false, "explanation": "Good question—let's see. Sunlight does not help a camera see through thick cloud, and many satellites have no radar at all." }
+        ],
+        "explainTogether": "Tell your grown-up why radar can work on a cloudy night."
+      }
+    },
+    {
+      "id": "check-every-satellite",
+      "kind": "check",
+      "title": "What would you say?",
+      "simple": "A friend says every satellite can see through clouds at night. What would you say?",
+      "check": {
+        "id": "every-satellite",
+        "question": "A friend says every satellite can see through clouds at night. What would you say?",
+        "options": [
+          { "id": "all-radar", "text": "That's right. All satellites have radar.", "correct": false, "explanation": "Good thinking, but most satellites carry other instruments, and some do not study Earth at all. Let's try another path: what decides what a satellite can sense?" },
+          { "id": "right-instruments", "text": "Only satellites with the right instruments, like radar, can do that.", "correct": true, "explanation": "Yes. A satellite can only sense what its own instruments were built for. Radar can see through cloud at night." },
+          { "id": "none-at-night", "text": "No satellite can sense anything at night.", "correct": false, "explanation": "Good question—let's see. Infrared and night-light sensors work in the dark, and radar does too. Only daylight cameras need the Sun." }
+        ]
+      }
+    },
+    {
+      "id": "recap",
+      "kind": "recap",
+      "title": "What we found out",
+      "simple": "Different instruments show different things about Earth. Daylight cameras need sunlight. Infrared senses warmth, day and night. Radar makes its own signal, so it works at night and through cloud. Each satellite can only do what its own instruments were built for.",
+      "narration": "Here is what we found out. Different instruments show different things about Earth. Daylight cameras need sunlight. Infrared senses warmth, by day and by night. Radar makes its own signal, so it works at night and through cloud. And each satellite can only do what its own instruments were built for.",
+      "illustration": { "id": "mascot", "state": "cheer", "description": "Pip the explorer cheering, holding up four picture cards: a daylight view, a night-lights view, a warmth view and a radar view." }
+    }
+  ]
+}

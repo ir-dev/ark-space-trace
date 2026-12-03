@@ -424,3 +424,42 @@ FodyWeavers.xsd
 
 # Official VS Code C# Dev Kit Extension exclusion
 #*.lscache
+
+# ---------------------------------------------------------------------------
+# Android / Gradle / Kotlin (Ark Space Trace). The Visual Studio rules above
+# ignore any folder named Debug/ or Release/; Android keeps real sources in
+# src/debug and src/release, so those are re-included here.
+!**/src/debug/
+!**/src/release/
+.gradle/
+.kotlin/
+build/
+local.properties
+captures/
+.externalNativeBuild/
+.cxx/
+*.iml
+.idea/
+# Release outputs (tools/release.sh) and signing material never go into git.
+dist/
+*.jks
+*.keystore
+*.p12
+keystore.properties
+*signing*.properties
+play-service-account*.json
+.env
+# Ingestion job output and local snapshot hosting
+tools/catalog-ingestion/out/
+tools/catalog-ingestion/work/
+.cc-history/
+CLAUDE_BUILD_PROMPT.txt
+# orbit-core reference generator inputs (large third-party files, fetched locally; see
+# orbit-core/tools/reference/README.md). Only the scripts are tracked.
+orbit-core/tools/reference/bsc5/
+orbit-core/tools/reference/skyfield-data/
+orbit-core/tools/reference/iers/
+orbit-core/tools/reference/sgp4-cpp/
+orbit-core/tools/reference/.venv/
+.venv/
+.DS_Store
