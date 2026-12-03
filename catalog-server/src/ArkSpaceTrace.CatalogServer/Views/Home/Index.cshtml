@@ -1,0 +1,88 @@
+@model StatusViewModel
+@{
+    ViewData["Title"] = "Status";
+    var c = Model.Current;
+    var m = c?.Manifest;
+}
+<header>
+    <h1><span class="ark">Ark</span> Space Trace catalogue</h1>
+    <p class="lead">This server downloads the public satellite catalogue from CelesTrak, checks it the same way the
+        Ark Space Trace app does, and publishes it as two static files the app downloads once a day.
+        Devices send nothing about themselves: they only ask for the files.</p>
+</header>
+
+<section>
+    <h2>Snapshot being served</h2>
+    @if (m is null)
+    {
+        <p class="warn">No snapshot is being served yet. @Model.LoadProblem</p>
+    }
+    else
+    {
+        <dl>
+            <dt>Snapshot</dt><dd><code>@m.SnapshotId</code></dd>
+            <dt>Built</dt><dd>@m.GeneratedAt</dd>
+            <dt>Objects</dt><dd>@m.Counts.Total.ToString("N0") (@m.Counts.Eligible.ToString("N0") with orbits the app can follow)</dd>
+            <dt>By type</dt><dd>@m.Counts.Payloads.ToString("N0") satellites, @m.Counts.RocketBodies.ToString("N0") rocket bodies, @m.Counts.Debris.ToString("N0") debris, @m.Counts.UnknownType.ToString("N0") unknown</dd>
+            <dt>Element epochs</dt><dd>@(m.OldestElementEpoch ?? "–") to @(m.NewestElementEpoch ?? "–") (UTC)</dd>
+            <dt>Download</dt><dd>@StatusViewModel.Size(m.Payload.CompressedBytes) gzip (@StatusViewModel.Size(m.Payload.UncompressedBytes) unpacked), SHA-256 <code>@m.Payload.Sha256[..16]…</code></dd>
+            <dt>Sources</dt>
+            <dd>
+                <ul>
+                    @foreach (var s in m.Sources)
+                    {
+                        <li>@s.Name: @s.RecordCount.ToString("N0") records from @string.Join(", ", s.Groups), retrieved @s.RetrievedAt</li>
+                    }
+                </ul>
+            </dd>
+        </dl>
+        @if (Model.LoadProblem is not null)
+        {
+            <p class="warn">A newer file on disk was not taken: @Model.LoadProblem</p>
+        }
+    }
+    <p>App endpoint: <code>@CatalogEndpoints.BasePath/manifest.json</code>, then the payload it names.
+        In the app: <code>ark.snapshotBaseUrl=https://&lt;this host&gt;@CatalogEndpoints.BasePath</code>.</p>
+</section>
+
+<section>
+    <h2>Refresh</h2>
+    <dl>
+        <dt>Source</dt><dd>@Model.SourceDescription</dd>
+        <dt>Last run</dt><dd>@StatusViewModel.When(Model.Refresh.LastFinishedAt): <strong>@(Model.Refresh.Outcome ?? "none yet")</strong>@(Model.Refresh.Message is null ? "" : ". " + Model.Refresh.Message)</dd>
+        <dt>Next run</dt><dd>@(Model.Options.Enabled ? StatusViewModel.When(Model.Refresh.NextRunAt) : "background refresh is off")</dd>
+        <dt>Every</dt><dd>@Model.Options.RefreshIntervalMinutes minutes; each CelesTrak file at most once per @Model.Options.CelesTrak.GpMinIntervalMinutes minutes (orbits) or @Model.Options.CelesTrak.SatcatMinIntervalMinutes minutes (catalogue)</dd>
+        <dt>Compression</dt><dd>@Model.Compressor</dd>
+    </dl>
+    @if (Model.Fetch is { } f)
+    {
+        @if (f.NeedsHuman is not null)
+        {
+            <p class="warn">Fetching is stopped until a person looks: @f.NeedsHuman. Clear <code>needsHuman</code> in <code>work/state.json</code> in the data folder once it is fixed.</p>
+        }
+        @if (f.BlockedUntil is not null)
+        {
+            <p>Backing off after an error until @f.BlockedUntil (no requests before then).</p>
+        }
+        <table>
+            <thead><tr><th>File</th><th>Last downloaded</th><th>Answer</th></tr></thead>
+            <tbody>
+            @foreach (var (key, r) in f.Resources.OrderBy(kv => kv.Key, StringComparer.Ordinal))
+            {
+                <tr><td><code>@key</code></td><td>@(r.LastFetchedAt ?? "never")</td><td>@(r.LastStatus?.ToString() ?? "–")</td></tr>
+            }
+            </tbody>
+        </table>
+    }
+    else if (Model.FetchProblem is not null)
+    {
+        <p class="warn">The fetch state could not be read: @Model.FetchProblem</p>
+    }
+</section>
+
+<section>
+    <h2>Credits</h2>
+    <p>Orbital data: CelesTrak (celestrak.org), from US Space Force data published via Space-Track.org.
+        Positions are predictions from these data, not live tracking.</p>
+    <p class="small">This page sets no cookies and uses no analytics. The server does not record visitors' IP addresses.</p>
+</section>

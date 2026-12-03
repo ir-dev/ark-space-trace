@@ -1,0 +1,21 @@
+/* Status page. Night sky with a warm accent, like the app. */
+:root { color-scheme: dark; --bg: #0b1433; --panel: #131f4a; --ink: #eef2ff; --muted: #b7c2e8; --accent: #ffc94d; --warn: #ffb4a2; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 880px; margin: 0 auto; padding: 32px 20px 64px; }
+h1 { font-size: 1.9rem; margin: 0 0 8px; }
+h1 .ark { color: var(--accent); }
+h2 { font-size: 1.2rem; margin: 0 0 12px; color: var(--accent); }
+.lead { color: var(--muted); margin: 0; }
+section { background: var(--panel); border-radius: 16px; padding: 20px 22px; margin-top: 20px; }
+dl { display: grid; grid-template-columns: 11rem 1fr; gap: 6px 16px; margin: 0 0 12px; }
+dt { color: var(--muted); }
+dd { margin: 0; }
+dd ul { margin: 0; padding-left: 1.1rem; }
+code { font: 0.92em ui-monospace, SFMono-Regular, Menlo, monospace; color: #cfe1ff; }
+table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #24346d; }
+th { color: var(--muted); font-weight: 600; }
+.warn { color: var(--warn); }
+.small { color: var(--muted); font-size: 0.9rem; }
+@media (max-width: 600px) { dl { grid-template-columns: 1fr; } dt { margin-top: 8px; } }

@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Command-line twin of the Kotlin job's `build` command, for tools/compare-with-kotlin.sh. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>ark-catalog</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ArkSpaceTrace.Catalog\ArkSpaceTrace.Catalog.csproj" />
+  </ItemGroup>
+</Project>

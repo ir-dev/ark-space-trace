@@ -440,7 +440,7 @@ captures/
 .cxx/
 *.iml
 .idea/
-# Release outputs (tools/release.sh) and signing material never go into git.
+# Release outputs (android-app/tools/release.sh) and signing material never go into git.
 dist/
 *.jks
 *.keystore
@@ -450,20 +450,23 @@ keystore.properties
 play-service-account*.json
 .env
 # Ingestion job output and local snapshot hosting
-tools/catalog-ingestion/out/
-tools/catalog-ingestion/work/
+android-app/tools/catalog-ingestion/out/
+android-app/tools/catalog-ingestion/work/
 .cc-history/
-CLAUDE_BUILD_PROMPT.txt
 # orbit-core reference generator inputs (large third-party files, fetched locally; see
-# orbit-core/tools/reference/README.md). Only the scripts are tracked.
-orbit-core/tools/reference/bsc5/
-orbit-core/tools/reference/skyfield-data/
-orbit-core/tools/reference/iers/
-orbit-core/tools/reference/sgp4-cpp/
-orbit-core/tools/reference/.venv/
+# android-app/orbit-core/tools/reference/README.md). Only the scripts are tracked.
+android-app/orbit-core/tools/reference/bsc5/
+android-app/orbit-core/tools/reference/skyfield-data/
+android-app/orbit-core/tools/reference/iers/
+android-app/orbit-core/tools/reference/sgp4-cpp/
+android-app/orbit-core/tools/reference/.venv/
 .venv/
 .DS_Store
-# Agent worktrees made by Claude Code (temporary copies of this repository).
 .claude/worktrees/
 logos/
 AGENTS.md
+# Website (site/). The source screenshots are tracked so the assets can be rebuilt; the Android
+# rule "captures/" above would otherwise hide them. Screen recordings and render scratch are not.
+!site/tools/captures/
+site/tools/clips/
+site/tools/work/

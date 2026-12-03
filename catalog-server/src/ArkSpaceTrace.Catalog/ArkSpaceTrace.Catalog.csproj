@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The catalogue logic, ported from android-app/catalog and android-app/tools/catalog-ingestion. -->
+  <PropertyGroup>
+    <RootNamespace>ArkSpaceTrace.Catalog</RootNamespace>
+    <!-- Function pointers into the system zlib (Gzip.cs). -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="ArkSpaceTrace.Catalog.Tests" />
+  </ItemGroup>
+</Project>

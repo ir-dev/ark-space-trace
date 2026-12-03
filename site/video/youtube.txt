@@ -1,0 +1,44 @@
+YOUTUBE UPLOAD: Ark Space Trace introduction
+=============================================
+
+File:       site/video/ark-space-trace.mp4   (1920 x 1080, 30 fps, H.264 + AAC, about 1 minute)
+Thumbnail:  site/video/youtube-thumbnail.jpg  (1280 x 720; custom thumbnails need a verified channel)
+Music:      made by site/tools/make_video.py from sine tones, so there is nothing to license or claim.
+
+TITLE (max 100 characters)
+Ark Space Trace: find real satellites in your sky | Android app for curious kids
+
+DESCRIPTION
+Look up. Find the satellites. Understand the sky that runs our world.
+
+Ark Space Trace is an Android app that helps children, roughly 6 to 12, find real satellites in their own sky and understand how they get there, why they stay up and what they do for us.
+
+- Pick your town, hold up the phone and see which satellites are passing overhead right now.
+- Spin a day-and-night Earth in 3D and follow the space station, navigation and weather satellites.
+- 18 short lessons with pictures and a voice that reads aloud.
+- Six labs: launch a satellite, follow its power, signals, distance and more.
+- A space journal with badges, and Pip the astronaut as a guide.
+
+No account, no ads, no tracking, no in-app purchases. It never asks for location and works offline.
+
+Coming soon to Google Play.
+
+Orbit data from public satellite catalogues such as CelesTrak. Earth imagery: NASA (NASA does not endorse this app). Inspired by a young explorer's ideas.
+
+TAGS
+satellites, space for kids, astronomy app, ISS, International Space Station, orbit, science for kids, STEM, Android app, satellite tracker, space education, stargazing, space debris, GPS, weather satellites
+
+SETTINGS TO CHOOSE (your decision, not set by this file)
+- Audience: YouTube asks whether the video is "made for kids". A trailer for a children's app that shows
+  child-friendly content is usually "Yes, it's made for kids" under COPPA; that turns off comments and
+  personalised ads on it. Decide this yourself.
+- Category: Education. Language: English (United Kingdom).
+- Altered or synthetic content: No (real app recordings; nothing made to look like real people or events).
+- Chapters: none. YouTube needs every chapter to last 10 s or more, and most scenes in this 1-minute
+  video are shorter, so the description deliberately has no timestamps.
+
+AFTER UPLOAD
+- The landing page plays its own copy (site/video/), so it needs no YouTube embed and sets no YouTube
+  cookies. If you would rather link to YouTube, add a plain link under the video on site/index.html.
+- On Google Play, the store listing's "Video" field takes the YouTube URL (public or unlisted, ads off,
+  not age-restricted, embedding allowed).
