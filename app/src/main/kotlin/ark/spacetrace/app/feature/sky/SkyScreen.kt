@@ -102,6 +102,8 @@ fun SkyScreen(
     onBack: () -> Unit,
     onChooseCity: () -> Unit,
     onLesson: (String) -> Unit,
+    onOpenObject: (Long) -> Unit = {},
+    onFollow: (Long) -> Unit = {},
 ) {
     val context = LocalContext.current
     val c = context.container
@@ -129,11 +131,20 @@ fun SkyScreen(
             return
         }
     }
-    SkyMain(vm, settings, city!!, onBack, onChooseCity, onLesson)
+    SkyMain(vm, settings, city!!, onBack, onChooseCity, onLesson, onOpenObject, onFollow)
 }
 
 @Composable
-private fun SkyMain(vm: SkyViewModel, settings: Settings, city: City, onBack: () -> Unit, onChooseCity: () -> Unit, onLesson: (String) -> Unit) {
+private fun SkyMain(
+    vm: SkyViewModel,
+    settings: Settings,
+    city: City,
+    onBack: () -> Unit,
+    onChooseCity: () -> Unit,
+    onLesson: (String) -> Unit,
+    onOpenObject: (Long) -> Unit,
+    onFollow: (Long) -> Unit,
+) {
     val context = LocalContext.current
     val c = context.container
     val p = LocalSpace.current
@@ -398,6 +409,8 @@ private fun SkyMain(vm: SkyViewModel, settings: Settings, city: City, onBack: ()
                                 onFavourite = { vm.toggleFavourite(selectedObj) },
                                 onLesson = onLesson,
                                 onRead = { c.narrator.speak("sky-object", it) },
+                                onDetails = { onOpenObject(selectedObj.id) },
+                                onFollow = if (engine?.has(selectedObj.id) == true) ({ onFollow(selectedObj.id) }) else null,
                             )
                         } else {
                             IdleHint(

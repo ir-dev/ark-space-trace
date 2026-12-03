@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -37,11 +38,20 @@ import ark.spacetrace.app.feature.learn.LearnScreen
 import ark.spacetrace.app.feature.learn.LessonActions
 import ark.spacetrace.app.feature.learn.LessonScreen
 import ark.spacetrace.app.feature.home.HomeScreen
+import ark.spacetrace.app.feature.journal.JournalActions
+import ark.spacetrace.app.feature.journal.JournalScreen
+import ark.spacetrace.app.feature.lab.LabScreen
+import ark.spacetrace.app.feature.objects.ObjectActions
+import ark.spacetrace.app.feature.objects.ObjectScreen
+import ark.spacetrace.app.feature.objects.PassesScreen
+import ark.spacetrace.app.feature.objects.SearchScreen
 import ark.spacetrace.app.feature.onboarding.TourScreen
 import ark.spacetrace.app.feature.onboarding.WelcomeScreen
 import ark.spacetrace.app.feature.parent.ParentAreaScreen
 import ark.spacetrace.app.feature.sky.SkyScreen
 import ark.spacetrace.app.ui.LocalReducedMotion
+import ark.spacetrace.app.ui.components.ArkScreen
+import ark.spacetrace.app.ui.illustrations.IllustrationGallery
 import ark.spacetrace.app.ui.resolveReducedMotion
 import ark.spacetrace.app.ui.theme.ArkTheme
 import ark.spacetrace.app.ui.theme.SpaceColors
@@ -97,6 +107,13 @@ private fun ArkNavHost(settings: Settings, reduced: Boolean) {
         nav.navigate(Routes.HOME) { popUpTo(0) { inclusive = true } }
     }
 
+    // Debug builds only: `adb shell am start ... --es route lab/orbit` opens a screen directly, for
+    // checking screens on an emulator. Release builds ignore the extra.
+    val activity = androidx.activity.compose.LocalActivity.current
+    LaunchedEffect(Unit) {
+        if (BuildConfig.DEBUG) activity?.intent?.getStringExtra("route")?.let { route -> runCatching { nav.navigate(route) } }
+    }
+
     NavHost(
         navController = nav,
         startDestination = start,
@@ -137,6 +154,8 @@ private fun ArkNavHost(settings: Settings, reduced: Boolean) {
                 onBack = back,
                 onChooseCity = { nav.navigate(Routes.CITY) },
                 onLesson = { nav.navigate(Routes.lesson(it)) },
+                onOpenObject = { nav.navigate(Routes.obj(it)) },
+                onFollow = { nav.navigate(Routes.explore(it)) },
             )
         }
         composable(Routes.EXPLORE, arguments = listOf(navArgument("objectId") { type = NavType.StringType; nullable = true })) {
@@ -154,12 +173,51 @@ private fun ArkNavHost(settings: Settings, reduced: Boolean) {
                 openLesson = { next -> nav.navigate(Routes.lesson(next)) { popUpTo(Routes.LESSON) { inclusive = true } } },
             ))
         }
-        composable(Routes.LAB, arguments = listOf(navArgument("preset") { type = NavType.StringType; nullable = true })) { PendingScreen("Lab", back) }
+        composable(Routes.LAB, arguments = listOf(navArgument("preset") { type = NavType.StringType; nullable = true })) { entry ->
+            LabScreen(
+                labId = entry.arguments?.getString("labId").orEmpty(),
+                preset = entry.arguments?.getString("preset"),
+                settings = settings,
+                onBack = back,
+                onLesson = { nav.navigate(Routes.lesson(it)) },
+            )
+        }
         composable(Routes.GLOSSARY) { GlossaryScreen(onBack = back) }
-        composable(Routes.JOURNAL) { PendingScreen("Journal", back) }
-        composable(Routes.SEARCH) { PendingScreen("Search", back) }
-        composable(Routes.OBJECT) { PendingScreen("Object", back) }
-        composable(Routes.PASSES) { PendingScreen("Passes", back) }
+        composable(Routes.JOURNAL) {
+            JournalScreen(JournalActions(
+                back = back,
+                openObject = { nav.navigate(Routes.obj(it)) },
+                openLesson = { nav.navigate(Routes.lesson(it)) },
+                openLab = { nav.navigate(Routes.lab(it)) },
+                learn = { nav.navigate(Routes.LEARN) },
+                sky = { nav.navigate(Routes.sky()) },
+            ))
+        }
+        composable(Routes.SEARCH) { SearchScreen(settings, onBack = back, onOpenObject = { nav.navigate(Routes.obj(it)) }) }
+        composable(Routes.OBJECT, arguments = listOf(navArgument("objectId") { type = NavType.LongType })) { entry ->
+            ObjectScreen(entry.arguments?.getLong("objectId") ?: 0L, settings, ObjectActions(
+                back = back,
+                follow = { nav.navigate(Routes.explore(it)) },
+                showInSky = { nav.navigate(Routes.sky(it)) },
+                lesson = { nav.navigate(Routes.lesson(it)) },
+                passes = { nav.navigate(Routes.passes(it)) },
+                chooseCity = { nav.navigate(Routes.CITY) },
+            ))
+        }
+        composable(Routes.PASSES, arguments = listOf(navArgument("objectId") { type = NavType.LongType })) { entry ->
+            PassesScreen(
+                entry.arguments?.getLong("objectId") ?: 0L, settings,
+                onBack = back,
+                onChooseCity = { nav.navigate(Routes.CITY) },
+                onShowInSky = { nav.navigate(Routes.sky(it)) },
+            )
+        }
+        // Debug builds only: every lesson picture in every state, for checking the drawings.
+        if (BuildConfig.DEBUG) composable(DEV_ILLUSTRATIONS) {
+            ArkScreen(title = "Pictures", onBack = back) { IllustrationGallery() }
+        }
     }
 }
+
+private const val DEV_ILLUSTRATIONS = "dev/illustrations"
 

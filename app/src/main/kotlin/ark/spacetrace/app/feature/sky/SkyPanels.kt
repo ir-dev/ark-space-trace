@@ -222,6 +222,8 @@ fun SelectedCard(
     onFavourite: () -> Unit,
     onLesson: (String) -> Unit,
     onRead: (String) -> Unit,
+    onDetails: () -> Unit = {},
+    onFollow: (() -> Unit)? = null,
 ) {
     val p = LocalSpace.current
     val o = info.obj
@@ -253,6 +255,8 @@ fun SelectedCard(
         DetailSwitch(moreDetail, onMoreDetail)
         if (moreDetail) MoreDetail(info)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            SecondaryButton("All about it", onClick = onDetails)
+            if (onFollow != null) SecondaryButton("Follow in space", onClick = onFollow)
             SecondaryButton("Save to my journal", onClick = onSave)
             val next = (info.pass as? PassInfo.Ready)?.track?.pass
             if (next != null) SecondaryButton("Save the next pass") { onSavePass(next) }

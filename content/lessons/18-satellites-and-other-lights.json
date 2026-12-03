@@ -49,7 +49,7 @@
       "title": "Sort the clues",
       "simple": "Here are five sky clues. Put each clue with the light it most likely belongs to.",
       "detail": "Each clue points to the most likely answer, not a certain one. Scientists look for several clues together.",
-      "illustration": { "id": "sky-lights", "state": "all", "description": "Five labelled sky lights: star, planet, plane, meteor and satellite, each with an empty box for clues." },
+      "illustration": { "id": "sky-lights", "state": "all", "description": "Five labelled sky lights: star, planet, plane, meteor and satellite." },
       "interaction": {
         "type": "sort",
         "instructions": "Choose a clue, then choose the light it most likely belongs to. Each clue tells you why when you place it.",
@@ -86,7 +86,7 @@
       "title": "A real example: the space station",
       "simple": "The space station is a bright satellite. It looks like a dot of light moving smoothly across the sky. It has no blinking beacon lights like a plane. You can see it without a telescope.",
       "detail": "Because it is bright, people sometimes mix it up with a plane or a planet. Clues together make a better guess: it moves much faster than a planet, it has no coloured lights, and it may fade away into Earth's shadow. The app's predicted path for your observing city adds one more clue.",
-      "illustration": { "id": "sky-lights", "state": "satellite", "description": "A bright steady dot crossing the sky in a smooth line, with a label: the space station." },
+      "illustration": { "id": "sky-lights", "state": "station", "description": "A bright steady dot crossing the sky in a smooth line, with a label: the space station." },
       "example": { "text": "Open the International Space Station in the app. Its predicted path shows where to look, as a guide, not a guarantee.", "objectId": 25544, "sources": ["nasa-spot-the-station-faq", "nasa-skywatching"] },
       "glossary": ["satellite", "earth-shadow"]
     },

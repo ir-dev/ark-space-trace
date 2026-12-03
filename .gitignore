@@ -463,3 +463,5 @@ orbit-core/tools/reference/sgp4-cpp/
 orbit-core/tools/reference/.venv/
 .venv/
 .DS_Store
+# Agent worktrees made by Claude Code (temporary copies of this repository).
+.claude/worktrees/

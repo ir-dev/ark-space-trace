@@ -255,14 +255,14 @@ object Illustrations {
         "ground-link" to setOf("idle", "command", "telemetry", "data", "blocked", "relay"),
         "nav-signals" to setOf("one", "two", "three", "four"),
         "earth-sensing" to setOf("optical-day", "optical-night", "infrared", "radar"),
-        "reaction-wheel" to setOf("still", "wheel-spins", "body-turns", "panels-to-sun", "panels-away"),
+        "reaction-wheel" to setOf("still", "wheel-spins", "body-turns", "panels-to-sun", "panels-away", "telescope"),
         "space-station" to setOf("free-fall", "inside-air", "outside-vacuum"),
         "visibility-sky" to setOf("visible", "in-shadow", "daytime", "below-horizon"),
         "distance-diagram" to setOf("overhead", "low-angle", "horizon"),
         "debris-types" to setOf("all", "active", "inactive", "rocket-body", "fragments", "too-small"),
         "clean-space" to setOf("drag", "controlled-reentry", "graveyard", "left-in-orbit"),
         "how-we-know" to setOf("observe", "catalogue", "predict", "uncertain"),
-        "sky-lights" to setOf("all", "star", "planet", "aircraft", "meteor", "satellite"),
+        "sky-lights" to setOf("all", "star", "planet", "aircraft", "meteor", "satellite", "station"),
     )
 
     fun isKnown(id: String, state: String?): Boolean =

@@ -1,6 +1,7 @@
 package ark.spacetrace.app.sync
 
 import android.content.Context
+import android.util.Log
 import androidx.work.Constraints
 import androidx.work.CoroutineWorker
 import androidx.work.ExistingPeriodicWorkPolicy
@@ -12,6 +13,7 @@ import ark.spacetrace.app.BuildConfig
 import ark.spacetrace.app.container
 import ark.spacetrace.app.data.UpdatePolicy
 import ark.spacetrace.catalog.SnapshotUpdater
+import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -36,8 +38,14 @@ class SnapshotSyncWorker(context: Context, params: WorkerParameters) : Coroutine
 object SnapshotSync {
     private const val NAME = "catalog-refresh"
 
+    /**
+     * Scheduling is best effort: if WorkManager cannot be reached (it is not initialised, for
+     * example under a JVM test runner), the failure is logged and the app carries on with the data
+     * it has. Starting the app must never depend on background refresh (brief §2).
+     */
     fun applyPolicyAsync(context: Context) {
-        CoroutineScope(SupervisorJob() + Dispatchers.Default).launch {
+        val logOnly = CoroutineExceptionHandler { _, e -> Log.w("ArkSync", "could not apply the refresh policy", e) }
+        CoroutineScope(SupervisorJob() + Dispatchers.Default + logOnly).launch {
             val policy = context.container.settings.settings.first().updatePolicy
             apply(context, policy)
         }

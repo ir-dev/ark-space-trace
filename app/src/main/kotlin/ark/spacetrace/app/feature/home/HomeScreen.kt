@@ -60,6 +60,7 @@ import ark.spacetrace.app.data.DataMode
 import ark.spacetrace.app.data.Settings
 import ark.spacetrace.app.feature.sky.SkyWords
 import ark.spacetrace.app.ui.LocalReducedMotion
+import ark.spacetrace.app.feature.journal.Badges
 import ark.spacetrace.app.ui.components.ActivityTile
 import ark.spacetrace.app.ui.components.ArkIcons
 import ark.spacetrace.app.ui.components.ArkScreen
@@ -104,6 +105,8 @@ fun HomeScreen(settings: Settings, actions: HomeActions) {
     val catalog by c.catalog.state.collectAsState()
     val loadError by c.catalog.loadError.collectAsState()
     val progress by c.journalDb.dao().progress().collectAsState(initial = emptyList())
+    val journalEntries by c.journalDb.dao().entries().collectAsState(initial = emptyList())
+    val favourites by c.journalDb.dao().favourites().collectAsState(initial = emptyList())
     val lessons by produceState(emptyList<Lesson>()) { value = runCatching { c.content.load().lessons.sortedBy { it.order } }.getOrDefault(emptyList()) }
     val cityState by produceState<ark.spacetrace.app.data.City?>(null, settings.cityId) { value = c.cityRepo().byId(settings.cityId) }
     val city = cityState
@@ -159,7 +162,11 @@ fun HomeScreen(settings: Settings, actions: HomeActions) {
         ExploreCard(onClick = actions.explore)
         TwoUp(
             first = { m -> ActivityTile("How do satellites work?", "Short lessons, labs and words", p.accent4, ArkIcons.satellite, m, onClick = actions.learn) },
-            second = { m -> ActivityTile("My journal", "What you explored and saved", p.accent, ArkIcons.journal, m, onClick = actions.journal) },
+            second = { m ->
+                val earned = Badges.compute(journalEntries, progress, favourites, lessons.size).count { it.earned }
+                val badgeLine = if (earned > 0) " · $earned ${if (earned == 1) "badge" else "badges"}" else ""
+                ActivityTile("My journal", "What you explored and saved$badgeLine", p.accent, ArkIcons.journal, m, onClick = actions.journal)
+            },
         )
         FindBar(onClick = actions.search)
 

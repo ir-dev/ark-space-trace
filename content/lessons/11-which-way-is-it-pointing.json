@@ -69,7 +69,7 @@
       "title": "The spin-the-wheel trick",
       "simple": "A reaction wheel is a heavy wheel inside a spacecraft. When the wheel spins one way, the spacecraft turns the other way. Slow the wheel, and the spacecraft turns back. It runs on electricity, not fuel.",
       "detail": "Engineers say the wheel and the spacecraft trade angular momentum. Spacecraft often carry three or more wheels, set in different directions. Over time the wheels can build up extra spin. Small thrusters, or on Hubble magnetic rods, unload it. Not every spacecraft uses reaction wheels: some steer with small thrusters, and some spin as a whole to stay steady.",
-      "illustration": { "id": "reaction-wheel", "state": "body-turns", "description": "The wheel inside the satellite has a curved arrow going clockwise. A bigger curved arrow around the satellite goes the other way, anticlockwise." },
+      "illustration": { "id": "reaction-wheel", "state": "body-turns", "description": "Two pictures of the same cartoon satellite. In the first, the wheel inside speeds up and the satellite turns the other way. In the second, the wheel slows down and the satellite turns back." },
       "glossary": ["reaction-wheel", "attitude-control", "propulsion"]
     },
     {
@@ -78,7 +78,7 @@
       "title": "A real example: Hubble",
       "simple": "The Hubble Space Telescope turns using four reaction wheels. Each one is a bit smaller than a car tyre. Hubble turns slowly and carefully. At its fastest, it moves about as quickly as a clock's minute hand.",
       "detail": "Hubble uses no rocket fuel to turn, because exhaust could dirty its view. Its computer changes the wheel speeds to point anywhere in the sky. Magnetic rods push against Earth's magnetic field to help slow the wheels when needed.",
-      "illustration": { "id": "reaction-wheel", "state": "wheel-spins", "description": "A long telescope-shaped satellite with a wheel spinning inside it and a slow curved arrow showing the telescope turning." },
+      "illustration": { "id": "reaction-wheel", "state": "telescope", "description": "A long telescope-shaped satellite with a wheel spinning inside it and a slow curved arrow showing the telescope turning." },
       "example": { "text": "Open the Hubble Space Telescope in the app. The app shows where Hubble is predicted to be, not which way it is pointing.", "objectId": 20580, "sources": ["nasa-hubble-pointing-control"] },
       "glossary": ["reaction-wheel"]
     },
