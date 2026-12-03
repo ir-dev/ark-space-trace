@@ -466,3 +466,4 @@ orbit-core/tools/reference/.venv/
 # Agent worktrees made by Claude Code (temporary copies of this repository).
 .claude/worktrees/
 logos/
+AGENTS.md
