@@ -100,7 +100,7 @@ public sealed class SettingsTests
     {
         // appsettings.json is where an admin looks for the keys; it must say what the code does when a key is absent.
         var config = new ConfigurationBuilder()
-            .AddJsonFile(Path.Combine(Repo.Root, "catalog-server", "src", "ArkSpaceTrace.CatalogServer", "appsettings.json"))
+            .AddJsonFile(Path.Combine(Repo.Root, "src", "ArkSpaceTrace.CatalogServer", "appsettings.json"))
             .Build();
         var server = config.GetSection(ServerOptions.Section).Get<ServerOptions>()!;
         var catalog = config.GetSection(CatalogOptions.Section).Get<CatalogOptions>()!;

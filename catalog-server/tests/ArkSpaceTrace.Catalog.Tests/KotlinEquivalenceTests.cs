@@ -4,10 +4,11 @@ using ArkSpaceTrace.Catalog;
 namespace ArkSpaceTrace.Catalog.Tests;
 
 /// <summary>
-/// The C# port against the Kotlin job. android-app/content/demo was written by the Kotlin job from the sample
+/// The C# port against the Kotlin job. Fixtures/kotlin-demo was written by the Kotlin job from the sample
 /// CSVs with `build --kind demo --id demo-20261202T1640Z --generated-at 2026-12-02T16:45:00Z
-/// --retrieved-at 2026-12-02T16:40:00Z` (that command reproduces it byte for byte). Building the same here must
-/// give the same bytes. tools/compare-with-kotlin.sh runs the Kotlin job itself as well.
+/// --retrieved-at 2026-12-02T16:40:00Z` (that command reproduces it byte for byte); it is the demo the app
+/// bundles. Building the same here must give the same bytes. tools/compare-with-kotlin.sh runs the Kotlin job
+/// itself as well, when the Android project is at hand.
 /// </summary>
 public sealed class KotlinEquivalenceTests
 {
@@ -21,8 +22,8 @@ public sealed class KotlinEquivalenceTests
     [Fact]
     public void Unpacked_payload_is_byte_identical_to_the_Kotlin_job()
     {
-        var kotlinManifest = SnapshotJson.DecodeManifest(File.ReadAllBytes(Path.Combine(Repo.DemoSnapshot, "manifest.json")));
-        var kotlinJson = Gzip.Decompress(File.ReadAllBytes(Path.Combine(Repo.DemoSnapshot, kotlinManifest.Payload.Path)));
+        var kotlinManifest = SnapshotJson.DecodeManifest(File.ReadAllBytes(Path.Combine(Repo.KotlinDemo, "manifest.json")));
+        var kotlinJson = Gzip.Decompress(File.ReadAllBytes(Path.Combine(Repo.KotlinDemo, kotlinManifest.Payload.Path)));
         var (manifest, payload) = BuildDemo();
         var json = Gzip.Decompress(payload);
 
@@ -35,7 +36,7 @@ public sealed class KotlinEquivalenceTests
     [Fact]
     public void Manifest_and_gzip_are_byte_identical_with_classic_zlib()
     {
-        var kotlinManifestBytes = File.ReadAllBytes(Path.Combine(Repo.DemoSnapshot, "manifest.json"));
+        var kotlinManifestBytes = File.ReadAllBytes(Path.Combine(Repo.KotlinDemo, "manifest.json"));
         var kotlinManifest = SnapshotJson.DecodeManifest(kotlinManifestBytes);
         var (manifest, payload) = BuildDemo();
         var manifestBytes = SnapshotJson.EncodeManifest(manifest);
@@ -43,7 +44,7 @@ public sealed class KotlinEquivalenceTests
         if (Gzip.IsJavaCompatible)
         {
             Assert.Equal(Encoding.UTF8.GetString(kotlinManifestBytes), Encoding.UTF8.GetString(manifestBytes));
-            Assert.Equal(File.ReadAllBytes(Path.Combine(Repo.DemoSnapshot, kotlinManifest.Payload.Path)), payload);
+            Assert.Equal(File.ReadAllBytes(Path.Combine(Repo.KotlinDemo, kotlinManifest.Payload.Path)), payload);
         }
         else
         {
@@ -59,19 +60,19 @@ public sealed class KotlinEquivalenceTests
     public void Reading_and_writing_the_Kotlin_payload_gives_the_same_bytes()
     {
         // The reader and the writer agree with each other on every field the demo uses.
-        var kotlinManifest = SnapshotJson.DecodeManifest(File.ReadAllBytes(Path.Combine(Repo.DemoSnapshot, "manifest.json")));
-        var kotlinJson = Gzip.Decompress(File.ReadAllBytes(Path.Combine(Repo.DemoSnapshot, kotlinManifest.Payload.Path)));
+        var kotlinManifest = SnapshotJson.DecodeManifest(File.ReadAllBytes(Path.Combine(Repo.KotlinDemo, "manifest.json")));
+        var kotlinJson = Gzip.Decompress(File.ReadAllBytes(Path.Combine(Repo.KotlinDemo, kotlinManifest.Payload.Path)));
         var decoded = SnapshotJson.DecodePayloadJson(kotlinJson);
         Assert.Equal(kotlinJson, SnapshotJson.EncodePayloadJson(decoded));
-        Assert.Equal(File.ReadAllBytes(Path.Combine(Repo.DemoSnapshot, "manifest.json")), SnapshotJson.EncodeManifest(kotlinManifest));
+        Assert.Equal(File.ReadAllBytes(Path.Combine(Repo.KotlinDemo, "manifest.json")), SnapshotJson.EncodeManifest(kotlinManifest));
     }
 
     [Fact]
     public void The_bundled_demo_passes_the_validator()
     {
-        var manifest = SnapshotJson.DecodeManifest(File.ReadAllBytes(Path.Combine(Repo.DemoSnapshot, "manifest.json")));
+        var manifest = SnapshotJson.DecodeManifest(File.ReadAllBytes(Path.Combine(Repo.KotlinDemo, "manifest.json")));
         SnapshotValidator.CheckManifest(manifest, appVersionCode: 1);
-        var payload = SnapshotValidator.CheckPayload(manifest, File.ReadAllBytes(Path.Combine(Repo.DemoSnapshot, manifest.Payload.Path)));
+        var payload = SnapshotValidator.CheckPayload(manifest, File.ReadAllBytes(Path.Combine(Repo.KotlinDemo, manifest.Payload.Path)));
         Assert.Equal(980, payload.Objects.Count);
     }
 

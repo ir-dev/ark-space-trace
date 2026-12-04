@@ -5,24 +5,25 @@ namespace ArkSpaceTrace.Catalog.Tests;
 
 internal static class Repo
 {
-    /// <summary>The repository root: the folder that holds both android-app/ and catalog-server/.</summary>
+    /// <summary>The server's own folder, catalog-server/: everything the tests read is inside it.</summary>
     public static string Root { get; } = FindRoot();
 
-    public static string SampleInput => Path.Combine(Root, "android-app", "tools", "catalog-ingestion", "sample-input", "celestrak-2026-12-02T1640Z");
+    /// <summary>The sample CelesTrak CSVs (sample-input/, also what the Development environment serves).</summary>
+    public static string SampleInput => Path.Combine(Root, "sample-input", "celestrak-2026-12-02T1640Z");
 
-    /// <summary>The demo snapshot bundled in the app, built by the Kotlin job from <see cref="SampleInput"/>.</summary>
-    public static string DemoSnapshot => Path.Combine(Root, "android-app", "content", "demo");
+    /// <summary>The Kotlin job's demo snapshot, built from <see cref="SampleInput"/> and frozen as a fixture.</summary>
+    public static string KotlinDemo => Path.Combine(Root, "tests", "ArkSpaceTrace.Catalog.Tests", "Fixtures", "kotlin-demo");
 
     private static string FindRoot()
     {
         for (var dir = new DirectoryInfo(AppContext.BaseDirectory); dir is not null; dir = dir.Parent)
         {
-            if (Directory.Exists(Path.Combine(dir.FullName, "android-app")) && Directory.Exists(Path.Combine(dir.FullName, "catalog-server")))
+            if (File.Exists(Path.Combine(dir.FullName, "ArkSpaceTrace.CatalogServer.sln")))
             {
                 return dir.FullName;
             }
         }
-        throw new InvalidOperationException("These tests run inside the ark-space-trace repository (android-app/ beside catalog-server/).");
+        throw new InvalidOperationException("The tests run from a build inside catalog-server/ (the folder of ArkSpaceTrace.CatalogServer.sln).");
     }
 
     /// <summary>The sample CSVs as the Kotlin job's `build` reads them, all with one retrieval time.</summary>

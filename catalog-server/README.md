@@ -9,9 +9,14 @@ One ASP.NET Core app, so one host, for everything the Android app links to or do
   [CelesTrak](https://celestrak.org) and builds a catalogue snapshot from it. It checks the snapshot, then
   serves it where the app looks for updates. A public status page at `/catalog` shows what is being served.
 
-It is a C# port of the Kotlin ingestion job in `android-app/tools/catalog-ingestion` (fetcher, CSV parser,
-merger, snapshot builder, validator, publisher). It writes **the same bytes** as that job: the app accepts its
-snapshots unchanged, and `tools/compare-with-kotlin.sh` proves it.
+It is a C# port of the Kotlin ingestion job in the Android project (fetcher, CSV parser, merger, snapshot
+builder, validator, publisher). It writes **the same bytes** as that job, so the app accepts its snapshots
+unchanged. The tests prove it against a frozen copy of the Kotlin job's output.
+
+**It stands on its own.** Everything needed to build, test, run, publish and deploy it is in this folder,
+`catalog-server/`: copy it anywhere and `dotnet test` passes and `dotnet run` serves a catalogue. Nothing here
+reads from the Android project. The only tool that uses the Android project is
+`tools/compare-with-kotlin.sh`, an optional cross-check, and it has to be told where that project is.
 
 ```
 CelesTrak ──(polite fetch, state on disk)──▶ work/raw/*.csv ──▶ build + validate ──▶ public/  ──▶ GET /catalog/…
@@ -29,10 +34,14 @@ catalog-server/
   src/ArkSpaceTrace.Catalog.Cli/      ark-catalog: the twin of the Kotlin job's `build` command
   src/ArkSpaceTrace.CatalogServer/    ASP.NET Core MVC: background refresh, /catalog endpoints, status page
     wwwroot/                          the website: index.html, privacy.html, support.html, assets/, video/
+  sample-input/                       a fixed sample of CelesTrak CSVs (SOURCE.md): the Development source and
+                                      the tests' input
   tests/ArkSpaceTrace.Catalog.Tests/  xUnit; files only, never the network
-  tools/compare-with-kotlin.sh        runs the Kotlin job and the C# CLI on the same CSVs and compares
-  tools/site/                         makes the website's pictures, the Play screenshots and the video (README
-                                      there); its captures, and youtube/ (the YouTube text and thumbnail).
+    Fixtures/kotlin-demo/             the Kotlin job's demo snapshot, frozen: what the port must match
+  tools/compare-with-kotlin.sh        optional: runs the Kotlin job and the C# CLI on the same CSVs and compares
+  tools/site/                         makes the website's pictures and video, and on request the Play
+                                      screenshots (README there); its captures, brand/ (copies of the app's
+                                      fonts and art) and youtube/ (the YouTube text and thumbnail).
                                       Not published and not served.
 ```
 
@@ -48,7 +57,7 @@ dotnet run --project src/ArkSpaceTrace.CatalogServer --launch-profile http
 ```
 
 In Development (`appsettings.Development.json`) the source is the folder of sample CSVs in
-`android-app/tools/catalog-ingestion/sample-input/`, so **nothing goes to the network**. The first snapshot is
+[`sample-input/`](sample-input/celestrak-2026-12-02T1640Z/SOURCE.md), so **nothing goes to the network**. The first snapshot is
 built 2 s after start-up. The data folder is logged at start-up. Unless `Catalog:DataPath` says otherwise, it
 lives in your user's local application data folder, outside the repository.
 
@@ -58,19 +67,33 @@ state is kept in the data folder, so restarting does not download again.
 
 ```sh
 dotnet build -warnaserror        # warnings are errors (Directory.Build.props)
-dotnet test                      # 141 tests, no network
-tools/compare-with-kotlin.sh     # Kotlin job vs C# port, byte for byte (KEEP=1 keeps the outputs)
+dotnet test                      # 141 tests, no network, nothing outside catalog-server/
 
 # The CLI, with the Kotlin job's options:
 dotnet run --project src/ArkSpaceTrace.Catalog.Cli -- build \
-  --input ../android-app/tools/catalog-ingestion/sample-input/celestrak-2026-12-02T1640Z \
+  --input sample-input/celestrak-2026-12-02T1640Z \
   --out /tmp/demo --kind demo --id demo-20261202T1640Z \
   --generated-at 2026-12-02T16:45:00Z --retrieved-at 2026-12-02T16:40:00Z
 ```
 
+### Checking against the Kotlin job
+
+`dotnet test` compares the port with the Kotlin job's demo output, frozen in
+`tests/ArkSpaceTrace.Catalog.Tests/Fixtures/kotlin-demo/`. When the Kotlin job itself changes, run the
+cross-check, which builds and runs that job too (it needs the Android project and a JDK):
+
+```sh
+ANDROID_APP=../android-app tools/compare-with-kotlin.sh   # KEEP=1 keeps the outputs
+```
+
+It compares both tools' demo and production snapshots byte for byte. It also checks that the frozen fixture
+and `sample-input/` still match the Kotlin job's output and the Android project's copy of the CSVs, and says
+what to copy if they do not. Without `ANDROID_APP` it looks for `../android-app` beside this folder, and stops
+with exit code 2 if there is none.
+
 ## Pointing the app at it
 
-Put these lines in `android-app/gradle.properties` (or pass them with `-P`), then build the release. All three
+Put these lines in the Android project's `gradle.properties` (or pass them with `-P`), then build the release. All three
 are the same host:
 
 ```

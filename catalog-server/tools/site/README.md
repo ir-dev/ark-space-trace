@@ -8,26 +8,30 @@ published and not served.
 
 | Path | What it is |
 |---|---|
-| `make_site_assets.py` | Every picture the website and the Play listing use, from the captures |
+| `make_site_assets.py` | Every picture the website uses, from the captures; with `--play-screenshots`, the Play listing's too |
 | `make_video.py` | The one-minute introduction video, its poster and the YouTube thumbnail |
 | `artkit.py` | Drawing helpers and colours both scripts share (the app's theme, a drawn phone, starry space) |
 | `emulator.py` | Drives the app on the Android emulator, to take new captures and recordings |
 | `captures/` | 14 screenshots of the release build (tracked): the source of every picture |
+| `brand/` | Copies of the app's fonts (with their licences), brand art, Play feature graphic and icon ([README](brand/README.md)) |
 | `clips/`, `work/` | Screen recordings for the video and render scratch (gitignored) |
 | `youtube/` | `youtube.txt` (title, description, tags and settings to paste into YouTube) and the 1280 x 720 thumbnail |
 
 ## Making the pictures and the video again
 
-Needs Python 3 with Pillow, numpy and fontTools, plus ffmpeg for the video. Run from the repository root:
+Needs Python 3 with Pillow, numpy and fontTools, plus ffmpeg for the video. Everything they read is inside
+`catalog-server/`. Run from the repository root:
 
 ```sh
-python3 catalog-server/tools/site/make_site_assets.py   # wwwroot/assets/img, wwwroot/assets/fonts, android-app/store/screenshots
+python3 catalog-server/tools/site/make_site_assets.py   # wwwroot/assets/img, wwwroot/assets/fonts
+python3 catalog-server/tools/site/make_site_assets.py --play-screenshots android-app/store/screenshots
 python3 catalog-server/tools/site/make_video.py         # wwwroot/video/*.mp4 and poster, youtube/youtube-thumbnail.jpg
 ```
 
-`make_site_assets.py` draws everything from `captures/` and the brand art in
-`android-app/app/src/main/res/`. It also writes the eight Google Play screenshots (1080 x 1920) to
-`android-app/store/screenshots/`. `make_video.py` also needs the screen recordings in `clips/`, which are
+`make_site_assets.py` draws everything from `captures/` and the fonts and art in `brand/`. With
+`--play-screenshots DIR` it also writes the eight Google Play screenshots (1080 x 1920) to `DIR`. They belong
+to the Android project (`store/screenshots/`), so they are written only when you ask. When the app's art
+changes, copy the new files into `brand/` first. `make_video.py` also needs the screen recordings in `clips/`, which are
 gitignored (16 MB), so record them again first (below). The music is made from sine tones in the script, so
 nothing in the video needs a licence.
 
@@ -52,7 +56,7 @@ emu tap "Explore now"
 emu tap "Let's start" && emu capture 03-city
 # ... and so on: `texts` lists what is on screen, `tap` presses it, `wait` waits for the next screen.
 emu demo off
-python3 catalog-server/tools/site/make_site_assets.py
+python3 catalog-server/tools/site/make_site_assets.py --play-screenshots android-app/store/screenshots
 ```
 
 Keep the capture names below. The page and the scripts refer to them, and a missing one stops the

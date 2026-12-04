@@ -84,7 +84,8 @@ were not seen there.
    build screen on the emulator in a drawn phone with a one-line caption. Play takes 2 to 8 phone
    screenshots, PNG or JPEG, each side 320 to 3840 px, with the long side at most twice the short one.
    They show demo data and the class demo city, and no child's personal data. To change them, see
-   `../catalog-server/tools/site/README.md`, "Making the pictures and the video again".
+   `../catalog-server/tools/site/README.md`, "Making the pictures and the video again": the script writes
+   them only when given `--play-screenshots android-app/store/screenshots`.
    The store graphics in `store/` meet the size rules: the feature graphic is 1024 × 500, 24-bit, no
    alpha; the icon is 512 × 512, 200 KB, but RGB without alpha while Google asks for a 32-bit PNG. If
    Play Console refuses it, export it again with an alpha channel.

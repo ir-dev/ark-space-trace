@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Makes every picture the site and the Play listing use, from the captures in catalog-server/tools/site/captures/.
 
-    python3 catalog-server/tools/site/make_site_assets.py
+    python3 catalog-server/tools/site/make_site_assets.py                    # the website's pictures and fonts
+    python3 catalog-server/tools/site/make_site_assets.py --play-screenshots DIR   # and the Play screenshots
 
 In the server's web root, wwwroot = catalog-server/src/ArkSpaceTrace.CatalogServer/wwwroot:
   wwwroot/assets/img/screens/<capture>.webp     each capture in a drawn phone, for the page
@@ -9,13 +10,15 @@ In the server's web root, wwwroot = catalog-server/src/ArkSpaceTrace.CatalogServ
   wwwroot/assets/img/brand-hero.webp, brand-lockup.webp, feature-graphic.webp, og-image.png
   wwwroot/assets/img/favicon-32.png, icon-192.png, apple-touch-icon.png
   wwwroot/assets/fonts/fredoka.woff, nunito.woff  the app's fonts, Latin subset (SIL OFL 1.1)
-And for Google Play:
-  android-app/store/screenshots/phone-1..8.png  1080 x 1920 phone screenshots for Google Play
+With --play-screenshots DIR, also for Google Play (in the Android project, DIR is store/screenshots):
+  DIR/phone-1..8.png                            1080 x 1920 phone screenshots for Google Play
 
 The captures are 1080 x 2400 screenshots of the release build on the Android emulator (demo data,
 London as the class demo city), with the status bar's notification icon painted out. To take new
-ones, see catalog-server/tools/site/README.md, "New screenshots". Needs Pillow, numpy and fontTools.
+ones, see catalog-server/tools/site/README.md, "New screenshots". Fonts and brand art come from brand/.
+Needs Pillow, numpy and fontTools.
 """
+import argparse
 import os
 import shutil
 
@@ -27,7 +30,6 @@ import artkit as k
 IMG = os.path.join(k.SITE, "assets", "img")
 SCREENS = os.path.join(IMG, "screens")
 FONTS = os.path.join(k.SITE, "assets", "fonts")
-STORE_SHOTS = os.path.join(k.ANDROID, "store", "screenshots")
 
 # Google Play: 2 to 8 phone screenshots; each side 320-3840 px; the long side at most twice the short.
 STORE = [
@@ -72,9 +74,9 @@ def hero():
 def brand_and_icons():
     save_webp(k.brand("hero"), os.path.join(IMG, "brand-hero.webp"), quality=90)
     save_webp(k.brand("lockup"), os.path.join(IMG, "brand-lockup.webp"), quality=92)
-    feature = Image.open(os.path.join(k.ANDROID, "store", "feature-graphic-1024x500.png")).convert("RGB")
+    feature = Image.open(os.path.join(k.BRAND, "feature-graphic-1024x500.png")).convert("RGB")
     save_webp(feature, os.path.join(IMG, "feature-graphic.webp"), quality=88)
-    icon = Image.open(os.path.join(k.ANDROID, "store", "play-icon-512.png")).convert("RGBA")
+    icon = Image.open(os.path.join(k.BRAND, "play-icon-512.png")).convert("RGBA")
     for size, name in ((32, "favicon-32.png"), (192, "icon-192.png"), (180, "apple-touch-icon.png")):
         icon.resize((size, size), Image.LANCZOS).save(os.path.join(IMG, name), optimize=True)
     # Link preview (1200 x 630): the badge, the crew and one line.
@@ -89,8 +91,8 @@ def brand_and_icons():
     og.convert("RGB").save(os.path.join(IMG, "og-image.png"), optimize=True)
 
 
-def store_screenshots():
-    os.makedirs(STORE_SHOTS, exist_ok=True)
+def store_screenshots(out_dir):
+    os.makedirs(out_dir, exist_ok=True)
     title_f, sub_f = k.font("display", 74, "SemiBold"), k.font("text", 42, "SemiBold")
     for i, (name, title, sub) in enumerate(STORE, 1):
         canvas = k.space(1080, 1920, seed=100 + i)
@@ -100,7 +102,7 @@ def store_screenshots():
         ph = k.phone(k.capture(name), 680)
         pad = round(680 * 0.14)  # artkit.phone's shadow margin
         canvas.alpha_composite(ph, ((1080 - ph.width) // 2, y + 44 - pad))
-        canvas.convert("RGB").save(os.path.join(STORE_SHOTS, f"phone-{i}.png"), optimize=True)
+        canvas.convert("RGB").save(os.path.join(out_dir, f"phone-{i}.png"), optimize=True)
 
 
 def fonts():
@@ -110,23 +112,30 @@ def fonts():
         opts = subset.Options()
         opts.flavor = "woff"
         opts.layout_features = ["*"]
-        f = subset.load_font(os.path.join(k.RES, "font", name + ".ttf"), opts)
+        f = subset.load_font(os.path.join(k.BRAND, name + ".ttf"), opts)
         s = subset.Subsetter(opts)
         s.populate(unicodes=subset.parse_unicodes(unicodes))
         s.subset(f)
         subset.save_font(f, os.path.join(FONTS, name + ".woff"), opts)
     for lic in ("Fredoka-OFL.txt", "Nunito-OFL.txt"):
-        shutil.copy(os.path.join(k.ANDROID, "docs", "licences", lic), os.path.join(FONTS, lic))
+        shutil.copy(os.path.join(k.BRAND, lic), os.path.join(FONTS, lic))
 
 
 if __name__ == "__main__":
+    ap = argparse.ArgumentParser(description="Makes the website's pictures and fonts, and optionally the Play screenshots.")
+    ap.add_argument("--play-screenshots", metavar="DIR",
+                    help="also write the eight Google Play screenshots there (the Android project's store/screenshots)")
+    args = ap.parse_args()
     screens()
     hero()
     brand_and_icons()
-    store_screenshots()
     fonts()
-    for root in (IMG, FONTS, STORE_SHOTS):
+    roots = [IMG, FONTS]
+    if args.play_screenshots:
+        store_screenshots(os.path.abspath(args.play_screenshots))
+        roots.append(os.path.abspath(args.play_screenshots))
+    for root in roots:
         for dirpath, _, files in os.walk(root):
             for f in sorted(files):
                 p = os.path.join(dirpath, f)
-                print(f"{os.path.getsize(p) // 1024:6d} KB  {os.path.relpath(p, k.REPO)}")
+                print(f"{os.path.getsize(p) // 1024:6d} KB  {os.path.relpath(p)}")

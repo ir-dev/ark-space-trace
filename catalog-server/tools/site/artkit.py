@@ -1,9 +1,8 @@
 """Shared drawing helpers for the site, Play store and video pictures, in the app's own look.
 
-Colours are the app's day theme (android-app/app/src/main/kotlin/ark/spacetrace/app/ui/theme/Theme.kt),
-fonts are the app's Fredoka and Nunito (SIL Open Font License, android-app/docs/licences/), and the
-artwork is the app's own (android-app/app/src/main/res/drawable-nodpi/brand_*.webp). The phone frame is
-drawn here: a plain rounded phone, not any maker's device.
+Colours are the app's day theme, written out below. Fonts (Fredoka and Nunito, SIL Open Font License) and
+artwork are copies of the app's own, kept in brand/ beside this file (brand/README.md), so the scripts need
+nothing outside catalog-server/. The phone frame is drawn here: a plain rounded phone, not any maker's device.
 """
 import os
 import random
@@ -15,9 +14,7 @@ TOOLS = os.path.dirname(os.path.abspath(__file__))                   # catalog-s
 SERVER = os.path.dirname(os.path.dirname(TOOLS))                      # catalog-server
 SITE = os.path.join(SERVER, "src", "ArkSpaceTrace.CatalogServer", "wwwroot")  # the website the server hosts
 YOUTUBE = os.path.join(TOOLS, "youtube")                              # what goes to YouTube, not the web
-REPO = os.path.dirname(SERVER)
-ANDROID = os.path.join(REPO, "android-app")
-RES = os.path.join(ANDROID, "app", "src", "main", "res")
+BRAND = os.path.join(TOOLS, "brand")                                 # the app's fonts and art (copies)
 CAPTURES = os.path.join(TOOLS, "captures")
 
 BG = (11, 22, 48)
@@ -37,7 +34,7 @@ NEBULA_B = (15, 90, 115)
 
 def font(kind, size, weight="Bold"):
     """kind: "display" (Fredoka) or "text" (Nunito); weight: a named instance of the variable font."""
-    f = ImageFont.truetype(os.path.join(RES, "font", "fredoka.ttf" if kind == "display" else "nunito.ttf"), size)
+    f = ImageFont.truetype(os.path.join(BRAND, "fredoka.ttf" if kind == "display" else "nunito.ttf"), size)
     names = [n.decode() if isinstance(n, bytes) else n for n in f.get_variation_names()]
     if weight in names:
         f.set_variation_by_name(weight)
@@ -50,7 +47,7 @@ def capture(name):
 
 def brand(name):
     """brand("hero") is the crew over Earth, brand("lockup") the ARK'S SPACE-TRACE badge (both RGBA)."""
-    return Image.open(os.path.join(RES, "drawable-nodpi", f"brand_{name}.webp")).convert("RGBA")
+    return Image.open(os.path.join(BRAND, f"brand_{name}.webp")).convert("RGBA")
 
 
 def space(w, h, seed=7, stars=None, nebula=True):

@@ -1,21 +1,33 @@
 #!/usr/bin/env bash
-# Runs the Kotlin ingestion job (android-app/tools/catalog-ingestion) and the C# port (ark-catalog) on the same
-# sample CSVs, and compares what they write: manifest.json, the .json.gz payload, and the unpacked payload JSON.
-# No network: both read local files only.
+# Optional cross-check against the Kotlin original. Runs the Kotlin ingestion job (in the Android project,
+# tools/catalog-ingestion) and the C# port (ark-catalog) on the same sample CSVs, and compares what they write:
+# manifest.json, the .json.gz payload, and the unpacked payload JSON. No network: both read local files only.
 #
-#   catalog-server/tools/compare-with-kotlin.sh            # sample input bundled in the repo
-#   INPUT=/path/to/csvs catalog-server/tools/compare-with-kotlin.sh
+# The server does not need this to build, test or run: `dotnet test` already compares the port with the
+# Kotlin job's frozen output (tests/.../Fixtures/kotlin-demo). Run this when the Kotlin job changes.
+#
+#   ANDROID_APP=/path/to/android-app catalog-server/tools/compare-with-kotlin.sh
+#   catalog-server/tools/compare-with-kotlin.sh             # finds ../android-app beside catalog-server/
+#   INPUT=/path/to/csvs ...                                 # other CSVs (default: catalog-server/sample-input)
 #   KEEP=1 ...                                              # keep the output folders for inspection
 #
 # Exit 0 when the outputs are byte-identical (or, without the system's classic zlib, identical apart from the
-# compressed bytes and the three manifest fields derived from them). Exit 1 on any other difference.
+# compressed bytes and the three manifest fields derived from them). Exit 1 on any other difference, 2 when
+# the Android project cannot be found.
 set -euo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SERVER="$(cd "$HERE/.." && pwd)"
-ROOT="$(cd "$SERVER/.." && pwd)"
-ANDROID="$ROOT/android-app"
-INPUT="${INPUT:-$ANDROID/tools/catalog-ingestion/sample-input/celestrak-2026-12-02T1640Z}"
+SAMPLE="$SERVER/sample-input/celestrak-2026-12-02T1640Z"
+FIXTURE="$SERVER/tests/ArkSpaceTrace.Catalog.Tests/Fixtures/kotlin-demo"
+ANDROID="${ANDROID_APP:-$SERVER/../android-app}"
+if [[ ! -f "$ANDROID/tools/catalog-ingestion/build.gradle.kts" ]]; then
+  echo "The Kotlin ingestion job was not found in $ANDROID." >&2
+  echo "Set ANDROID_APP to the Android project's folder (the one with gradlew and tools/catalog-ingestion)." >&2
+  exit 2
+fi
+ANDROID="$(cd "$ANDROID" && pwd)"
+INPUT="${INPUT:-$SAMPLE}"
 KOTLIN="$ANDROID/tools/catalog-ingestion/build/install/catalog-ingestion/bin/catalog-ingestion"
 CLI_PROJECT="$SERVER/src/ArkSpaceTrace.Catalog.Cli/ArkSpaceTrace.Catalog.Cli.csproj"
 CLI_DLL="$SERVER/src/ArkSpaceTrace.Catalog.Cli/bin/Release/net10.0/ark-catalog.dll"
@@ -80,13 +92,24 @@ compare() {
 compare demo -- --kind demo --id demo-20261202T1640Z --generated-at 2026-12-02T16:45:00Z --retrieved-at 2026-12-02T16:40:00Z
 compare production -- --kind production --generated-at 2026-12-03T06:00:00Z --retrieved-at 2026-12-03T05:58:00Z
 
-# The demo the app ships (android-app/content/demo) came from this same command, so it must match too.
-if [[ "$INPUT" == "$ANDROID/tools/catalog-ingestion/sample-input/celestrak-2026-12-02T1640Z" ]]; then
-  if diff -rq "$WORK/demo/kotlin" "$ANDROID/content/demo" >/dev/null; then
-    echo "== android-app/content/demo: identical to the Kotlin job's demo output"
+# The frozen fixture the tests use, and the two copies of the sample CSVs, must still be what the Kotlin job has.
+if [[ "$INPUT" == "$SAMPLE" ]]; then
+  if diff -rq "$WORK/demo/kotlin" "$FIXTURE" -x README.md >/dev/null; then
+    echo "== tests/.../Fixtures/kotlin-demo: identical to the Kotlin job's demo output"
   else
-    echo "== android-app/content/demo: differs from the Kotlin job's demo output (regenerated since?)"
-    diff -rq "$WORK/demo/kotlin" "$ANDROID/content/demo" || true
+    echo "== tests/.../Fixtures/kotlin-demo: differs from the Kotlin job's demo output; copy the new output there"
+    diff -rq "$WORK/demo/kotlin" "$FIXTURE" -x README.md || true
+    FAILED=1
+  fi
+fi
+ANDROID_SAMPLE="$ANDROID/tools/catalog-ingestion/sample-input/celestrak-2026-12-02T1640Z"
+if [[ -d "$ANDROID_SAMPLE" ]]; then
+  if diff -rq "$ANDROID_SAMPLE" "$SAMPLE" -x SOURCE.md >/dev/null; then
+    echo "== sample-input: the same CSVs as the Android project's copy"
+  else
+    echo "== sample-input: differs from the Android project's copy ($ANDROID_SAMPLE)"
+    diff -rq "$ANDROID_SAMPLE" "$SAMPLE" -x SOURCE.md || true
+    FAILED=1
   fi
 fi
 
