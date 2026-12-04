@@ -58,7 +58,7 @@ state is kept in the data folder, so restarting does not download again.
 
 ```sh
 dotnet build -warnaserror        # warnings are errors (Directory.Build.props)
-dotnet test                      # 111 tests, no network
+dotnet test                      # 141 tests, no network
 tools/compare-with-kotlin.sh     # Kotlin job vs C# port, byte for byte (KEEP=1 keeps the outputs)
 
 # The CLI, with the Kotlin job's options:
@@ -87,18 +87,23 @@ Leave the value empty and the app runs on its bundled demo catalogue.
 
 | Method | Path | Answer |
 |---|---|---|
-| GET, HEAD | `/catalog/manifest.json` | `200` `application/json`, `Cache-Control: public, max-age=300`, `ETag`, `Last-Modified`, `Content-Length`. Before the first snapshot: `503`, `no-store`, `Retry-After: 600`. |
+| GET, HEAD | `/catalog/manifest.json` | `200` `application/json`, `Cache-Control: public, max-age=300` (`Server:Cache:ManifestMaxAgeSeconds`), `ETag`, `Last-Modified`, `Content-Length`. Before the first snapshot: `503`, `no-store`, `Retry-After: 600` (`Server:Cache:NotReadyRetryAfterSeconds`). |
 | GET, HEAD | `/catalog/catalog-<16 hex>.json.gz` | `200` `application/gzip`, `Cache-Control: public, max-age=31536000, immutable`, `ETag`, `Content-Length`, **no** `Content-Encoding`. The current payload and the previous ones kept. Any other name: `404`. |
-| GET | `/healthz` | `200` `{"status":"ok","snapshot":"<id>"\|null}`, `no-store`. Healthy while the process runs, even before the first snapshot. |
-| GET | `/catalog` | Status page: the snapshot served (id, build time, counts, sources), the last refresh, the last fetch of every CelesTrak file, credits. `no-store`, `noindex`. |
+| GET | `/healthz` (`Server:HealthCheckPath`) | `200` `{"status":"ok","snapshot":"<id>"\|null}`, `no-store`. Healthy while the process runs, even before the first snapshot. |
+| GET | `/catalog` | Status page: the snapshot served (id, build time, counts, sources), the last refresh, the last fetch of every CelesTrak file, the configuration in use and any problems with it, credits. `no-store`, `noindex`. `404` with `Server:StatusPage:Enabled=false`. |
 | GET, HEAD | `/`, `/index.html`, `/privacy.html`, `/support.html` | The website's pages, `text/html`, `Cache-Control: no-cache` (revalidated with `ETag` / `Last-Modified` on every visit). |
-| GET, HEAD | `/assets/…`, `/video/…`, `/css/…` | The website's stylesheet, fonts, pictures and video, `Cache-Control: public, max-age=86400`. The video answers byte ranges (`206`), which browsers need to play it. |
+| GET, HEAD | `/assets/…`, `/video/…`, `/css/…` | The website's stylesheet, fonts, pictures and video, `Cache-Control: public, max-age=86400` (`Server:Cache:WebsiteAssetsMaxAgeSeconds`). The video answers byte ranges (`206`), which browsers need to play it. |
 
 Payload names carry the first 16 hex digits of their SHA-256, so a name never changes meaning and can be cached
 for a year. Conditional requests (`If-None-Match`) get `304`. Nothing else is served: the data folder's
 `work/` is never reachable over HTTP, and neither is anything outside `wwwroot/`. Every response sends
 `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, `X-Frame-Options: DENY` and
-`Content-Security-Policy: default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'`.
+`Content-Security-Policy: default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'`
+(all adjustable under `Server:Headers`).
+
+The `/catalog` endpoints are open to anyone, on purpose: the data are public, a key built into the app could
+be read out of it, and per-device checks would break the promise that every device sends the same request.
+With `Server:RateLimit:Enabled`, too many requests from one address in a window get `429` with `Retry-After`.
 
 ## The website
 
@@ -136,18 +141,38 @@ Once the host name is known:
 
 ## Configuration
 
-Section `Catalog` in `appsettings.json`. On App Service, set the same keys as app settings with `__` for `:`,
-for example `Catalog__RefreshIntervalMinutes=360`. None has to be set.
+Two sections: `Catalog` (what is fetched, built and kept) and `Server` (how the site answers HTTP). No key has to
+be set. Where to set them, later sources winning:
+
+1. `appsettings.json`: the shipped defaults, every key listed. **A deploy replaces it**, so do not edit it on
+   the server.
+2. `appsettings.Local.json` beside the server's files: **the admin's file**. The publish output never contains
+   it (the project excludes it), so a deploy leaves it alone. Only the keys you change, for example:
+   ```json
+   { "Catalog": { "DataPath": "C:\\Inetpub\\vhosts\\example.org\\private\\catalog" },
+     "Server":  { "KeepAlive": { "Url": "https://example.org/healthz" } } }
+   ```
+3. Environment variables, with `__` for `:`: `Catalog__RefreshIntervalMinutes=360`. App Service app settings are
+   environment variables. On IIS they can go in `web.config` (`<environmentVariables>`), but a deploy
+   replaces that file too.
+4. The command line: `--Catalog:Source=celestrak`.
+
+Settings are read at start-up: restart the site (recycle the application pool) after a change. A value out of
+range is not fatal. The server uses the nearest allowed value, logs a warning, and lists the problem in the
+Configuration section of the status page, with the values in use and the data folder. Turn that section off
+with `Server:StatusPage:ShowDiagnostics=false` once the site runs, if you would rather not show it.
+
+### `Catalog`
 
 | Key | Default | Meaning |
 |---|---|---|
 | `Enabled` | `true` | Runs the background refresh. |
-| `DataPath` | *(empty)* | The data folder. Empty: `/home/data/ark-space-trace-catalog` on App Service (detected by `WEBSITE_SITE_NAME`), otherwise `<local app data>/ark-space-trace-catalog`. A relative path is taken from the content root. |
+| `DataPath` | *(empty)* | The data folder. A relative path is taken from the content root; `%VARIABLES%` are expanded. Used exactly as given: if it cannot be written, the status page says so (no other folder is used instead). Empty: the first place the server can write to, of App Service storage, local application data, `App_Data`, the temporary folder (see [The data folder](#the-data-folder)). |
 | `Source` | `celestrak` | `celestrak`, or `folder`: local `gp-<group>.csv` / `satcat-<group>.csv`, never the network. |
 | `SourceFolder` | *(empty)* | The folder for `Source=folder`. A new snapshot is built when a file there is newer than the one served. |
 | `RefreshIntervalMinutes` | `360` | Time between runs (at least 5). Each run downloads only the files that are due (see the intervals below). |
 | `StartDelaySeconds` | `20` | Wait after start-up before the first run. |
-| `KeepPayloads` | `3` | Payload files kept, so a device that read the previous manifest can still download its payload. |
+| `KeepPayloads` | `3` | Payload files kept, the current one included, so a device that read the previous manifest can still download its payload. Keep at least 2. |
 | `MinRecordFractionOfPrevious` | `0.5` | A snapshot with fewer records than this fraction of the previous one is refused. |
 | `MaxBadRowFraction` | `0.01` | A CSV with more unreadable rows than this is refused. |
 | `MinAppVersionCode` | `1` | Written into each manifest: the oldest app `versionCode` allowed to install it. |
@@ -157,7 +182,28 @@ for example `Catalog__RefreshIntervalMinutes=360`. None has to be set.
 | `CelesTrak:UserAgent` | `ArkSpaceTrace-catalog-server/1.0` | Generic. Do not put personal details here. |
 | `CelesTrak:MaxBytesPerFile` | `62914560` | Size cap per download (60 MiB). |
 | `CelesTrak:StartJitterSeconds` | `60` | Random wait before a run's first request. |
+| `CelesTrak:TimeoutSeconds` | `180` | Time allowed for one download (10 to 1800). |
 | `CelesTrak:GpUrlTemplate`, `SatcatUrlTemplate` | CelesTrak `gp.php` / `satcat/records.php` with `FORMAT=csv` | `{group}` is replaced. |
+
+### `Server`
+
+| Key | Default | Meaning |
+|---|---|---|
+| `HealthCheckPath` | `/healthz` | The health endpoint, for App Service health checks, uptime monitors and the keep-alive. Empty: none. Must start with `/` and not be under `/catalog`. |
+| `Headers:ContentSecurityPolicy` | the policy above | Sent on every response; empty sends none. The website needs nothing more than the default. |
+| `Headers:HstsMaxAgeSeconds` | `0` | `Strict-Transport-Security: max-age=<n>` on HTTPS answers; `0` sends none. Turn it on once HTTPS works for good (for example `31536000`); browsers then refuse plain HTTP to this host for that long. |
+| `Headers:RemoveServerHeader` | `true` | Drops Kestrel's `Server: Kestrel`. IIS adds its own; see [IIS and Plesk](#iis-and-plesk). |
+| `Headers:Custom:<name>` | *(none)* | Extra headers, such as `Headers:Custom:Permissions-Policy=camera=()`. An empty value removes `X-Frame-Options`, `Referrer-Policy` or `X-Content-Type-Options`. Headers the server sets per response (`Cache-Control`, `Content-*`, `ETag`, `Retry-After`, …) cannot be set here. |
+| `Cache:ManifestMaxAgeSeconds` | `300` | How long devices and proxies may reuse `manifest.json` (0 to 86400). Devices ask once a day, so short is free. |
+| `Cache:NotReadyRetryAfterSeconds` | `600` | `Retry-After` on the `503` before the first snapshot. |
+| `Cache:WebsiteAssetsMaxAgeSeconds` | `86400` | The website's pictures, fonts, stylesheets and video. Pages are always revalidated, and payloads are always cached for a year (their names change with their content). |
+| `StatusPage:Enabled` | `true` | Serves the status page at `/catalog`; off answers `404` there. The app's files are not affected. |
+| `StatusPage:ShowDiagnostics` | `true` | Shows the configuration in use, the data folder and the text of errors, which can name folders on the server. Off: errors read "Details are in the server log". |
+| `KeepAlive:Url` | *(empty: off)* | An address of this site the server requests on a timer, normally `https://<host>/healthz`. Keeps hosts that stop idle sites (IIS, Plesk) from stopping the background refresh. |
+| `KeepAlive:IntervalMinutes` | `10` | Minutes between those requests; stay below the host's idle time-out (IIS: 20). |
+| `RateLimit:Enabled` | `false` | Limits requests to `/catalog` (the app's files and the status page) per client address; over the limit, `429` with `Retry-After`. The website and the health endpoint are never limited. Leave it off behind a CDN or proxy: every request would carry the proxy's address. |
+| `RateLimit:PermitLimit` | `30` | Requests per address in one window. A device makes two a day. |
+| `RateLimit:WindowSeconds` | `60` | The window. |
 
 ## The data folder
 
@@ -172,6 +218,20 @@ for example `Catalog__RefreshIntervalMinutes=360`. None has to be set.
     raw/satcat-<group>.csv
     .lock                         held during a fetch, so two runs never overlap
 ```
+
+With `Catalog:DataPath` empty, the server takes the first of these it can create and write a file in, and the
+status page says which one it took and why it passed over the others:
+
+1. On App Service: `/home/data/ark-space-trace-catalog` (persistent, shared by instances).
+2. `<local application data>/ark-space-trace-catalog` of the account the server runs as. Under IIS without a
+   loaded user profile this is the system profile, which the application pool cannot write, so it is passed over.
+3. `App_Data/ark-space-trace-catalog` beside the server's files. IIS never serves `App_Data`, and the server only
+   serves `wwwroot/` and `/catalog`. A deploy that deletes extra files on the server deletes this too: the next
+   run then fetches again (CelesTrak's intervals restart, so the first fetch may wait for the `403` back-off).
+4. The temporary folder: works, but the system may empty it, so the status page lists it as a problem.
+
+For a lasting setup, set `Catalog:DataPath` to a folder outside the site's files that the server's account can
+write to.
 
 A snapshot is built and checked in memory first (manifest rules, gzip, SHA-256, every object and source). The
 publisher then writes the payload under a temporary name, flushes it, renames it and reads it back. Only then
@@ -200,7 +260,10 @@ For the privacy policy, exactly:
   analytics. They load nothing from other sites (the CSP forbids it). The website has no scripts, and the
   video plays from this server, so no YouTube or other embed sees visitors. The app's download requests get
   no cookie either. This is what the privacy policy's "This website" section says; keep the two in step.
-- **Outbound:** only HTTPS GETs to CelesTrak, with the generic user agent above.
+- **Rate limiting** (`Server:RateLimit`, off by default) counts requests per client address in memory. The
+  address is a counter key for one window and is never written or logged.
+- **Outbound:** only HTTPS GETs to CelesTrak, with the generic user agent above, and, if
+  `Server:KeepAlive:Url` is set, a GET to that address of this site on a timer.
 - **Not covered by this code:** App Service's own HTTP logs, Application Insights, Front Door or a CDN record
   client IPs if you enable them. They are off unless you turn them on. Leave them off, or name them in the
   privacy policy.
@@ -251,6 +314,35 @@ are predictions from these data, not live tracking.”*
   you add Front Door or a CDN.
 - App settings are optional (see [Configuration](#configuration)). The app lines are then those in
   [Pointing the app at it](#pointing-the-app-at-it).
+
+## IIS and Plesk
+
+The same publish output runs under IIS (Windows, including Plesk). The project's `web.config` goes with it;
+`dotnet publish` fills in how IIS starts the app.
+
+- **Data folder.** IIS application pools usually run without a loaded user profile, so the local application
+  data folder is the system profile, which they cannot write. The server then falls back to `App_Data` beside
+  its files (see [The data folder](#the-data-folder)). Better: create a folder outside the site's files (in
+  Plesk, the domain's `private` folder), give the site's account write access, and set `Catalog:DataPath` to it
+  in `appsettings.Local.json`.
+- **Idle shutdown.** IIS stops a site after 20 minutes without requests, and the background refresh stops with
+  it. In the application pool, set *Idle Time-out* to `0` and *Start Mode* to `AlwaysRunning` (in Plesk:
+  Dedicated IIS Application Pool, if the plan offers it). Where you cannot, set `Server:KeepAlive:Url` to
+  `https://<host>/healthz`; the server then requests itself every 10 minutes. An outside uptime monitor on the
+  same address does the same. Each restart runs a refresh after `StartDelaySeconds`, and CelesTrak's intervals
+  still hold, so restarts never cause extra downloads.
+- **Settings.** Put them in `appsettings.Local.json` beside the server's files (Plesk: File Manager). A deploy
+  replaces `appsettings.json` and `web.config`, not this file. Recycle the pool after a change.
+- **Headers.** `web.config` removes `X-Powered-By` and Plesk's `X-Powered-By-Plesk`. IIS still sends
+  `Server: Microsoft-IIS/10.0`. On IIS 10 version 1709 or later (Windows Server 2019 and later), add
+  `<security><requestFiltering removeServerHeader="true" /></security>` inside `<system.webServer>`. Older IIS
+  refuses the attribute with error 500.19, so it is not there by default.
+- **HTTPS.** Bind a certificate (Plesk: Let's Encrypt) and redirect HTTP to HTTPS in the hosting settings. The
+  app refuses `http://`.
+- **Logs.** IIS keeps no console output. The status page shows the last refresh, any configuration problem and,
+  with diagnostics on, the error text. For start-up failures, set `stdoutLogEnabled="true"` in `web.config`
+  for a moment and read `logs\stdout_*.log`.
+- **Gzip.** Windows has no system `libz`, so payloads are compressed by .NET's `GZipStream` (see below).
 
 ## Differences from the Kotlin job
 

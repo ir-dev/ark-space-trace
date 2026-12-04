@@ -49,6 +49,12 @@ public sealed class IngestOptions
 
     /// <summary>Random delay before the first request, so runs do not all start at the top of the hour.</summary>
     public int StartJitterSeconds { get; set; } = 60;
+
+    /// <summary>Time allowed for one download (the server's HTTP client; the Kotlin job has its own).</summary>
+    public int TimeoutSeconds { get; set; } = 180;
+
+    /// <summary><see cref="TimeoutSeconds"/>, kept between 10 seconds and 30 minutes.</summary>
+    public int EffectiveTimeoutSeconds => Math.Clamp(TimeoutSeconds, 10, 1800);
 }
 
 public sealed class ResourceState

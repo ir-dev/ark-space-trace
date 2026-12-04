@@ -471,3 +471,7 @@ AGENTS.md
 !catalog-server/tools/site/captures/
 catalog-server/tools/site/clips/
 catalog-server/tools/site/work/
+# Catalog server: the admin's own settings on a server (appsettings.Local.json, never published) and the
+# fallback data folder the server may create beside its files.
+catalog-server/src/ArkSpaceTrace.CatalogServer/appsettings.Local.json
+catalog-server/src/ArkSpaceTrace.CatalogServer/App_Data/

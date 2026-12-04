@@ -172,11 +172,11 @@ public sealed class CatalogRefreshService(
             logger.LogInformation("Background refresh is off (Catalog:Enabled = false).");
             return;
         }
-        var interval = TimeSpan.FromMinutes(Math.Max(5, o.RefreshIntervalMinutes));
-        status.NextRunAt = time.GetUtcNow().AddSeconds(o.StartDelaySeconds);
+        var interval = TimeSpan.FromMinutes(o.EffectiveRefreshIntervalMinutes);
+        status.NextRunAt = time.GetUtcNow().AddSeconds(o.EffectiveStartDelaySeconds);
         try
         {
-            await Task.Delay(TimeSpan.FromSeconds(Math.Max(0, o.StartDelaySeconds)), time, stoppingToken);
+            await Task.Delay(TimeSpan.FromSeconds(o.EffectiveStartDelaySeconds), time, stoppingToken);
             while (!stoppingToken.IsCancellationRequested)
             {
                 await refresher.RunOnceAsync(stoppingToken);

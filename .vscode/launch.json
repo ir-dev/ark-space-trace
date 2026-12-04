@@ -1,0 +1,28 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      // F5: the catalog server, which also serves the website (wwwroot). Same settings as the "http"
+      // launch profile: Development, so the catalogue is built from the sample CSVs, never CelesTrak.
+      "name": "Catalog server (website + /catalog)",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build catalog-server",
+      "program": "${workspaceFolder}/catalog-server/src/ArkSpaceTrace.CatalogServer/bin/Debug/net10.0/ArkSpaceTrace.CatalogServer.dll",
+      "args": [],
+      // The content root: wwwroot and the relative SourceFolder in appsettings.Development.json resolve from here.
+      "cwd": "${workspaceFolder}/catalog-server/src/ArkSpaceTrace.CatalogServer",
+      "env": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "ASPNETCORE_URLS": "http://localhost:5080"
+      },
+      "serverReadyAction": {
+        "action": "openExternally",
+        "pattern": "\\bNow listening on:\\s+(https?://\\S+)",
+        "uriFormat": "%s"
+      },
+      "console": "internalConsole",
+      "stopAtEntry": false
+    }
+  ]
+}

@@ -15,7 +15,7 @@
     <h2>Snapshot being served</h2>
     @if (m is null)
     {
-        <p class="warn">No snapshot is being served yet. @Model.LoadProblem</p>
+        <p class="warn">No snapshot is being served yet. @Model.Detail(Model.LoadProblem)</p>
     }
     else
     {
@@ -38,7 +38,7 @@
         </dl>
         @if (Model.LoadProblem is not null)
         {
-            <p class="warn">A newer file on disk was not taken: @Model.LoadProblem</p>
+            <p class="warn">A newer file on disk was not taken. @Model.Detail(Model.LoadProblem)</p>
         }
     }
     <p>App endpoint: <code>@CatalogEndpoints.BasePath/manifest.json</code>, then the payload it names.
@@ -49,16 +49,16 @@
     <h2>Refresh</h2>
     <dl>
         <dt>Source</dt><dd>@Model.SourceDescription</dd>
-        <dt>Last run</dt><dd>@StatusViewModel.When(Model.Refresh.LastFinishedAt): <strong>@(Model.Refresh.Outcome ?? "none yet")</strong>@(Model.Refresh.Message is null ? "" : ". " + Model.Refresh.Message)</dd>
+        <dt>Last run</dt><dd>@StatusViewModel.When(Model.Refresh.LastFinishedAt): <strong>@(Model.Refresh.Outcome ?? "none yet")</strong>@(Model.Refresh.Message is null ? "" : ". " + Model.RefreshMessage)</dd>
         <dt>Next run</dt><dd>@(Model.Options.Enabled ? StatusViewModel.When(Model.Refresh.NextRunAt) : "background refresh is off")</dd>
-        <dt>Every</dt><dd>@Model.Options.RefreshIntervalMinutes minutes; each CelesTrak file at most once per @Model.Options.CelesTrak.GpMinIntervalMinutes minutes (orbits) or @Model.Options.CelesTrak.SatcatMinIntervalMinutes minutes (catalogue)</dd>
+        <dt>Every</dt><dd>@Model.Options.EffectiveRefreshIntervalMinutes minutes; each CelesTrak file at most once per @Model.Options.CelesTrak.GpMinIntervalMinutes minutes (orbits) or @Model.Options.CelesTrak.SatcatMinIntervalMinutes minutes (catalogue)</dd>
         <dt>Compression</dt><dd>@Model.Compressor</dd>
     </dl>
     @if (Model.Fetch is { } f)
     {
         @if (f.NeedsHuman is not null)
         {
-            <p class="warn">Fetching is stopped until a person looks: @f.NeedsHuman. Clear <code>needsHuman</code> in <code>work/state.json</code> in the data folder once it is fixed.</p>
+            <p class="warn">Fetching is stopped until a person looks: @Model.Detail(f.NeedsHuman) Clear <code>needsHuman</code> in <code>work/state.json</code> in the data folder once it is fixed.</p>
         }
         @if (f.BlockedUntil is not null)
         {
@@ -76,9 +76,42 @@
     }
     else if (Model.FetchProblem is not null)
     {
-        <p class="warn">The fetch state could not be read: @Model.FetchProblem</p>
+        <p class="warn">The fetch state could not be read. @Model.Detail(Model.FetchProblem)</p>
     }
 </section>
+
+@if (Model.ShowDiagnostics)
+{
+    var srv = Model.Server;
+    var folder = Model.DataFolder;
+    <section>
+        <h2>Configuration</h2>
+        @foreach (var problem in Model.Report.Problems)
+        {
+            <p class="warn">@problem</p>
+        }
+        @foreach (var note in Model.Report.Notes)
+        {
+            <p class="small">@note</p>
+        }
+        <dl>
+            <dt>Host</dt><dd>@Model.HostDescription, environment <code>@Model.Report.EnvironmentName</code></dd>
+            <dt>Data folder</dt><dd><code>@folder.Path</code> (@folder.How)</dd>
+            <dt>Settings file</dt><dd><code>@Model.Report.LocalSettingsPath</code>: @(Model.Report.LocalSettingsInUse ? "in use" : "not there (optional)")</dd>
+            <dt>Background refresh</dt><dd>@(Model.Options.Enabled ? $"on, first run {Model.Options.EffectiveStartDelaySeconds} s after start-up" : "off")</dd>
+            <dt>Payloads kept</dt><dd>@Model.Options.KeepPayloads; oldest app allowed: versionCode @Model.Options.MinAppVersionCode</dd>
+            <dt>Caching</dt><dd>manifest @StatusViewModel.Seconds(srv.Cache.EffectiveManifestMaxAgeSeconds); website assets @StatusViewModel.Seconds(srv.Cache.EffectiveWebsiteAssetsMaxAgeSeconds); retry after @StatusViewModel.Seconds(srv.Cache.EffectiveNotReadyRetryAfterSeconds) before the first snapshot</dd>
+            <dt>Health check</dt><dd>@if (srv.EffectiveHealthCheckPath is { } health) { <code>@health</code> } else { <text>off</text> }</dd>
+            <dt>Keep-alive</dt><dd class="@(Model.KeepAliveFailing ? "warn" : "")">@Model.KeepAliveSummary</dd>
+            <dt>Rate limit</dt><dd>@(srv.RateLimit.Enabled ? $"{srv.RateLimit.EffectivePermitLimit} requests per {StatusViewModel.Seconds(srv.RateLimit.EffectiveWindowSeconds)} per client address, on {CatalogEndpoints.BasePath}" : "off")</dd>
+            <dt>HSTS</dt><dd>@(srv.Headers.EffectiveHstsMaxAgeSeconds > 0 ? $"max-age={srv.Headers.EffectiveHstsMaxAgeSeconds}" : "off")</dd>
+            <dt>Security policy</dt><dd>@if (srv.Headers.EffectiveContentSecurityPolicy is { } policy) { <code>@policy</code> } else { <text>none sent</text> }</dd>
+        </dl>
+        <p class="small">To change a setting, put it in <code>@SiteConfiguration.LocalFileName</code> beside the server's files (no deploy
+            overwrites it) or set it as an environment variable, such as <code>Catalog__RefreshIntervalMinutes=360</code>, then restart the
+            site. README.md, "Configuration", lists every key. <code>Server:StatusPage:ShowDiagnostics=false</code> hides this section.</p>
+    </section>
+}
 
 <section>
     <h2>Credits</h2>

@@ -12,6 +12,9 @@ public sealed record CurrentSnapshot(SnapshotManifest Manifest, byte[] ManifestB
 /// </summary>
 public sealed class SnapshotHost(CatalogPaths paths, ILogger<SnapshotHost> logger)
 {
+    /// <summary>The load problem before anything was ever published: says nothing about the server, so always shown.</summary>
+    public const string NothingPublished = "No snapshot has been published yet.";
+
     private CurrentSnapshot? _current;
 
     public CurrentSnapshot? Current => Volatile.Read(ref _current);
@@ -41,7 +44,7 @@ public sealed class SnapshotHost(CatalogPaths paths, ILogger<SnapshotHost> logge
         var manifestPath = Path.Combine(paths.Public, SnapshotPublisher.ManifestName);
         if (!File.Exists(manifestPath))
         {
-            LastLoadProblem = "No snapshot has been published yet.";
+            LastLoadProblem = NothingPublished;
             return false;
         }
         try

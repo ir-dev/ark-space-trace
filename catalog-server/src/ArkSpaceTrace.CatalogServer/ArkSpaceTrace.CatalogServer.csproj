@@ -5,4 +5,11 @@
   <ItemGroup>
     <ProjectReference Include="..\ArkSpaceTrace.Catalog\ArkSpaceTrace.Catalog.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <!-- The admin's own settings on the server: never published, so a deploy cannot overwrite them. -->
+    <Content Update="appsettings.Local.json" CopyToOutputDirectory="Never" CopyToPublishDirectory="Never" />
+    <!-- The fallback data folder (README.md, "The data folder"), if a local run ever created one. -->
+    <Content Remove="App_Data\**" />
+    <None Remove="App_Data\**" />
+  </ItemGroup>
 </Project>
