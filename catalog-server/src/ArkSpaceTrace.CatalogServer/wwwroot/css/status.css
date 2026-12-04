@@ -1,4 +1,5 @@
-/* Status page. Night sky with a warm accent, like the app. */
+/* The catalogue status page (/catalog). Night sky with a warm accent, like the app.
+   The website's own stylesheet is assets/css/site.css. */
 :root { color-scheme: dark; --bg: #0b1433; --panel: #131f4a; --ink: #eef2ff; --muted: #b7c2e8; --accent: #ffc94d; --warn: #ffb4a2; }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
@@ -19,3 +20,4 @@ th { color: var(--muted); font-weight: 600; }
 .warn { color: var(--warn); }
 .small { color: var(--muted); font-size: 0.9rem; }
 @media (max-width: 600px) { dl { grid-template-columns: 1fr; } dt { margin-top: 8px; } }
+a { color: var(--accent); }

@@ -559,3 +559,9 @@ images made from the new `logos/` folder.
 - Still the owner's: hosting the site and the catalogue server, setting `ark.privacyUrl`,
   `ark.supportUrl` and `ark.snapshotBaseUrl` and rebuilding, the YouTube upload, and the Play Console
   forms.
+- Later the same day, the website moved into the server so that one host serves everything: the pages,
+  `assets/` and `video/` are in `catalog-server/src/ArkSpaceTrace.CatalogServer/wwwroot/` (landing page at
+  `/`, `/privacy.html`, `/support.html`), the status page moved from `/` to `/catalog`, and the scripts,
+  captures and YouTube kit are in `catalog-server/tools/site/`. The CSP gained `font-src` and
+  `media-src 'self'`; 19 website tests were added (111 in all). `site/` no longer exists. The app's three
+  addresses (`ark.privacyUrl`, `ark.supportUrl`, `ark.snapshotBaseUrl`) are now on the same host.

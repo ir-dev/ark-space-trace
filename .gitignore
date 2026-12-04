@@ -465,8 +465,9 @@ android-app/orbit-core/tools/reference/.venv/
 .claude/worktrees/
 logos/
 AGENTS.md
-# Website (site/). The source screenshots are tracked so the assets can be rebuilt; the Android
-# rule "captures/" above would otherwise hide them. Screen recordings and render scratch are not.
-!site/tools/captures/
-site/tools/clips/
-site/tools/work/
+# Website tools (catalog-server/tools/site/; the site itself is the server's wwwroot). The source
+# screenshots are tracked so the pictures can be rebuilt; the Android rule "captures/" above would
+# otherwise hide them. Screen recordings and render scratch are not.
+!catalog-server/tools/site/captures/
+catalog-server/tools/site/clips/
+catalog-server/tools/site/work/

@@ -1,9 +1,13 @@
-# Ark Space Trace catalogue server
+# Ark Space Trace server: website and catalogue
 
-The server behind the app's catalogue updates. On a schedule it downloads satellite orbital data from
-[CelesTrak](https://celestrak.org) and builds a catalogue snapshot from it. It checks the snapshot, then serves
-it at `https://<host>/catalog/`, where the app looks for updates. A small public status page at `/` shows what
-is being served.
+One ASP.NET Core app, so one host, for everything the Android app links to or downloads:
+
+- **The website** at `/`: the landing page, the privacy policy (`/privacy.html`) and the help page
+  (`/support.html`), with their pictures, fonts and the introduction video. They are static files in
+  `wwwroot/` (see [The website](#the-website)).
+- **The catalogue** at `/catalog/`. On a schedule the server downloads satellite orbital data from
+  [CelesTrak](https://celestrak.org) and builds a catalogue snapshot from it. It checks the snapshot, then
+  serves it where the app looks for updates. A public status page at `/catalog` shows what is being served.
 
 It is a C# port of the Kotlin ingestion job in `android-app/tools/catalog-ingestion` (fetcher, CSV parser,
 merger, snapshot builder, validator, publisher). It writes **the same bytes** as that job: the app accepts its
@@ -24,8 +28,12 @@ catalog-server/
                                       SnapshotPublisher, Fetcher, kotlinx-identical JSON and JVM-identical gzip
   src/ArkSpaceTrace.Catalog.Cli/      ark-catalog: the twin of the Kotlin job's `build` command
   src/ArkSpaceTrace.CatalogServer/    ASP.NET Core MVC: background refresh, /catalog endpoints, status page
+    wwwroot/                          the website: index.html, privacy.html, support.html, assets/, video/
   tests/ArkSpaceTrace.Catalog.Tests/  xUnit; files only, never the network
   tools/compare-with-kotlin.sh        runs the Kotlin job and the C# CLI on the same CSVs and compares
+  tools/site/                         makes the website's pictures, the Play screenshots and the video (README
+                                      there); its captures, and youtube/ (the YouTube text and thumbnail).
+                                      Not published and not served.
 ```
 
 ## Run it locally
@@ -35,7 +43,8 @@ Needs the .NET 10 SDK.
 ```sh
 cd catalog-server
 dotnet run --project src/ArkSpaceTrace.CatalogServer --launch-profile http
-# open http://localhost:5080/   and   http://localhost:5080/catalog/manifest.json
+# the website: http://localhost:5080/   status: http://localhost:5080/catalog
+# what the app reads: http://localhost:5080/catalog/manifest.json
 ```
 
 In Development (`appsettings.Development.json`) the source is the folder of sample CSVs in
@@ -49,7 +58,7 @@ state is kept in the data folder, so restarting does not download again.
 
 ```sh
 dotnet build -warnaserror        # warnings are errors (Directory.Build.props)
-dotnet test                      # 92 tests, no network
+dotnet test                      # 111 tests, no network
 tools/compare-with-kotlin.sh     # Kotlin job vs C# port, byte for byte (KEEP=1 keeps the outputs)
 
 # The CLI, with the Kotlin job's options:
@@ -61,10 +70,13 @@ dotnet run --project src/ArkSpaceTrace.Catalog.Cli -- build \
 
 ## Pointing the app at it
 
-Put this line in `android-app/gradle.properties` (or pass it with `-P`), then build the release:
+Put these lines in `android-app/gradle.properties` (or pass them with `-P`), then build the release. All three
+are the same host:
 
 ```
 ark.snapshotBaseUrl=https://<host>/catalog
+ark.privacyUrl=https://<host>/privacy.html
+ark.supportUrl=https://<host>/support.html
 ```
 
 The app checks for an update once a day. It fetches `<base>/manifest.json`, then `<base>/<payload.path>`, over
@@ -78,13 +90,49 @@ Leave the value empty and the app runs on its bundled demo catalogue.
 | GET, HEAD | `/catalog/manifest.json` | `200` `application/json`, `Cache-Control: public, max-age=300`, `ETag`, `Last-Modified`, `Content-Length`. Before the first snapshot: `503`, `no-store`, `Retry-After: 600`. |
 | GET, HEAD | `/catalog/catalog-<16 hex>.json.gz` | `200` `application/gzip`, `Cache-Control: public, max-age=31536000, immutable`, `ETag`, `Content-Length`, **no** `Content-Encoding`. The current payload and the previous ones kept. Any other name: `404`. |
 | GET | `/healthz` | `200` `{"status":"ok","snapshot":"<id>"\|null}`, `no-store`. Healthy while the process runs, even before the first snapshot. |
-| GET | `/` | Status page: the snapshot served (id, build time, counts, sources), the last refresh, the last fetch of every CelesTrak file, credits. |
+| GET | `/catalog` | Status page: the snapshot served (id, build time, counts, sources), the last refresh, the last fetch of every CelesTrak file, credits. `no-store`, `noindex`. |
+| GET, HEAD | `/`, `/index.html`, `/privacy.html`, `/support.html` | The website's pages, `text/html`, `Cache-Control: no-cache` (revalidated with `ETag` / `Last-Modified` on every visit). |
+| GET, HEAD | `/assets/…`, `/video/…`, `/css/…` | The website's stylesheet, fonts, pictures and video, `Cache-Control: public, max-age=86400`. The video answers byte ranges (`206`), which browsers need to play it. |
 
 Payload names carry the first 16 hex digits of their SHA-256, so a name never changes meaning and can be cached
 for a year. Conditional requests (`If-None-Match`) get `304`. Nothing else is served: the data folder's
-`work/` is never reachable over HTTP. Every response sends `X-Content-Type-Options: nosniff`,
-`Referrer-Policy: no-referrer`, `X-Frame-Options: DENY` and
-`Content-Security-Policy: default-src 'none'; style-src 'self'; img-src 'self'; …`.
+`work/` is never reachable over HTTP, and neither is anything outside `wwwroot/`. Every response sends
+`X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, `X-Frame-Options: DENY` and
+`Content-Security-Policy: default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'`.
+
+## The website
+
+Plain HTML and one stylesheet in `src/ArkSpaceTrace.CatalogServer/wwwroot/`, served as they are by the static
+file middleware, with no build step and no Razor:
+
+| Path | What it is |
+|---|---|
+| `index.html` | Landing page: what the app does, the video, families and privacy, FAQ |
+| `privacy.html` | Privacy policy. Google Play needs its URL, and the app links to it from the grown-ups' area |
+| `support.html` | Help and contact. The app links to it from the grown-ups' area |
+| `assets/css/site.css` | The website's stylesheet, in the app's colours (`css/status.css` is the status page's) |
+| `assets/fonts/` | Fredoka and Nunito, the app's fonts, as a Latin subset (SIL OFL 1.1, licences beside them) |
+| `assets/img/` | Phone screenshots, the hero picture, brand art, social preview image, icons |
+| `video/` | The one-minute introduction (1920 x 1080, 7 MB) and its poster; the same file goes to YouTube |
+
+To change the words, edit the HTML. The pictures and the video are made by the scripts in
+[`tools/site/`](tools/site/README.md), which write straight into `wwwroot/`. Keep the security policy in
+mind: no scripts, no inline `style` attributes or `<style>` blocks, and nothing loaded from another site.
+The tests fail if a page needs any of these, or if a page links to a file that is not there.
+
+`privacy.html` and `support.html` must keep their names: the app and the Play listing link to them, and an
+installed app cannot be told about a new address.
+
+Once the host name is known:
+
+- **Social preview.** Link previews need absolute addresses. In `index.html`, change
+  `<meta property="og:image" content="assets/img/og-image.png">` to `https://<host>/assets/img/og-image.png`
+  and add `<meta property="og:url" content="https://<host>/">`.
+- **Google Play badge.** Once the app is live, replace the "Coming soon to Google Play" badge in `index.html`
+  (and the last card of the video) with the Play link. Use Google's official badge, following its badge
+  guidelines.
+- **Play Console.** App content › Privacy policy → `https://<host>/privacy.html`. Store listing › Website →
+  `https://<host>/`.
 
 ## Configuration
 
@@ -148,9 +196,10 @@ For the privacy policy, exactly:
   with the exception.
 - **Stored:** only the data folder above: public orbital data and the fetch state. Nothing about anyone who
   visits.
-- **The status page** sets no cookies and uses no session, antiforgery tokens, TempData or analytics. It
-  loads nothing from other sites (one same-origin stylesheet; the CSP forbids the rest). The app's download
-  requests get no cookie either.
+- **The website and the status page** set no cookies and use no session, antiforgery tokens, TempData or
+  analytics. They load nothing from other sites (the CSP forbids it). The website has no scripts, and the
+  video plays from this server, so no YouTube or other embed sees visitors. The app's download requests get
+  no cookie either. This is what the privacy policy's "This website" section says; keep the two in step.
 - **Outbound:** only HTTPS GETs to CelesTrak, with the generic user agent above.
 - **Not covered by this code:** App Service's own HTTP logs, Application Insights, Front Door or a CDN record
   client IPs if you enable them. They are off unless you turn them on. Leave them off, or name them in the
@@ -182,7 +231,12 @@ are predictions from these data, not live tracking.”*
 ## Azure App Service
 
 - **Linux, .NET 10.** Deploy the output of `dotnet publish src/ArkSpaceTrace.CatalogServer -c Release`, or
-  a container image of it. No Dockerfile is kept here.
+  a container image of it. No Dockerfile is kept here. The publish output includes `wwwroot/`, so the website
+  goes with every deploy. `tools/` is not part of it.
+- **One App Service for everything.** The website, the privacy policy, the help page and the catalogue all
+  come from this app. Add a custom domain and App Service's free managed certificate if you want a nicer
+  address than `<app>.azurewebsites.net`. Decide the address before the release build, because the app
+  keeps it.
 - **Always On: on.** Without it the site idles after about 20 minutes without traffic, and the background
   refresh stops with it.
 - **`/home` is persistent** across restarts, deploys and scale operations. The server detects App Service and
@@ -195,8 +249,8 @@ are predictions from these data, not live tracking.”*
 - **Nothing in front may re-encode `/catalog/*.json.gz`.** The app checks the SHA-256 of the bytes as sent. A
   proxy or CDN must not add `Content-Encoding` to them or recompress them. App Service does not; check before
   you add Front Door or a CDN.
-- App settings are optional (see [Configuration](#configuration)). The app line is then
-  `ark.snapshotBaseUrl=https://<host>/catalog`.
+- App settings are optional (see [Configuration](#configuration)). The app lines are then those in
+  [Pointing the app at it](#pointing-the-app-at-it).
 
 ## Differences from the Kotlin job
 

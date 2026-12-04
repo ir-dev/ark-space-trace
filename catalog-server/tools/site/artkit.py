@@ -11,9 +11,11 @@ import random
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
-TOOLS = os.path.dirname(os.path.abspath(__file__))
-SITE = os.path.dirname(TOOLS)
-REPO = os.path.dirname(SITE)
+TOOLS = os.path.dirname(os.path.abspath(__file__))                   # catalog-server/tools/site
+SERVER = os.path.dirname(os.path.dirname(TOOLS))                      # catalog-server
+SITE = os.path.join(SERVER, "src", "ArkSpaceTrace.CatalogServer", "wwwroot")  # the website the server hosts
+YOUTUBE = os.path.join(TOOLS, "youtube")                              # what goes to YouTube, not the web
+REPO = os.path.dirname(SERVER)
 ANDROID = os.path.join(REPO, "android-app")
 RES = os.path.join(ANDROID, "app", "src", "main", "res")
 CAPTURES = os.path.join(TOOLS, "captures")

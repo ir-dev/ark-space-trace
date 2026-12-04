@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Drives the app on an Android emulator to take the site's screenshots and screen recordings.
 
-    python3 site/tools/emulator.py <command> ...
+    python3 catalog-server/tools/site/emulator.py <command> ...
 
   start [--clear]                 open the app (--clear wipes its data first: back to the welcome screen)
   demo on | off                   a tidy status bar: 21:30, full battery, full Wi-Fi, no notifications
@@ -10,9 +10,9 @@
   wait <label> [secs]             wait until a label is on screen (default 20 s)
   swipe x1 y1 x2 y2 [ms]          drag a finger, in screen pixels (1080 x 2400 on the Pixel AVD)
   key <keycode>                   press a key, e.g. KEYCODE_BACK
-  capture <name>                  screenshot -> site/tools/captures/<name>.webp, notification icon painted out
+  capture <name>                  screenshot -> captures/<name>.webp (beside this script), notification icon painted out
   record <name> <secs>            start a screen recording (720 x 1600) and return at once, so you can drive
-  fetch <name>                    wait for that recording to end -> site/tools/clips/<name>.mp4
+  fetch <name>                    wait for that recording to end -> clips/<name>.mp4
 
 adb must be on PATH. With more than one device attached, set ANDROID_SERIAL (adb reads it itself).
 Taps and captures use `uiautomator dump`, so wait for a screen's label before capturing it, or you get a

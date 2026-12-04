@@ -1,9 +1,11 @@
 YOUTUBE UPLOAD: Ark Space Trace introduction
 =============================================
 
-File:       site/video/ark-space-trace.mp4   (1920 x 1080, 30 fps, H.264 + AAC, about 1 minute)
-Thumbnail:  site/video/youtube-thumbnail.jpg  (1280 x 720; custom thumbnails need a verified channel)
-Music:      made by site/tools/make_video.py from sine tones, so there is nothing to license or claim.
+File:       catalog-server/src/ArkSpaceTrace.CatalogServer/wwwroot/video/ark-space-trace.mp4
+            (1920 x 1080, 30 fps, H.264 + AAC, about 1 minute; the same file the website plays)
+Thumbnail:  catalog-server/tools/site/youtube/youtube-thumbnail.jpg  (1280 x 720; custom thumbnails need a
+            verified channel)
+Music:      made by catalog-server/tools/site/make_video.py from sine tones, so there is nothing to license or claim.
 
 TITLE (max 100 characters)
 Ark Space Trace: find real satellites in your sky | Android app for curious kids
@@ -38,7 +40,7 @@ SETTINGS TO CHOOSE (your decision, not set by this file)
   video are shorter, so the description deliberately has no timestamps.
 
 AFTER UPLOAD
-- The landing page plays its own copy (site/video/), so it needs no YouTube embed and sets no YouTube
-  cookies. If you would rather link to YouTube, add a plain link under the video on site/index.html.
+- The landing page plays its own copy (wwwroot/video/), so it needs no YouTube embed and sets no YouTube
+  cookies. If you would rather link to YouTube, add a plain link under the video in wwwroot/index.html.
 - On Google Play, the store listing's "Video" field takes the YouTube URL (public or unlisted, ads off,
   not age-restricted, embedding allowed).

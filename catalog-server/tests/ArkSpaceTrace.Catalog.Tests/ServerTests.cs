@@ -244,7 +244,7 @@ public sealed class EndpointTests : IDisposable
     {
         using var factory = Factory();
         await factory.Services.GetRequiredService<CatalogRefresher>().RunOnceAsync(CancellationToken.None);
-        var response = await factory.CreateClient().GetAsync("/");
+        var response = await factory.CreateClient().GetAsync("/catalog");
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
         var html = await response.Content.ReadAsStringAsync();
         var id = factory.Services.GetRequiredService<SnapshotHost>().Current!.Manifest.SnapshotId;
@@ -279,5 +279,126 @@ public sealed class EndpointTests : IDisposable
         Assert.StartsWith("https://celestrak.org/", http.Requests[0]);
         Assert.Equal(before, live.Services.GetRequiredService<SnapshotHost>().Current!.Manifest.SnapshotId);
         Assert.Equal(HttpStatusCode.OK, (await live.CreateClient().GetAsync("/catalog/manifest.json")).StatusCode);
+    }
+}
+
+/// <summary>
+/// The website, served by the same process from wwwroot: the landing page at /, the privacy policy and help
+/// page the app and the Play listing link to, and the pictures, fonts and video they use.
+/// </summary>
+public sealed class WebsiteTests : IDisposable
+{
+    private readonly TempDir _dir = new();
+    private readonly WebApplicationFactory<Program> _factory;
+
+    public WebsiteTests() => _factory = new WebApplicationFactory<Program>().WithWebHostBuilder(b =>
+    {
+        b.UseEnvironment("Testing");
+        b.UseSetting("Catalog:DataPath", _dir.Path);
+        b.UseSetting("Catalog:Enabled", "false");
+        b.UseSetting("Catalog:Source", "folder");
+        b.UseSetting("Catalog:SourceFolder", Repo.SampleInput);
+    });
+
+    public void Dispose()
+    {
+        _factory.Dispose();
+        _dir.Dispose();
+    }
+
+    public static TheoryData<string, string> Pages => new()
+    {
+        { "/", "Look up. Find the satellites." },
+        { "/index.html", "Look up. Find the satellites." },
+        { "/privacy.html", "Privacy policy" },
+        { "/support.html", "Help and contact" },
+    };
+
+    [Theory]
+    [MemberData(nameof(Pages))]
+    public async Task The_pages_are_served_with_no_cookie_and_are_revalidated(string url, string text)
+    {
+        var response = await _factory.CreateClient().GetAsync(url);
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        Assert.Equal("text/html", response.Content.Headers.ContentType!.MediaType);
+        Assert.Contains(text, await response.Content.ReadAsStringAsync());
+        Assert.False(response.Headers.Contains("Set-Cookie"));
+        Assert.True(response.Headers.CacheControl!.NoCache);
+        var csp = response.Headers.GetValues("Content-Security-Policy").Single();
+        Assert.Contains("default-src 'none'", csp);
+        Assert.Contains("font-src 'self'", csp);
+        Assert.Contains("media-src 'self'", csp);
+    }
+
+    [Theory]
+    [InlineData("/assets/css/site.css", "text/css")]
+    [InlineData("/assets/fonts/nunito.woff", "woff")]   // font/woff or application/font-woff, by .NET version
+    [InlineData("/assets/img/screens/05-sky.webp", "image/webp")]
+    [InlineData("/assets/img/og-image.png", "image/png")]
+    [InlineData("/video/ark-space-trace-poster.jpg", "image/jpeg")]
+    public async Task Assets_have_their_types_and_are_cached_for_a_day(string url, string type)
+    {
+        var response = await _factory.CreateClient().GetAsync(url);
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        Assert.Contains(type, response.Content.Headers.ContentType!.MediaType);
+        Assert.Equal(TimeSpan.FromDays(1), response.Headers.CacheControl!.MaxAge);
+    }
+
+    [Fact]
+    public async Task The_video_answers_byte_ranges()
+    {
+        // Browsers (Safari above all) fetch a video in ranges and will not play it otherwise.
+        var request = new HttpRequestMessage(HttpMethod.Get, "/video/ark-space-trace.mp4");
+        request.Headers.Range = new System.Net.Http.Headers.RangeHeaderValue(0, 1023);
+        var response = await _factory.CreateClient().SendAsync(request);
+        Assert.Equal(HttpStatusCode.PartialContent, response.StatusCode);
+        Assert.Equal("video/mp4", response.Content.Headers.ContentType!.MediaType);
+        Assert.Equal(1024, (await response.Content.ReadAsByteArrayAsync()).Length);
+    }
+
+    [Theory]
+    [InlineData("/index.html")]
+    [InlineData("/privacy.html")]
+    [InlineData("/support.html")]
+    public async Task Every_local_link_and_picture_on_a_page_is_served(string page)
+    {
+        var client = _factory.CreateClient();
+        var html = await client.GetStringAsync(page);
+        var refs = System.Text.RegularExpressions.Regex.Matches(html, "(?:href|src|poster)=\"([^\"]*)\"")
+            .Select(m => m.Groups[1].Value.Split('#')[0])
+            .Where(u => u.Length > 0 && !u.Contains(':'))
+            .Distinct()
+            .ToList();
+        Assert.NotEmpty(refs);
+        foreach (var url in refs)
+        {
+            var path = "/" + (url.StartsWith("./") ? url[2..] : url);
+            var response = await client.SendAsync(new HttpRequestMessage(HttpMethod.Head, path));
+            Assert.True(response.StatusCode == HttpStatusCode.OK, $"{page} links to {url}: {(int)response.StatusCode}");
+        }
+    }
+
+    [Theory]
+    [InlineData("/index.html")]
+    [InlineData("/privacy.html")]
+    [InlineData("/support.html")]
+    public async Task The_pages_need_nothing_the_security_policy_forbids(string page)
+    {
+        // The CSP allows no scripts and no inline styles, and nothing from other sites.
+        var html = await _factory.CreateClient().GetStringAsync(page);
+        Assert.DoesNotContain("<script", html, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain(" style=", html, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("<style", html, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotMatch("(?:src|poster)=\"(?:https?:)?//", html);
+        Assert.DoesNotMatch("<link[^>]+href=\"(?:https?:)?//", html);
+    }
+
+    [Theory]
+    [InlineData("/youtube.txt")]
+    [InlineData("/README.md")]
+    [InlineData("/assets/")]
+    public async Task Nothing_outside_the_website_is_served(string url)
+    {
+        Assert.Equal(HttpStatusCode.NotFound, (await _factory.CreateClient().GetAsync(url)).StatusCode);
     }
 }

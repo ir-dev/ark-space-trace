@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
 """Makes the one-minute introduction video (for YouTube and the site) from the app's screen recordings.
 
-    python3 site/tools/make_video.py
+    python3 catalog-server/tools/site/make_video.py
 
-  site/video/ark-space-trace.mp4         1920 x 1080, 30 fps, H.264 + AAC, about one minute
-  site/video/ark-space-trace-poster.jpg  the still the page shows before the video plays
-  site/video/youtube-thumbnail.jpg       1280 x 720, for YouTube's custom thumbnail
+  wwwroot/video/ark-space-trace.mp4         1920 x 1080, 30 fps, H.264 + AAC, about one minute (site and YouTube)
+  wwwroot/video/ark-space-trace-poster.jpg  the still the page shows before the video plays
+  catalog-server/tools/site/youtube/youtube-thumbnail.jpg  1280 x 720, for YouTube's custom thumbnail (not on the site)
+(wwwroot is the server's web root, catalog-server/src/ArkSpaceTrace.CatalogServer/wwwroot.)
 
-Inputs: site/tools/clips/*.mp4 (screen recordings of the release build on the emulator, 720 x 1600;
-gitignored, see site/README.md, "New video") and site/tools/captures/*.webp. The music is made
+Inputs: catalog-server/tools/site/clips/*.mp4 (screen recordings of the release build on the emulator, 720 x 1600;
+gitignored, see catalog-server/tools/site/README.md, "New video") and catalog-server/tools/site/captures/*.webp. The music is made
 here from sine tones, so nothing in the video needs a licence. Needs ffmpeg, Pillow and numpy.
 """
 import json
@@ -202,7 +203,8 @@ def main():
          "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", "-t", f"{total:.3f}", out])
     poster = os.path.join(OUT, "ark-space-trace-poster.jpg")
     run(["ffmpeg", "-y", "-ss", f"{durs[0] + durs[1] + durs[2] / 2:.2f}", "-i", out, "-frames:v", "1", "-q:v", "3", poster])
-    thumbnail(os.path.join(OUT, "youtube-thumbnail.jpg"))
+    os.makedirs(k.YOUTUBE, exist_ok=True)
+    thumbnail(os.path.join(k.YOUTUBE, "youtube-thumbnail.jpg"))
     probe = json.loads(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration,size", "-of", "json", out],
                                       capture_output=True, text=True).stdout)["format"]
     print(f"{out}: {float(probe['duration']):.1f} s, {int(probe['size']) // 1024} KB")

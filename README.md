@@ -121,8 +121,7 @@ curious about the sky.
 | Folder | What it holds |
 |---|---|
 | [`android-app/`](android-app/) | The Android app (Kotlin, Jetpack Compose) with its orbit, sky and lesson modules, tests, the catalogue ingestion job and the release script. Start with [`android-app/docs/release.md`](android-app/docs/release.md) to build and publish it. |
-| [`site/`](site/) | The website: landing page, [privacy policy](site/privacy.html) and [help](site/support.html), with the screenshots, brand art and the one-minute introduction video. See [`site/README.md`](site/README.md). |
-| [`catalog-server/`](catalog-server/) | An ASP.NET Core MVC service that fetches public orbit data from CelesTrak on a polite schedule and serves the catalogue snapshots the app downloads. See [`catalog-server/README.md`](catalog-server/README.md). |
+| [`catalog-server/`](catalog-server/) | One ASP.NET Core MVC app that hosts everything the Android app links to or downloads: the website (landing page, [privacy policy](catalog-server/src/ArkSpaceTrace.CatalogServer/wwwroot/privacy.html), [help](catalog-server/src/ArkSpaceTrace.CatalogServer/wwwroot/support.html) and the one-minute introduction video, in its `wwwroot/`) and the catalogue, fetched from CelesTrak on a polite schedule. See [`catalog-server/README.md`](catalog-server/README.md); the website's pictures and video are made by [`catalog-server/tools/site/`](catalog-server/tools/site/README.md). |
 
 <p align="center">
   <img src="android-app/store/screenshots/phone-1.png" alt="Find real satellites in the sky above your town" width="180">

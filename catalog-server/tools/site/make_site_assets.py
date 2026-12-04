@@ -1,18 +1,20 @@
 #!/usr/bin/env python3
-"""Makes every picture the site and the Play listing use, from the captures in site/tools/captures/.
+"""Makes every picture the site and the Play listing use, from the captures in catalog-server/tools/site/captures/.
 
-    python3 site/tools/make_site_assets.py
+    python3 catalog-server/tools/site/make_site_assets.py
 
-  site/assets/img/screens/<capture>.webp     each capture in a drawn phone, for the page
-  site/assets/img/hero-phones.webp           three phones together, the page's main picture
-  site/assets/img/brand-hero.webp, brand-lockup.webp, feature-graphic.webp, og-image.png
-  site/assets/img/favicon-32.png, icon-192.png, apple-touch-icon.png
-  site/assets/fonts/fredoka.woff, nunito.woff  the app's fonts, Latin subset (SIL OFL 1.1)
+In the server's web root, wwwroot = catalog-server/src/ArkSpaceTrace.CatalogServer/wwwroot:
+  wwwroot/assets/img/screens/<capture>.webp     each capture in a drawn phone, for the page
+  wwwroot/assets/img/hero-phones.webp           three phones together, the page's main picture
+  wwwroot/assets/img/brand-hero.webp, brand-lockup.webp, feature-graphic.webp, og-image.png
+  wwwroot/assets/img/favicon-32.png, icon-192.png, apple-touch-icon.png
+  wwwroot/assets/fonts/fredoka.woff, nunito.woff  the app's fonts, Latin subset (SIL OFL 1.1)
+And for Google Play:
   android-app/store/screenshots/phone-1..8.png  1080 x 1920 phone screenshots for Google Play
 
 The captures are 1080 x 2400 screenshots of the release build on the Android emulator (demo data,
 London as the class demo city), with the status bar's notification icon painted out. To take new
-ones, see site/README.md, "New screenshots". Needs Pillow, numpy and fontTools.
+ones, see catalog-server/tools/site/README.md, "New screenshots". Needs Pillow, numpy and fontTools.
 """
 import os
 import shutil

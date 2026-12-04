@@ -3,9 +3,10 @@ using ArkSpaceTrace.CatalogServer;
 using ArkSpaceTrace.CatalogServer.Services;
 using Microsoft.Extensions.Options;
 
-// Ark Space Trace catalogue server (README.md): fetches the catalogue from CelesTrak on a schedule, builds
-// snapshots the app installs unchanged, and serves them under /catalog. Public and read-only: no sign-in,
-// no admin actions, no cookies, no analytics.
+// Ark Space Trace server (README.md): the app's website (wwwroot: landing page, privacy policy, help) and its
+// catalogue. It fetches the catalogue from CelesTrak on a schedule, builds snapshots the app installs
+// unchanged, and serves them under /catalog, with a status page at /catalog. Public and read-only: no
+// sign-in, no admin actions, no cookies, no analytics.
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.Configure<CatalogOptions>(builder.Configuration.GetSection(CatalogOptions.Section));
@@ -40,10 +41,18 @@ app.Use(async (context, next) =>
     headers.XContentTypeOptions = "nosniff";
     headers["Referrer-Policy"] = "no-referrer";
     headers.XFrameOptions = "DENY";
-    headers.ContentSecurityPolicy = "default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
+    // Everything comes from this server: the website's stylesheet, fonts, pictures and video. No scripts at all.
+    headers.ContentSecurityPolicy = "default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
     await next();
 });
-app.UseStaticFiles();
+// The website (wwwroot): landing page at /, then /privacy.html and /support.html, which the app and the Play
+// listing link to. Pages are revalidated on every visit; pictures, fonts and the video are kept for a day.
+app.UseDefaultFiles();
+app.UseStaticFiles(new StaticFileOptions
+{
+    OnPrepareResponse = ctx => ctx.Context.Response.Headers.CacheControl =
+        ctx.File.Name.EndsWith(".html", StringComparison.OrdinalIgnoreCase) ? "no-cache" : "public, max-age=86400",
+});
 app.UseRouting();
 app.MapCatalogEndpoints();
 app.MapControllers();

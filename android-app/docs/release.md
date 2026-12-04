@@ -1,10 +1,11 @@
 # Releasing ARK Space Trace on Google Play
 
-What cannot be done from this repository: anything inside Play Console, putting the website on a web
-host, and deploying the catalogue server.
+What cannot be done from this repository: anything inside Play Console, and deploying the server that
+hosts the website and the catalogue.
 
-Paths here are relative to `android-app/`, and commands run from there. The website (privacy policy,
-help page, screenshots, video) is in `../site/`, and the catalogue server is in `../catalog-server/`.
+Paths here are relative to `android-app/`, and commands run from there. One server,
+`../catalog-server/`, hosts both the website (landing page, privacy policy, help page, video; its
+`wwwroot/`) and the catalogue the app downloads, so every address the app needs is on one host.
 
 **Where things stand (2026-12-04).** Version 0.1.0 (code 1) is built, signed with the upload key below,
 and kept in `dist/0.1.0-1/`. Nothing has been uploaded to Google Play yet.
@@ -56,9 +57,10 @@ were not seen there.
    `_KEY_PASSWORD` (for a build server) also work. With none of them `./gradlew bundleRelease` comes out
    unsigned, and `tools/release.sh` refuses to run. In OneDrive, set the key's folder to *Always keep on
    this device*.
-4. **Publish the privacy policy and a support page** over https. They are written: `../site/privacy.html`
-   and `../site/support.html`, with the landing page `../site/index.html`. `../site/README.md` says how
-   to host them. Play requires a privacy policy for any app whose audience includes children, and it
+4. **Publish the privacy policy and a support page** over https. They are written, in
+   `../catalog-server/src/ArkSpaceTrace.CatalogServer/wwwroot/` (`privacy.html`, `support.html`, and the landing page `index.html`), and go live with the
+   server (`../catalog-server/README.md`, "Azure App Service" and "The website"). The server hosts them
+   even with catalogue updates off (`Catalog__Enabled=false`). Play requires a privacy policy for any app whose audience includes children, and it
    must match the app's own Privacy text in the grown-ups' area. The written policy does, for the app as
    it is: no account, ads, analytics or chat; the camera is optional and nothing it sees is saved or sent;
    the chosen city stays on the device; the network is used only for the catalogue download (Wi-Fi only
@@ -67,8 +69,8 @@ were not seen there.
    again, so that the app links to the same page as the listing:
 
    ```properties
-   ark.privacyUrl=https://…/privacy.html
-   ark.supportUrl=https://…/support.html
+   ark.privacyUrl=https://<host>/privacy.html
+   ark.supportUrl=https://<host>/support.html
    ```
 
 5. **Decide on catalogue updates.** `ark.snapshotBaseUrl` is empty, so the app runs on the demo orbit
@@ -76,13 +78,13 @@ were not seen there.
    fine for internal testing. For production either run the catalogue server (`../catalog-server/`, an
    ASP.NET Core app for Azure App Service that fetches from CelesTrak on a polite schedule and publishes
    the same snapshots as `tools/catalog-ingestion`, byte for byte) and set
-   `ark.snapshotBaseUrl=https://<host>/catalog`, or accept that predictions age until the next app
-   update. Confirm redistribution with CelesTrak first (`docs/progress.md`, Phase 0).
+   `ark.snapshotBaseUrl=https://<host>/catalog` (the same host as the pages), or accept that predictions
+   age until the next app update. Confirm redistribution with CelesTrak first (`docs/progress.md`, Phase 0).
 6. **Screenshots.** Done: `store/screenshots/phone-1.png` to `phone-8.png`, 1080 × 1920, each a release
    build screen on the emulator in a drawn phone with a one-line caption. Play takes 2 to 8 phone
    screenshots, PNG or JPEG, each side 320 to 3840 px, with the long side at most twice the short one.
    They show demo data and the class demo city, and no child's personal data. To change them, see
-   `../site/README.md`, "Making the pictures and the video again".
+   `../catalog-server/tools/site/README.md`, "Making the pictures and the video again".
    The store graphics in `store/` meet the size rules: the feature graphic is 1024 × 500, 24-bit, no
    alpha; the icon is 512 × 512, 200 KB, but RGB without alpha while Google asks for a 32-bit PNG. If
    Play Console refuses it, export it again with an alpha channel.
@@ -146,9 +148,9 @@ Draft answers from the code as it is. The owner checks each one; several are leg
 | App icon | `store/play-icon-512.png` |
 | Feature graphic | `store/feature-graphic-1024x500.png` |
 | Phone screenshots | `store/screenshots/phone-1.png` … `phone-8.png` (step 6) |
-| Video | the YouTube address, once uploaded (`../site/video/ark-space-trace.mp4`; title, description and settings in `../site/video/youtube.txt`) |
+| Video | the YouTube address, once uploaded (`../catalog-server/src/ArkSpaceTrace.CatalogServer/wwwroot/video/ark-space-trace.mp4`; title, description and settings in `../catalog-server/tools/site/youtube/youtube.txt`) |
 | Category | App › Education |
-| Contact details | an email address (required, shown publicly); website `https://<site>/` |
+| Contact details | an email address (required, shown publicly); website `https://<host>/` |
 
 ### 4. Internal testing
 
